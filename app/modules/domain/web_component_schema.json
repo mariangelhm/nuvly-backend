@@ -1,0 +1,3895 @@
+{
+  "demoContentRules": {
+    "version": 1,
+    "scalarPattern": "phone|whatsapp|email|address|mapUrl|mapSearch|latitude|longitude|instagramUrl|tiktokUrl|socialUrl|price|discount|stock|availability|hours|certificat|promotion|legal|taxId|companyName|Rate|mapLabel|mapLat|mapLng",
+    "contactLabelPattern": "tel[eé]fono|phone|whatsapp|correo|email|direcci[oó]n|ubicaci[oó]n|horario|rut|raz[oó]n social",
+    "collectionFields": {
+      "projects": {
+        "itemsText": [
+          "name",
+          "location",
+          "metricA",
+          "metricB",
+          "metricC"
+        ]
+      },
+      "socialProof": {
+        "itemsText": [
+          "name",
+          "message",
+          "authorOrRole",
+          "role",
+          "rating",
+          "company",
+          "date"
+        ],
+        "statsText": [
+          "value"
+        ]
+      },
+      "branches": {
+        "itemsText": [
+          "city",
+          "address",
+          "coordinates",
+          "phone",
+          "whatsapp",
+          "email",
+          "hoursText",
+          "mapUrl"
+        ]
+      },
+      "services": {
+        "itemsText": [
+          "price"
+        ],
+        "statsText": [
+          "value"
+        ]
+      },
+      "cartas": {
+        "itemsText": [
+          "price"
+        ]
+      },
+      "hero": {
+        "statsText": [
+          "value"
+        ]
+      },
+      "content": {
+        "statsText": [
+          "value"
+        ]
+      },
+      "footer": {
+        "itemsText": [
+          "value"
+        ]
+      },
+      "products": {
+        "itemsText": [
+          "name",
+          "price",
+          "oldPrice"
+        ]
+      },
+      "pricingPackages": {
+        "itemsText": [
+          "name",
+          "price",
+          "oldPrice"
+        ]
+      },
+      "faq": {
+        "itemsText": [
+          "question",
+          "answer"
+        ]
+      },
+      "team": {
+        "itemsText": [
+          "name",
+          "role",
+          "description",
+          "experience",
+          "training",
+          "email",
+          "phone",
+          "socialLinks"
+        ]
+      },
+      "promotions": {
+        "itemsText": [
+          "name",
+          "description",
+          "price",
+          "oldPrice",
+          "percentage",
+          "benefit",
+          "discountAmount",
+          "code",
+          "startDate",
+          "endDate",
+          "conditions"
+        ]
+      },
+      "certifications": {
+        "itemsText": [
+          "name",
+          "issuer",
+          "description",
+          "issueDate",
+          "expiryDate",
+          "credentialId",
+          "verificationUrl",
+          "documentUrl"
+        ]
+      },
+      "documents": {
+        "itemsText": [
+          "name",
+          "description",
+          "documentUrl",
+          "externalDocumentUrl",
+          "updatedDate"
+        ]
+      }
+    },
+    "numericFields": [
+      "price",
+      "rating",
+      "value"
+    ],
+    "actionFields": [
+      "buttonUrl",
+      "secondaryButtonUrl",
+      "loginUrl",
+      "instagramUrl",
+      "tiktokUrl",
+      "privacyUrl",
+      "termsUrl"
+    ],
+    "externalActionTypes": [
+      "external",
+      "phone",
+      "whatsapp",
+      "email",
+      "form"
+    ],
+    "fieldLabels": {
+      "name": "Nombre",
+      "location": "Ubicación",
+      "metricA": "Resultado o superficie",
+      "metricB": "Plazo",
+      "metricC": "Importe o resultado",
+      "message": "Testimonio",
+      "authorOrRole": "Autor",
+      "role": "Cargo o relación",
+      "rating": "Valoración",
+      "city": "Ciudad o sede",
+      "address": "Dirección",
+      "coordinates": "Coordenadas",
+      "price": "Precio",
+      "value": "Dato",
+      "phoneNumber": "WhatsApp",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "companyName": "Nombre comercial",
+      "calcAreaRate": "Tarifa por superficie",
+      "calcComplexityRate": "Tarifa por complejidad",
+      "mapLabel": "Dirección del mapa",
+      "mapLat": "Latitud",
+      "mapLng": "Longitud",
+      "buttonUrl": "Destino del botón",
+      "secondaryButtonUrl": "Destino secundario",
+      "loginUrl": "Acceso",
+      "instagramUrl": "Instagram",
+      "tiktokUrl": "TikTok",
+      "hours": "Horarios",
+      "taxId": "Identificación fiscal"
+    }
+  },
+  "version": 1,
+  "settings": {
+    "backgroundColor": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "backgroundAltColor": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "surfaceColor": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "surfaceAltColor": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "accentColor": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "titleColor": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "subtitleColor": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "bodyColor": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "titleFont": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "headingFont": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "subtitleFont": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "bodyFont": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "category": "visual"
+    },
+    "demoContent": {
+      "type": "object",
+      "required": false,
+      "nullable": true
+    },
+    "mediaPresentation": {
+      "type": "object",
+      "required": false,
+      "nullable": true
+    },
+    "businessBindings": {
+      "type": "object",
+      "required": false,
+      "nullable": true
+    },
+    "elementVisibility": {
+      "type": "object",
+      "required": false,
+      "nullable": true
+    },
+    "fieldStyles": {
+      "type": "object",
+      "required": false,
+      "nullable": true
+    },
+    "clearedMediaFields": {
+      "type": "array",
+      "required": false,
+      "nullable": true
+    },
+    "primaryMediaField": {
+      "type": "string",
+      "required": false,
+      "nullable": true
+    },
+    "explicitEmptyFields": {
+      "type": "array",
+      "required": false,
+      "nullable": true
+    },
+    "disabledValueFields": {
+      "type": "array",
+      "required": false,
+      "nullable": true
+    },
+    "retainedVariantProps": {
+      "type": "object",
+      "required": false,
+      "nullable": true
+    },
+    "retainedVariantVisibility": {
+      "type": "object",
+      "required": false,
+      "nullable": true
+    }
+  },
+  "components": {
+    "navigation": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Nuvly"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Buildframe"
+        },
+        "logoImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/favicon/nuvly.png"
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Servicios|Servicios\nProyectos|Proyectos\nProceso|Proceso\nContacto|Contacto"
+        },
+        "buttonLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Solicitar propuesta"
+        },
+        "userAvatar": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "userName": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Equipo Nuvly"
+        },
+        "userRole": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Administrador"
+        },
+        "loginLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Iniciar sesión"
+        },
+        "loginUrl": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/login"
+        },
+        "logoSize": {
+          "type": "number",
+          "required": false,
+          "nullable": true
+        },
+        "brandAlign": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        },
+        "brandLayout": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "ME1-Overlay-Nav",
+        "ME2-Split-Nav",
+        "ME3-Minimal-Sticky",
+        "ME4-Editorial-Masthead",
+        "ME5-Soft-Studio",
+        "MA1-Kinetic-Typography-Reveal",
+        "MA2-Neomorphic-Inverted",
+        "MA3-Distorted-Mesh-Gradient",
+        "MP1-Organic-Premium-Frame",
+        "MP4-Musicians-Right-Drawer",
+        "MP2-Breadcrumb-Multipage",
+        "MP3-Organic-Login",
+        "ME2-Split-Navigation",
+        "N1-Overlay-Nav",
+        "N2-Split-Nav",
+        "N3-Minimal-Sticky",
+        "N4-Kinetic-Typography-Reveal",
+        "N5-Neomorphic-Inverted",
+        "N6-Distorted-Mesh-Gradient",
+        "N7-Organic-Premium-Frame",
+        "N8-Breadcrumb-Multipage",
+        "MA1-Split-Nav",
+        "MA2-Minimal-Sticky",
+        "MA3-Kinetic-Typography-Reveal",
+        "MA4-Neomorphic-Inverted",
+        "MA5-Distorted-Mesh-Gradient",
+        "M7-Organic-Premium-Frame",
+        "N7-Breadcrumb-Multipage"
+      ],
+      "operational": false
+    },
+    "dashboard": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Dashboard ejecutivo"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Hola, María"
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Aquí tienes un resumen de tu negocio hoy."
+        },
+        "dateLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Viernes 6 de junio"
+        },
+        "dateValue": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "2026"
+        },
+        "kpisText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Citas de hoy|8|+12% vs ayer|positive|calendar\nClientes activos|124|+5% vs semana pasada|positive|users\nEvaluaciones pendientes|5|-16% vs semana pasada|negative|clipboard\nServicios realizados|23|+8% vs semana pasada|positive|spark\nIngresos estimados|1.250 €|+15% vs ayer|positive|money"
+        },
+        "appointmentsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "10:00|Ana López|Manicura básica|Confirmada\n11:30|Laura Martínez|Refuerzo|Confirmada\n13:00|Carla Ruiz|Extensión|Pendiente\n15:00|Sofía Ramírez|Manicura combinada|Confirmada\n16:30|Elena Gómez|Refuerzo|Recordatorio"
+        },
+        "chartText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Sáb|15\nDom|10\nLun|20\nMar|25\nMié|28\nJue|32\nVie|23"
+        },
+        "quickActionsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Nuevo cliente|Crear ficha y consentimientos|primary\nNueva evaluación|Registrar diagnóstico inicial|primary\nRegistrar servicio|Guardar tiempo y precio final|primary\nSubir fotografías|Adjuntar antes y después|secondary\nVer agenda|Abrir calendario operativo|secondary"
+        },
+        "followupsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Ana López|Refuerzo|10/06/2026|Pendiente\nLaura Martínez|Extensión|11/06/2026|Agendado\nCarla Ruiz|Manicura combinada|13/06/2026|Pendiente\nSofía Ramírez|Refuerzo|14/06/2026|Contactado"
+        },
+        "activitiesText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Nueva evaluación creada para Ana López|Hace 25 min|clipboard\nServicio registrado para Laura Martínez|Hace 1 h|spark\nFotos añadidas para Carla Ruiz|Hace 2 h|camera\nSeguimiento agendado para Sofía Ramírez|Hace 4 h|bell\nInforme generado para Elena Gómez|Hace 5 h|document"
+        },
+        "distributionText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Refuerzo|40|#647A5B\nExtensión|25|#7D9580\nManicura|20|#A9B8A1\nDiseños|10|#DED8CC\nOtros|5|#C76D5E"
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "DBP1-SaaS-Operations-Board",
+        "DB1-SaaS-Operations-Board"
+      ],
+      "operational": true
+    },
+    "hero": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Experiencia principal"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Construimos presencia digital con impacto visual"
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Landing pages y sitios visuales con bloques reutilizables, narrativa clara y enfoque comercial."
+        },
+        "buttonLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Solicitar propuesta"
+        },
+        "statsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "12|años\n240|proyectos\n98%|satisfacción"
+        },
+        "mediaImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-1.png"
+        },
+        "coverImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-2.png"
+        },
+        "logoImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "instagramEnabled": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "instagramHandle": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "@marcelo.music"
+        },
+        "instagramUrl": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "https://instagram.com/marcelo.music"
+        },
+        "tiktokEnabled": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": false
+        },
+        "tiktokHandle": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "@marcelo.music"
+        },
+        "tiktokUrl": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "https://tiktok.com/@marcelo.music"
+        },
+        "videoUrl": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "https://www.youtube.com/watch?v=DKSWor9pomI"
+        }
+      },
+      "variantProperties": {
+        "HE17-Cover-Story": {
+          "secondaryButtonLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "secondaryButtonUrl": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "editionLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE16-Method-Grid": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "editionLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE15-Project-Blueprint": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE14-Movement-Stage": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE13-Graphic-Manifesto": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE12-Performance-Stage": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE11-Campaign-Billboard": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE10-Typographic-Poster": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE9-Offset-Editorial": {
+          "secondaryButtonLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "secondaryButtonUrl": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "editionLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE8-Panorama-Story": {
+          "secondaryButtonLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "secondaryButtonUrl": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "editionLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE7-Boutique-Spread": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "editionLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE4-Editorial-Spread": {
+          "secondaryButtonLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "secondaryButtonUrl": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "editionLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE5-Bento-Studio": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          },
+          "editionLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "HE6-Poster-Stage": {
+          "mediaCaption": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        }
+      },
+      "variants": [
+        "HE17-Cover-Story",
+        "HE16-Method-Grid",
+        "HE15-Project-Blueprint",
+        "HE14-Movement-Stage",
+        "HE13-Graphic-Manifesto",
+        "HE12-Performance-Stage",
+        "HE11-Campaign-Billboard",
+        "HE10-Typographic-Poster",
+        "HE9-Offset-Editorial",
+        "HE8-Panorama-Story",
+        "HE7-Boutique-Spread",
+        "HE1-Modern-Impact",
+        "HE2-Split-Screen",
+        "HE4-Editorial-Spread",
+        "HE5-Bento-Studio",
+        "HE6-Poster-Stage",
+        "HE3-Parallax-Layered",
+        "HA1-Multi-Layer-Kinetic-Parallax",
+        "HA4-Glitch-Text-Shader",
+        "HA2-Zoom-On-Scroll-Reveal",
+        "HA3-Immersion-Typography-Tunnel",
+        "HA5-Social-Access-Hero",
+        "H7-Typography-Mask-Parallax",
+        "HP1-Editorial-Video-Upload",
+        "HP2-Editorial-Video-Youtube",
+        "HP3-Cinematic-Image-Frame",
+        "H1-Modern-Impact",
+        "H2-Split-Screen",
+        "H3-Parallax-Layered",
+        "H4-Multi-Layer-Kinetic-Parallax",
+        "H5-Glitch-Text-Shader",
+        "H6-Zoom-On-Scroll-Reveal",
+        "H7-Immersion-Typography-Tunnel",
+        "H8-Editorial-Video-Upload",
+        "H9-Editorial-Video-Youtube"
+      ],
+      "operational": false
+    },
+    "projects": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Proyectos"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Obras recientes y casos destacados"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Explora conceptos, soluciones estructurales y decisiones técnicas directamente desde la narrativa del proyecto."
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Edificio Corporativo|Santiago\nCasa Lago|Pucón\nRemodelación Hotel|Valparaíso"
+        },
+        "coverImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-2.png"
+        },
+        "projectImage1": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "projectImage2": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "projectImage3": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        }
+      },
+      "variantProperties": {
+        "PE4-Filtered-Masonry": {
+          "lightboxEnabled": {
+            "type": "boolean",
+            "required": false,
+            "nullable": true,
+            "default": true
+          },
+          "allLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Todos"
+          }
+        },
+        "PP2-Editorial-Triptych": {
+          "lightboxEnabled": {
+            "type": "boolean",
+            "required": false,
+            "nullable": true,
+            "default": true
+          }
+        },
+        "PE1-Masonry-Grid": {
+          "lightboxEnabled": {
+            "type": "boolean",
+            "required": false,
+            "nullable": true
+          }
+        },
+        "PA2-Full-Width-Slider": {
+          "lightboxEnabled": {
+            "type": "boolean",
+            "required": false,
+            "nullable": true
+          }
+        },
+        "G1-Masonry-Grid": {
+          "lightboxEnabled": {
+            "type": "boolean",
+            "required": false,
+            "nullable": true
+          }
+        },
+        "G2-Full-Width-Slider": {
+          "lightboxEnabled": {
+            "type": "boolean",
+            "required": false,
+            "nullable": true
+          }
+        },
+        "PE2-Full-Width-Slider": {
+          "lightboxEnabled": {
+            "type": "boolean",
+            "required": false,
+            "nullable": true
+          }
+        }
+      },
+      "variants": [
+        "PE4-Filtered-Masonry",
+        "PP2-Editorial-Triptych",
+        "PE1-Masonry-Grid",
+        "PE2-Parallax-Tiles-Reveal",
+        "PE3-Interactive-Tabs",
+        "PA1-Infinite-Draggable-Grid",
+        "PA2-Full-Width-Slider",
+        "PA3-Liquid-Distortion-Hover",
+        "PP1-Smart-Sync-Reader",
+        "G1-Masonry-Grid",
+        "G2-Full-Width-Slider",
+        "G3-Interactive-Tabs",
+        "G4-Infinite-Draggable-Grid",
+        "G5-Parallax-Tiles-Reveal",
+        "G6-Liquid-Distortion-Hover",
+        "G7-Smart-Sync-Reader",
+        "G7-Explanatory-Hover-Grid",
+        "PE2-Full-Width-Slider",
+        "PA2-Parallax-Tiles-Reveal"
+      ],
+      "operational": false
+    },
+    "beforeAfter": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Transformación"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Antes y después de la intervención"
+        },
+        "initialPosition": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 50
+        },
+        "beforeAlt": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "afterAlt": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "beforeLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Antes"
+        },
+        "afterLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Después"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Comparación ilustrativa generada por IA del mismo espacio. No representa un proyecto ni un resultado real."
+        },
+        "beforeImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/comparison-demos/construction/before.webp"
+        },
+        "afterImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/comparison-demos/construction/after.webp"
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "BAE1-Slider-Classic",
+        "BAE2-Fade-Interaction",
+        "BAE3-Diagonal-Split",
+        "BAA1-Lens-Magnifier-Effect",
+        "BAA2-3D-Card-Flip",
+        "BAP1-Curtain-Reveal-Parallax",
+        "BA1-Slider-Classic",
+        "BA2-Fade-Interaction",
+        "BA3-Diagonal-Split",
+        "BA4-Lens-Magnifier-Effect",
+        "BA5-3D-Card-Flip",
+        "BA6-Curtain-Reveal-Parallax"
+      ],
+      "operational": false
+    },
+    "cartas": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Carta"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Nuestra carta"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Una selección pensada para que el cliente vea categorías, platos y precios de una forma clara."
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Entradas|Croquetas caseras|Cremosas por dentro, doradas por fuera y servidas al momento.|$7.900|Ideal para compartir\nFondos|Lomo a la parrilla|Cocción al punto con guarnición de temporada y salsa de la casa.|$15.900|Disponible en almuerzo y cena\nPostres|Cheesecake de frutos rojos|Cremoso, fresco y con cierre dulce equilibrado.|$5.900|Consulta por opciones del día"
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "CME1-Classic-Menu",
+        "CME2-Editorial-Tasting-Menu",
+        "CME3-Category-Carousel-Menu"
+      ],
+      "operational": false
+    },
+    "services": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Servicios"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Qué podemos construir contigo"
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Diseño y concepto|Identidad y narrativa visual\nDesarrollo web|Implementación técnica y performance\nOptimización|SEO, contenido y conversión"
+        },
+        "statsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "240|proyectos\n14|disciplinas\n98%|satisfacción"
+        },
+        "coverImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-3.png"
+        },
+        "serviceImage1": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-1.png"
+        },
+        "serviceImage2": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-2.png"
+        },
+        "serviceImage3": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-3.png"
+        }
+      },
+      "variantProperties": {
+        "SE4-Editorial-Folio": {
+          "body": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "SE5-Soft-Folio": {
+          "body": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        },
+        "SE6-Price-Ledger": {
+          "body": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": ""
+          }
+        }
+      },
+      "variants": [
+        "SE1-Glass-Card",
+        "SE4-Editorial-Folio",
+        "SE5-Soft-Folio",
+        "SE6-Price-Ledger",
+        "SE2-Blueprint-Style",
+        "SE3-Number-Focus",
+        "SA1-Neomorphic-Hover-Depth",
+        "SA2-Kinetic-Icon-Animation",
+        "SA3-Floating-3D-Layers",
+        "SA4-Bento-Kinetic-Stack",
+        "S7-Bento-Information-Box",
+        "SA5-Event-Three-Up",
+        "SP1-Dynamic-Path-Cards",
+        "SP2-Premium-Circle-Link-Canvas",
+        "S1-Glass-Card",
+        "S2-Blueprint-Style",
+        "S3-Number-Focus",
+        "S4-Neomorphic-Hover-Depth",
+        "S5-Kinetic-Icon-Animation",
+        "S6-Floating-3D-Layers",
+        "S7-Bento-Kinetic-Stack",
+        "S8-Dynamic-Path-Cards",
+        "S9-Premium-Circle-Link-Canvas"
+      ],
+      "operational": false
+    },
+    "process": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Proceso"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Cómo llevamos el proyecto de idea a lanzamiento"
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Descubrimiento|Brief, referencias y objetivos\nDirección visual|Wireframes, tono y estructura\nProducción|Desarrollo, ajustes y publicación"
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "TE1-Vertical-Snake",
+        "TE2-Horizontal-Steps",
+        "TA1-Circular-Orbit",
+        "TP1-Blueprint-Scanner",
+        "T1-Vertical-Snake",
+        "T2-Horizontal-Steps",
+        "T3-Circular-Orbit",
+        "T4-Blueprint-Scanner",
+        "T4-Sticky-Technical-Reader"
+      ],
+      "operational": false
+    },
+    "socialProof": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Confianza"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Clientes y testimonios"
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Nuvly Corp|“Ordenaron nuestro mensaje y la conversión subió.”\nAtlas Event|“La experiencia se siente premium de principio a fin.”\nMarea Studio|“La propuesta quedó clara, visual y lista para convertir.”"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Sígueme para ver repertorio, clips en vivo y novedades del proyecto."
+        },
+        "coverImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-3.png"
+        },
+        "profileImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-2.png"
+        },
+        "instagramEnabled": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "instagramHandle": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "@marcelo.music"
+        },
+        "instagramUrl": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "https://instagram.com/marcelo.music"
+        },
+        "tiktokEnabled": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": false
+        },
+        "tiktokHandle": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "@marcelo.music"
+        },
+        "tiktokUrl": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "https://tiktok.com/@marcelo.music"
+        },
+        "proofImage1": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "proofImage2": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "proofImage3": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "proofVideoUrl1": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "https://www.youtube.com/watch?v=DKSWor9pomI"
+        },
+        "proofVideoUrl2": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "proofVideoUrl3": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "proofVideoFile1": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "proofVideoFile2": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "proofVideoFile3": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "PSE3-Editorial-Quotation",
+        "PSE1-Infinite-Marquee",
+        "PSE2-Quote-Bubble",
+        "PSP2-Video-Grid",
+        "PSA1-Editorial-Float",
+        "PSA2-Editorial-Float",
+        "PSA3-Social-Creator-Card",
+        "C4-Editorial-Quote-Layout",
+        "PSP1-Auto-Scroll-Rating-Marquee",
+        "C1-Infinite-Marquee",
+        "C2-Quote-Bubble",
+        "C3-Video-Grid",
+        "PSA1-Video-Grid",
+        "C4-Editorial-Float",
+        "C5-Auto-Scroll-Rating-Marquee"
+      ],
+      "operational": false
+    },
+    "branches": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Sucursales"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Nuestras sedes y puntos de atención"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Explora nuestras oficinas, estudios o sucursales más relevantes."
+        },
+        "buttonLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Ver en mapa"
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Santiago|Av. Apoquindo 3000, Las Condes|-33.41484,-70.60157\nValparaíso|Cochrane 601, Valparaíso|-33.04057,-71.61853\nConcepción|Av. Paicaví 3055, Concepción|-36.82699,-73.04977"
+        },
+        "coverImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-3.png"
+        },
+        "branchImage1": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "branchImage2": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "branchImage3": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "branchImage4": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "SUE1-Location-List",
+        "SUP1-Interactive-Location-Grid",
+        "SUC1-Interactive-Location-Grid"
+      ],
+      "operational": false
+    },
+    "immersiveVideo": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Video"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Conoce el proyecto en una pieza audiovisual inmersiva"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Una presentación visual para abrir contexto, narrativa y credibilidad."
+        },
+        "buttonLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Reproducir video"
+        },
+        "mediaImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-2.png"
+        },
+        "videoUrl": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "VIP1-Cinematic-Theater-Modal",
+        "VID1-Cinematic-Theater-Modal"
+      ],
+      "operational": false
+    },
+    "youtubeVideo": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Video"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Conoce el proyecto en YouTube"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Usa un link de YouTube para mostrar el video sin necesidad de subir un archivo."
+        },
+        "buttonLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Reproducir video"
+        },
+        "videoUrl": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "https://www.youtube.com/watch?v=DKSWor9pomI"
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "YTE1-Embedded-Youtube",
+        "YT1-Embedded-Youtube"
+      ],
+      "operational": false
+    },
+    "whatsappFloating": {
+      "properties": {
+        "phoneNumber": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "+56912345678"
+        },
+        "message": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Hola, quiero más información"
+        },
+        "position": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "bottom-right"
+        },
+        "label": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Escríbenos"
+        },
+        "showLabel": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "supportTitle": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Necesitas ayuda?"
+        },
+        "supportBody": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Chatea con nosotros"
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "WAE1-Floating-Button",
+        "WAE2-Floating-With-Label",
+        "WAA1-Footer-Docked-Help",
+        "WA1-Floating-Button",
+        "WA2-Floating-With-Label",
+        "WA3-Footer-Docked-Help"
+      ],
+      "operational": false
+    },
+    "blankCanvas": {
+      "properties": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Canvas libre"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Agrega texto, lineas y formas para construir una seccion desde cero."
+        },
+        "canvasHeight": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "520"
+        },
+        "backgroundColor": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "#0f1729"
+        },
+        "backgroundImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "canvasItems": {
+          "type": "array",
+          "required": false,
+          "nullable": true,
+          "default": []
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "BCE1-Blank-Canvas",
+        "FREE1-Blank-Canvas"
+      ],
+      "operational": false
+    },
+    "mantenedor": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Gestión de recursos"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Mantenedor de recursos"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Administra registros, valida datos clave y define exactamente qué información necesitas para crear o editar cada recurso."
+        },
+        "resourceLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Registros"
+        },
+        "buttonLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Nuevo registro"
+        },
+        "searchPlaceholder": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Buscar registro, estado o descriptor"
+        },
+        "formTabs": {
+          "type": "array",
+          "required": false,
+          "nullable": true,
+          "default": [
+            "General"
+          ]
+        },
+        "columns": {
+          "type": "array",
+          "required": false,
+          "nullable": true,
+          "default": [
+            {
+              "id": "fullName-column",
+              "label": "Nombre completo",
+              "key": "fullName"
+            },
+            {
+              "id": "documentId-column",
+              "label": "Cédula",
+              "key": "documentId"
+            },
+            {
+              "id": "address-column",
+              "label": "Dirección",
+              "key": "address"
+            },
+            {
+              "id": "status-column",
+              "label": "Estado",
+              "key": "status"
+            }
+          ]
+        },
+        "formFields": {
+          "type": "array",
+          "required": false,
+          "nullable": true,
+          "default": [
+            {
+              "id": "fullName",
+              "label": "Nombre completo",
+              "key": "fullName",
+              "type": "text",
+              "required": true,
+              "section": "General",
+              "options": []
+            },
+            {
+              "id": "documentId",
+              "label": "Cédula",
+              "key": "documentId",
+              "type": "text",
+              "required": true,
+              "section": "General",
+              "options": []
+            },
+            {
+              "id": "address",
+              "label": "Dirección",
+              "key": "address",
+              "type": "text",
+              "required": false,
+              "section": "General",
+              "options": []
+            },
+            {
+              "id": "email",
+              "label": "Correo electrónico",
+              "key": "email",
+              "type": "email",
+              "required": true,
+              "section": "General",
+              "options": []
+            },
+            {
+              "id": "status",
+              "label": "Estado",
+              "key": "status",
+              "type": "select",
+              "required": true,
+              "section": "General",
+              "options": [
+                "Activo",
+                "Borrador",
+                "Archivado"
+              ]
+            }
+          ]
+        },
+        "columnsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Nombre completo|fullName\nCédula|documentId\nDirección|address\nEstado|status"
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "María Soto|18.234.991-2|Av. Los Leones 245|Activo\nJuan Pérez|16.887.432-1|Las Tranqueras 812|Pendiente\nCamila Rojas|21.004.555-9|Nueva Costanera 1290|Archivado"
+        },
+        "formFieldsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Nombre completo|fullName|text|required|General\nCédula|documentId|text|required|General\nDirección|address|text|optional|General\nCorreo electrónico|email|email|required|General\nEstado|status|select|required|General|Activo, Borrador, Archivado"
+        },
+        "statusOptionsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Activo\nBorrador\nArchivado"
+        },
+        "enableSearch": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "enableFilters": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "enableCreate": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "enableEdit": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "enableDelete": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "MTP1-Configurable-Maintainer",
+        "CRUD1-Configurable-Maintainer"
+      ],
+      "operational": true
+    },
+    "content": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Narrativa técnica"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Explicamos el sistema con claridad editorial"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "El proyecto se define por una secuencia de decisiones estructurales, materiales y operativas que requieren contexto.\n\nCada capa del sistema se presenta con ritmo visual, lenguaje técnico y una narrativa que ordena la lectura.\n\nEl objetivo es transformar información compleja en una experiencia comprensible, útil y memorable."
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Normativa sísmica|Marco técnico y criterios de cumplimiento\nPrefabricación|Coordinación de piezas y montaje en obra\nControl térmico|Estrategias pasivas y soluciones de envolvente"
+        },
+        "mediaImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-2.png"
+        },
+        "statsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Estructura primaria|Hormigón armado\nModulación|1.20m base\nNormativa|NCh433 + OGUC"
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "COE1-Focus-Reveal",
+        "N1-Text-Reveal-on-Scroll",
+        "COA1-Data-Wall",
+        "N2-Kinetic-Big-Data-Wall",
+        "COA2-Interactive-Blueprint-Glossary",
+        "COA3-Band-Story-Split",
+        "N1-Focus-Reveal",
+        "N2-Data-Wall",
+        "N3-Interactive-Blueprint-Glossary"
+      ],
+      "operational": false
+    },
+    "leadForm": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Contacto"
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Conversemos sobre tu próximo proyecto"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Completa tu información y preparamos una propuesta a la medida."
+        },
+        "buttonLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Enviar solicitud"
+        },
+        "mediaImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        }
+      },
+      "variantProperties": {
+        "LFP1-Multi-Step": {
+          "contactChoices": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Sitio corporativo\nLanding campaña"
+          }
+        },
+        "LFP2-Map-Lead": {
+          "mapLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Torre Entel, Av. Libertador Bernardo O’Higgins 1437, Santiago"
+          },
+          "mapLat": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "-33.45694"
+          },
+          "mapLng": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "-70.64827"
+          },
+          "mapXPercent": {
+            "type": "number",
+            "required": false,
+            "nullable": true,
+            "default": 50.7
+          },
+          "mapYPercent": {
+            "type": "number",
+            "required": false,
+            "nullable": true,
+            "default": 52.8
+          },
+          "detailEyebrow": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Reservas y contacto"
+          },
+          "detailTitle": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Reserva una hora, resuelve dudas o pide una orientación inicial"
+          },
+          "detailBody": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Este bloque ayuda a orientar mejor el primer mensaje para que el equipo entienda si buscas una evaluación, una consulta o una atención puntual."
+          },
+          "mapLabelTitle": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Ubicación base"
+          },
+          "tipsEyebrow": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Comparte también:"
+          },
+          "tipsBody": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Horario ideal, motivo de la consulta y cualquier antecedente que ayude al equipo a responder mejor."
+          }
+        },
+        "LFP3-Conversational": {
+          "contactChoices": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Remodelación\nSitio nuevo"
+          }
+        },
+        "LFP4-Gamified-Cost-Calculator": {
+          "calcAreaRate": {
+            "type": "number",
+            "required": false,
+            "nullable": true,
+            "default": 24
+          },
+          "calcComplexityRate": {
+            "type": "number",
+            "required": false,
+            "nullable": true,
+            "default": 95
+          },
+          "calcCurrency": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "UF"
+          }
+        },
+        "LFP5-Step-by-Step-Modal-Reveal": {
+          "contactForm": {
+            "type": "boolean",
+            "required": false,
+            "nullable": true
+          }
+        },
+        "Q1-Multi-Step": {
+          "contactChoices": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Sitio corporativo\nLanding campaña"
+          }
+        },
+        "Q2-Map-Lead": {
+          "mapLabel": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Torre Entel, Av. Libertador Bernardo O’Higgins 1437, Santiago"
+          },
+          "mapLat": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "-33.45694"
+          },
+          "mapLng": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "-70.64827"
+          },
+          "mapXPercent": {
+            "type": "number",
+            "required": false,
+            "nullable": true,
+            "default": 50.7
+          },
+          "mapYPercent": {
+            "type": "number",
+            "required": false,
+            "nullable": true,
+            "default": 52.8
+          },
+          "detailEyebrow": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Reservas y contacto"
+          },
+          "detailTitle": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Reserva una hora, resuelve dudas o pide una orientación inicial"
+          },
+          "detailBody": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Este bloque ayuda a orientar mejor el primer mensaje para que el equipo entienda si buscas una evaluación, una consulta o una atención puntual."
+          },
+          "mapLabelTitle": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Ubicación base"
+          },
+          "tipsEyebrow": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Comparte también:"
+          },
+          "tipsBody": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Horario ideal, motivo de la consulta y cualquier antecedente que ayude al equipo a responder mejor."
+          }
+        },
+        "Q3-Conversational": {
+          "contactChoices": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "Remodelación\nSitio nuevo"
+          }
+        },
+        "Q4-Gamified-Cost-Calculator": {
+          "calcAreaRate": {
+            "type": "number",
+            "required": false,
+            "nullable": true,
+            "default": 24
+          },
+          "calcComplexityRate": {
+            "type": "number",
+            "required": false,
+            "nullable": true,
+            "default": 95
+          },
+          "calcCurrency": {
+            "type": "string",
+            "required": false,
+            "nullable": true,
+            "default": "UF"
+          }
+        },
+        "Q5-Step-by-Step-Modal-Reveal": {
+          "contactForm": {
+            "type": "boolean",
+            "required": false,
+            "nullable": true
+          }
+        }
+      },
+      "variants": [
+        "LFE1-Direct-Contact",
+        "LFP1-Multi-Step",
+        "LFP2-Map-Lead",
+        "LFP3-Conversational",
+        "LFP4-Gamified-Cost-Calculator",
+        "LFP5-Step-by-Step-Modal-Reveal",
+        "Q1-Multi-Step",
+        "Q2-Map-Lead",
+        "Q3-Conversational",
+        "Q4-Gamified-Cost-Calculator",
+        "Q5-Step-by-Step-Modal-Reveal"
+      ],
+      "operational": false
+    },
+    "footer": {
+      "properties": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Contacto y cierre"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "hola@nuvly.com · +56 9 1234 5678"
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Servicios|Diseño, web, narrativa\nUbicación|Santiago, Chile"
+        },
+        "footerImage": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "/assets/web-pages/image-2.png"
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "FTE1-Industrial-Dark",
+        "FTE2-Minimal-Clean",
+        "FTE3-Column-Big-Text",
+        "FTA1-Particle-Background-Shader",
+        "FTA2-Kinetic-Typo-Marquee",
+        "FTA3-Reveal-on-Scroll-Total",
+        "FTP1-Corporate-Network-Hub",
+        "FTP2-Musicians-Contact-Stage",
+        "F1-Industrial-Dark",
+        "F2-Minimal-Clean",
+        "F3-Column-Big-Text",
+        "F4-Particle-Background-Shader",
+        "F5-Kinetic-Typo-Marquee",
+        "F6-Reveal-on-Scroll-Total",
+        "F7-Corporate-Network-Hub"
+      ],
+      "operational": false
+    },
+    "products": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Productos"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "itemGap": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 24
+        },
+        "cardRadius": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 18
+        },
+        "currency": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "showImages": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showActions": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showPrices": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showCategories": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "filterCategories": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": false
+        },
+        "showDetails": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "columns": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 3
+        },
+        "collections": {
+          "type": "object",
+          "required": false,
+          "nullable": true,
+          "default": {
+            "itemsText": {
+              "version": 1,
+              "categories": [],
+              "items": [
+                {
+                  "id": "product-example",
+                  "name": "Producto de ejemplo",
+                  "description": "Personaliza esta descripción.",
+                  "priceMode": "consult",
+                  "actionLabel": "",
+                  "order": 0,
+                  "enabled": true,
+                  "media": {
+                    "url": "",
+                    "alt": ""
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "PR1-Grid",
+        "PR2-Editorial",
+        "PR3-List"
+      ],
+      "operational": false
+    },
+    "pricingPackages": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Precios y paquetes"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "itemGap": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 24
+        },
+        "cardRadius": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 18
+        },
+        "currency": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "showImages": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showActions": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showPrices": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showFeatures": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "columns": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 3
+        },
+        "collections": {
+          "type": "object",
+          "required": false,
+          "nullable": true,
+          "default": {
+            "itemsText": {
+              "version": 1,
+              "categories": [],
+              "items": [
+                {
+                  "id": "package-example",
+                  "name": "Paquete de ejemplo",
+                  "description": "Personaliza este paquete.",
+                  "priceMode": "consult",
+                  "features": [],
+                  "order": 0,
+                  "enabled": true
+                }
+              ]
+            },
+            "featuresText": {
+              "version": 1,
+              "categories": [],
+              "items": []
+            }
+          }
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        },
+        "featuresText": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "PK1-Grid",
+        "PK2-Comparison",
+        "PK3-List"
+      ],
+      "operational": false
+    },
+    "faq": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Preguntas frecuentes"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "itemGap": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 24
+        },
+        "cardRadius": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 18
+        },
+        "filterCategories": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": false
+        },
+        "singleOpen": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": false
+        },
+        "initialExpansion": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "closed"
+        },
+        "buttonLabel": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "collections": {
+          "type": "object",
+          "required": false,
+          "nullable": true,
+          "default": {
+            "itemsText": {
+              "version": 1,
+              "categories": [],
+              "items": [
+                {
+                  "id": "faq-example",
+                  "question": "¿Cómo puedo solicitar información?",
+                  "answer": "Personaliza esta respuesta con los canales y condiciones de tu negocio.",
+                  "initiallyOpen": false,
+                  "order": 0,
+                  "enabled": true
+                }
+              ]
+            }
+          }
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "FQ1-Accordion",
+        "FQ2-Columns",
+        "FQ3-Editorial"
+      ],
+      "operational": false
+    },
+    "team": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Equipo de trabajo"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "itemGap": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 24
+        },
+        "cardRadius": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 18
+        },
+        "showImages": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showBiography": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showSocialLinks": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showActions": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showCategories": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "filterCategories": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": false
+        },
+        "columns": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 3
+        },
+        "collections": {
+          "type": "object",
+          "required": false,
+          "nullable": true,
+          "default": {
+            "itemsText": {
+              "version": 1,
+              "categories": [],
+              "items": [
+                {
+                  "id": "team-example",
+                  "name": "Integrante de ejemplo",
+                  "role": "Cargo de ejemplo",
+                  "description": "Escribe una biografía autorizada.",
+                  "order": 0,
+                  "enabled": true,
+                  "media": {
+                    "url": "",
+                    "alt": ""
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "TM1-Grid",
+        "TM2-Editorial",
+        "TM3-List"
+      ],
+      "operational": false
+    },
+    "promotions": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Promociones"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "itemGap": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 24
+        },
+        "cardRadius": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 18
+        },
+        "currency": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "showImages": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showActions": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showPrices": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showDates": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showConditions": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "columns": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 3
+        },
+        "collections": {
+          "type": "object",
+          "required": false,
+          "nullable": true,
+          "default": {
+            "itemsText": {
+              "version": 1,
+              "categories": [],
+              "items": [
+                {
+                  "id": "promotion-example",
+                  "name": "Promoción de ejemplo",
+                  "description": "Configura un beneficio real y sus condiciones.",
+                  "benefitType": "text",
+                  "benefit": "Beneficio de ejemplo",
+                  "priceMode": "none",
+                  "order": 0,
+                  "enabled": true
+                }
+              ]
+            }
+          }
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "PM1-Banner",
+        "PM2-Grid",
+        "PM3-Editorial"
+      ],
+      "operational": false
+    },
+    "certifications": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Certificaciones y reconocimientos"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "itemGap": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 24
+        },
+        "cardRadius": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 18
+        },
+        "showImages": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showDates": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showIssuers": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showDocuments": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showLinks": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "columns": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 3
+        },
+        "collections": {
+          "type": "object",
+          "required": false,
+          "nullable": true,
+          "default": {
+            "itemsText": {
+              "version": 1,
+              "categories": [],
+              "items": [
+                {
+                  "id": "credential-example",
+                  "name": "Credencial de ejemplo",
+                  "description": "Sustituye este ejemplo por una credencial propia.",
+                  "credentialType": "other",
+                  "order": 0,
+                  "enabled": true,
+                  "publicAuthorized": false
+                }
+              ]
+            }
+          }
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "CR1-Grid",
+        "CR2-List",
+        "CR3-Badges"
+      ],
+      "operational": false
+    },
+    "documents": {
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": "Documentos descargables"
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "nullable": true,
+          "default": ""
+        },
+        "itemGap": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 24
+        },
+        "cardRadius": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 18
+        },
+        "showImages": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showSize": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showFileType": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showDates": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "showCategories": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": true
+        },
+        "filterCategories": {
+          "type": "boolean",
+          "required": false,
+          "nullable": true,
+          "default": false
+        },
+        "columns": {
+          "type": "number",
+          "required": false,
+          "nullable": true,
+          "default": 3
+        },
+        "collections": {
+          "type": "object",
+          "required": false,
+          "nullable": true,
+          "default": {
+            "itemsText": {
+              "version": 1,
+              "categories": [],
+              "items": [
+                {
+                  "id": "document-example",
+                  "name": "Documento de ejemplo",
+                  "description": "Selecciona un PDF propio autorizado para publicarlo.",
+                  "documentAction": "open",
+                  "actionLabel": "Abrir documento",
+                  "documentUrl": "",
+                  "publicAuthorized": false,
+                  "order": 0,
+                  "enabled": true
+                }
+              ]
+            }
+          }
+        },
+        "itemsText": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      },
+      "variantProperties": {},
+      "variants": [
+        "DC1-Grid",
+        "DC2-List",
+        "DC3-Covers"
+      ],
+      "operational": false
+    }
+  },
+  "collectionContracts": {
+    "promotions": {
+      "itemsText": [
+        "name",
+        "description"
+      ]
+    },
+    "certifications": {
+      "itemsText": [
+        "name",
+        "description"
+      ]
+    },
+    "documents": {
+      "itemsText": [
+        "name",
+        "description"
+      ]
+    },
+    "faq": {
+      "itemsText": [
+        "question",
+        "answer"
+      ]
+    },
+    "team": {
+      "itemsText": [
+        "name",
+        "description"
+      ]
+    },
+    "products": {
+      "itemsText": [
+        "name",
+        "description"
+      ]
+    },
+    "pricingPackages": {
+      "itemsText": [
+        "name",
+        "description"
+      ],
+      "featuresText": [
+        "name",
+        "description"
+      ]
+    },
+    "navigation": {
+      "itemsText": [
+        "label",
+        "target",
+        "icon"
+      ]
+    },
+    "hero": {
+      "statsText": [
+        "value",
+        "label"
+      ]
+    },
+    "projects": {
+      "itemsText": [
+        "name",
+        "location",
+        "metricA",
+        "metricB",
+        "metricC"
+      ]
+    },
+    "cartas": {
+      "itemsText": [
+        "category",
+        "name",
+        "description",
+        "price",
+        "notes"
+      ]
+    },
+    "services": {
+      "itemsText": [
+        "name",
+        "description",
+        "tag",
+        "price",
+        "includes",
+        "idealFor",
+        "ctaLabel"
+      ],
+      "statsText": [
+        "value",
+        "label"
+      ]
+    },
+    "process": {
+      "itemsText": [
+        "name",
+        "description"
+      ]
+    },
+    "socialProof": {
+      "itemsText": [
+        "name",
+        "message",
+        "authorOrRole",
+        "role"
+      ],
+      "statsText": [
+        "value",
+        "label"
+      ]
+    },
+    "branches": {
+      "itemsText": [
+        "city",
+        "address",
+        "coordinates"
+      ]
+    },
+    "content": {
+      "itemsText": [
+        "name",
+        "description"
+      ],
+      "statsText": [
+        "label",
+        "value"
+      ]
+    },
+    "footer": {
+      "itemsText": [
+        "label",
+        "value"
+      ]
+    }
+  },
+  "collectionImagePrefixes": {
+    "promotions": "promotionImage",
+    "certifications": "credentialImage",
+    "documents": "documentCoverImage",
+    "team": "teamImage",
+    "products": "productImage",
+    "pricingPackages": "packageImage",
+    "services": "serviceImage",
+    "projects": "projectImage",
+    "socialProof": "proofImage",
+    "branches": "branchImage"
+  },
+  "collectionItemProperties": {
+    "faq": {
+      "initiallyOpen": {
+        "type": "boolean",
+        "label": "Abierta inicialmente",
+        "input": "checkbox",
+        "variants": [
+          "FQ1-Accordion",
+          "FQ2-Columns"
+        ]
+      }
+    },
+    "team": {
+      "lastName": {
+        "type": "string",
+        "label": "Apellidos",
+        "input": "text",
+        "validate": true
+      },
+      "role": {
+        "type": "string",
+        "label": "Cargo",
+        "input": "text",
+        "validate": true
+      },
+      "specialty": {
+        "type": "string",
+        "label": "Especialidad",
+        "input": "text",
+        "validate": true
+      },
+      "longDescription": {
+        "type": "string",
+        "label": "Biografía extensa",
+        "input": "textarea",
+        "validate": true
+      },
+      "experience": {
+        "type": "string",
+        "label": "Experiencia",
+        "input": "textarea",
+        "validate": true
+      },
+      "training": {
+        "type": "string",
+        "label": "Formación",
+        "input": "textarea",
+        "validate": true
+      },
+      "department": {
+        "type": "string",
+        "label": "Departamento",
+        "input": "text",
+        "validate": true
+      },
+      "email": {
+        "type": "string",
+        "label": "Correo profesional",
+        "input": "email",
+        "validate": true
+      },
+      "phone": {
+        "type": "string",
+        "label": "Teléfono profesional",
+        "input": "tel",
+        "validate": true
+      },
+      "actionLabel": {
+        "type": "string",
+        "label": "Texto de acción",
+        "input": "text",
+        "validate": true
+      },
+      "socialLinks": {
+        "type": "array",
+        "label": "Redes profesionales",
+        "input": "collection",
+        "fields": {
+          "name": {
+            "type": "string",
+            "label": "Nombre de red",
+            "input": "text",
+            "validate": true
+          },
+          "url": {
+            "type": "string",
+            "label": "Enlace público",
+            "input": "url",
+            "validate": true
+          }
+        }
+      }
+    },
+    "promotions": {
+      "priceMode": {
+        "type": "string",
+        "label": "Presentación del precio",
+        "input": "select",
+        "validate": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Sin precio"
+          },
+          {
+            "value": "fixed",
+            "label": "Fijo"
+          },
+          {
+            "value": "from",
+            "label": "Desde"
+          },
+          {
+            "value": "text",
+            "label": "Texto"
+          },
+          {
+            "value": "consult",
+            "label": "Consultar"
+          }
+        ]
+      },
+      "price": {
+        "type": "string",
+        "label": "Importe o texto del precio",
+        "input": "text",
+        "validate": true
+      },
+      "oldPrice": {
+        "type": "string",
+        "label": "Precio anterior",
+        "input": "text",
+        "validate": true
+      },
+      "currency": {
+        "type": "string",
+        "label": "Moneda (vacío: heredar negocio)",
+        "input": "text",
+        "validate": true
+      },
+      "benefitType": {
+        "type": "string",
+        "label": "Tipo de beneficio",
+        "input": "select",
+        "validate": true,
+        "options": [
+          {
+            "value": "text",
+            "label": "Oferta textual"
+          },
+          {
+            "value": "percentage",
+            "label": "Porcentaje"
+          },
+          {
+            "value": "amount",
+            "label": "Importe fijo"
+          },
+          {
+            "value": "special",
+            "label": "Precio especial"
+          },
+          {
+            "value": "twoForOne",
+            "label": "Dos por uno"
+          },
+          {
+            "value": "gift",
+            "label": "Regalo"
+          },
+          {
+            "value": "extra",
+            "label": "Beneficio adicional"
+          },
+          {
+            "value": "bundle",
+            "label": "Paquete promocional"
+          },
+          {
+            "value": "other",
+            "label": "Otro"
+          }
+        ]
+      },
+      "percentage": {
+        "type": "string",
+        "label": "Porcentaje (0 a 100)",
+        "input": "text",
+        "validate": true
+      },
+      "discountAmount": {
+        "type": "string",
+        "label": "Importe del descuento",
+        "input": "text",
+        "validate": true
+      },
+      "benefit": {
+        "type": "string",
+        "label": "Beneficio comercial",
+        "input": "textarea",
+        "validate": true
+      },
+      "code": {
+        "type": "string",
+        "label": "Código informativo",
+        "input": "text",
+        "validate": true
+      },
+      "startDate": {
+        "type": "string",
+        "label": "Fecha de inicio",
+        "input": "date",
+        "validate": true
+      },
+      "endDate": {
+        "type": "string",
+        "label": "Fecha de finalización",
+        "input": "date",
+        "validate": true
+      },
+      "conditions": {
+        "type": "string",
+        "label": "Condiciones",
+        "input": "textarea",
+        "validate": true
+      },
+      "badge": {
+        "type": "string",
+        "label": "Etiqueta manual",
+        "input": "text",
+        "validate": true
+      },
+      "actionLabel": {
+        "type": "string",
+        "label": "Texto de acción",
+        "input": "text",
+        "validate": true
+      }
+    },
+    "certifications": {
+      "credentialType": {
+        "type": "string",
+        "label": "Tipo de reconocimiento",
+        "input": "select",
+        "validate": true,
+        "options": [
+          {
+            "value": "certificate",
+            "label": "Certificación"
+          },
+          {
+            "value": "degree",
+            "label": "Título profesional"
+          },
+          {
+            "value": "accreditation",
+            "label": "Acreditación"
+          },
+          {
+            "value": "license",
+            "label": "Licencia"
+          },
+          {
+            "value": "diploma",
+            "label": "Diploma"
+          },
+          {
+            "value": "award",
+            "label": "Premio"
+          },
+          {
+            "value": "recognition",
+            "label": "Reconocimiento"
+          },
+          {
+            "value": "membership",
+            "label": "Membresía"
+          },
+          {
+            "value": "other",
+            "label": "Otro"
+          }
+        ]
+      },
+      "customType": {
+        "type": "string",
+        "label": "Otro tipo",
+        "input": "text",
+        "validate": true
+      },
+      "issuer": {
+        "type": "string",
+        "label": "Entidad emisora",
+        "input": "text",
+        "validate": true
+      },
+      "issueDate": {
+        "type": "string",
+        "label": "Fecha de emisión",
+        "input": "date",
+        "validate": true
+      },
+      "expiryDate": {
+        "type": "string",
+        "label": "Fecha de vencimiento",
+        "input": "date",
+        "validate": true
+      },
+      "credentialId": {
+        "type": "string",
+        "label": "Identificador público",
+        "input": "text",
+        "validate": true
+      },
+      "verificationUrl": {
+        "type": "string",
+        "label": "Enlace público de consulta",
+        "input": "url",
+        "validate": true
+      },
+      "documentUrl": {
+        "type": "string",
+        "label": "PDF público autorizado",
+        "input": "document",
+        "validate": true
+      },
+      "publicAuthorized": {
+        "type": "boolean",
+        "label": "Tengo autorización para publicar este PDF",
+        "input": "checkbox"
+      }
+    },
+    "documents": {
+      "icon": {
+        "type": "string",
+        "label": "Icono de documento (texto o símbolo)",
+        "input": "text",
+        "validate": true
+      },
+      "documentUrl": {
+        "type": "string",
+        "label": "PDF de la biblioteca",
+        "input": "document",
+        "validate": true
+      },
+      "externalDocumentUrl": {
+        "type": "string",
+        "label": "URL externa de PDF autorizado",
+        "input": "url",
+        "validate": true
+      },
+      "publicAuthorized": {
+        "type": "boolean",
+        "label": "Tengo autorización para publicar este PDF",
+        "input": "checkbox"
+      },
+      "updatedDate": {
+        "type": "string",
+        "label": "Fecha de actualización",
+        "input": "date",
+        "validate": true
+      },
+      "actionLabel": {
+        "type": "string",
+        "label": "Texto de acción",
+        "input": "text",
+        "validate": true
+      },
+      "documentAction": {
+        "type": "string",
+        "label": "Acción del documento",
+        "input": "select",
+        "validate": true,
+        "options": [
+          {
+            "value": "view",
+            "label": "Ver documento"
+          },
+          {
+            "value": "open",
+            "label": "Abrir en otra pestaña"
+          },
+          {
+            "value": "download",
+            "label": "Descargar (según servidor para externos)"
+          }
+        ]
+      }
+    },
+    "products": {
+      "priceMode": {
+        "type": "string",
+        "label": "Presentación del precio",
+        "input": "select",
+        "validate": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Sin precio"
+          },
+          {
+            "value": "fixed",
+            "label": "Fijo"
+          },
+          {
+            "value": "from",
+            "label": "Desde"
+          },
+          {
+            "value": "text",
+            "label": "Texto"
+          },
+          {
+            "value": "consult",
+            "label": "Consultar"
+          }
+        ]
+      },
+      "price": {
+        "type": "string",
+        "label": "Importe o texto del precio",
+        "input": "text",
+        "validate": true
+      },
+      "oldPrice": {
+        "type": "string",
+        "label": "Precio anterior",
+        "input": "text",
+        "validate": true
+      },
+      "currency": {
+        "type": "string",
+        "label": "Moneda (vacío: heredar negocio)",
+        "input": "text",
+        "validate": true
+      },
+      "longDescription": {
+        "type": "string",
+        "label": "Descripción extensa",
+        "input": "textarea",
+        "validate": true
+      },
+      "reference": {
+        "type": "string",
+        "label": "Referencia comercial",
+        "input": "text",
+        "validate": true
+      },
+      "brand": {
+        "type": "string",
+        "label": "Marca",
+        "input": "text",
+        "validate": true
+      },
+      "badge": {
+        "type": "string",
+        "label": "Etiqueta",
+        "input": "text",
+        "validate": true
+      },
+      "availability": {
+        "type": "string",
+        "label": "Disponibilidad manual",
+        "input": "select",
+        "validate": true,
+        "options": [
+          {
+            "value": "",
+            "label": "Sin información"
+          },
+          {
+            "value": "available",
+            "label": "Disponible"
+          },
+          {
+            "value": "soldOut",
+            "label": "Agotado"
+          },
+          {
+            "value": "coming",
+            "label": "Próximamente"
+          },
+          {
+            "value": "order",
+            "label": "Bajo pedido"
+          },
+          {
+            "value": "consult",
+            "label": "Consultar disponibilidad"
+          }
+        ]
+      },
+      "tags": {
+        "type": "array",
+        "label": "Etiquetas comerciales",
+        "input": "collection",
+        "fields": {
+          "name": {
+            "type": "string",
+            "label": "Etiqueta",
+            "input": "text",
+            "validate": true
+          }
+        }
+      },
+      "attributes": {
+        "type": "array",
+        "label": "Características",
+        "input": "collection",
+        "fields": {
+          "name": {
+            "type": "string",
+            "label": "Nombre",
+            "input": "text",
+            "validate": true
+          },
+          "value": {
+            "type": "string",
+            "label": "Valor",
+            "input": "text",
+            "validate": true
+          }
+        }
+      },
+      "gallery": {
+        "type": "array",
+        "label": "Imágenes adicionales",
+        "input": "collection",
+        "fields": {
+          "image": {
+            "type": "string",
+            "label": "Imagen",
+            "input": "image",
+            "validate": true
+          },
+          "alt": {
+            "type": "string",
+            "label": "Texto alternativo",
+            "input": "text",
+            "validate": true
+          }
+        }
+      },
+      "actionLabel": {
+        "type": "string",
+        "label": "Texto de acción",
+        "input": "text",
+        "validate": true
+      },
+      "includeNameInWhatsapp": {
+        "type": "boolean",
+        "label": "Incluir nombre en mensaje WhatsApp",
+        "input": "checkbox"
+      }
+    },
+    "pricingPackages": {
+      "priceMode": {
+        "type": "string",
+        "label": "Presentación del precio",
+        "input": "select",
+        "validate": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "Sin precio"
+          },
+          {
+            "value": "fixed",
+            "label": "Fijo"
+          },
+          {
+            "value": "from",
+            "label": "Desde"
+          },
+          {
+            "value": "text",
+            "label": "Texto"
+          },
+          {
+            "value": "consult",
+            "label": "Consultar"
+          }
+        ]
+      },
+      "price": {
+        "type": "string",
+        "label": "Importe o texto del precio",
+        "input": "text",
+        "validate": true
+      },
+      "oldPrice": {
+        "type": "string",
+        "label": "Precio anterior",
+        "input": "text",
+        "validate": true
+      },
+      "currency": {
+        "type": "string",
+        "label": "Moneda (vacío: heredar negocio)",
+        "input": "text",
+        "validate": true
+      },
+      "icon": {
+        "type": "string",
+        "label": "Icono del paquete (texto o símbolo)",
+        "input": "text",
+        "validate": true
+      },
+      "period": {
+        "type": "string",
+        "label": "Periodicidad informativa",
+        "input": "select",
+        "validate": true,
+        "options": [
+          {
+            "value": "",
+            "label": "Sin periodicidad"
+          },
+          {
+            "value": "once",
+            "label": "Pago único"
+          },
+          {
+            "value": "month",
+            "label": "Mes"
+          },
+          {
+            "value": "year",
+            "label": "Año"
+          },
+          {
+            "value": "session",
+            "label": "Sesión"
+          },
+          {
+            "value": "person",
+            "label": "Persona"
+          },
+          {
+            "value": "hour",
+            "label": "Hora"
+          },
+          {
+            "value": "custom",
+            "label": "Personalizada"
+          }
+        ]
+      },
+      "duration": {
+        "type": "string",
+        "label": "Duración / periodicidad personalizada",
+        "input": "text",
+        "validate": true
+      },
+      "conditions": {
+        "type": "string",
+        "label": "Condiciones",
+        "input": "textarea",
+        "validate": true
+      },
+      "badge": {
+        "type": "string",
+        "label": "Etiqueta",
+        "input": "text",
+        "validate": true
+      },
+      "highlighted": {
+        "type": "boolean",
+        "label": "Destacar manualmente",
+        "input": "checkbox"
+      },
+      "actionLabel": {
+        "type": "string",
+        "label": "Texto de acción",
+        "input": "text",
+        "validate": true
+      },
+      "features": {
+        "type": "array",
+        "label": "Características del paquete",
+        "input": "collection",
+        "fields": {
+          "featureId": {
+            "type": "string",
+            "label": "Característica",
+            "input": "feature",
+            "validate": true
+          },
+          "included": {
+            "type": "boolean",
+            "label": "Incluida",
+            "input": "checkbox"
+          },
+          "value": {
+            "type": "string",
+            "label": "Valor informativo",
+            "input": "text",
+            "validate": true
+          }
+        }
+      }
+    },
+    "socialProof": {
+      "company": {
+        "type": "string",
+        "label": "Empresa (opcional)",
+        "input": "text",
+        "variants": [
+          "PSE2-Quote-Bubble",
+          "PSA1-Editorial-Float",
+          "PSA2-Editorial-Float",
+          "C4-Editorial-Quote-Layout",
+          "PSP1-Auto-Scroll-Rating-Marquee"
+        ]
+      },
+      "date": {
+        "type": "string",
+        "label": "Fecha (opcional)",
+        "input": "date",
+        "variants": [
+          "PSE2-Quote-Bubble",
+          "PSA1-Editorial-Float",
+          "PSA2-Editorial-Float",
+          "C4-Editorial-Quote-Layout",
+          "PSP1-Auto-Scroll-Rating-Marquee"
+        ]
+      }
+    },
+    "projects": {
+      "description": {
+        "type": "string",
+        "label": "Descripción del proyecto",
+        "input": "textarea",
+        "variants": [
+          "PA1-Infinite-Draggable-Grid",
+          "PA2-Full-Width-Slider",
+          "G4-Infinite-Draggable-Grid",
+          "G2-Full-Width-Slider"
+        ]
+      }
+    },
+    "branches": {
+      "phone": {
+        "type": "string",
+        "label": "Teléfono internacional",
+        "input": "tel"
+      },
+      "whatsapp": {
+        "type": "string",
+        "label": "WhatsApp internacional",
+        "input": "tel"
+      },
+      "email": {
+        "type": "string",
+        "label": "Correo electrónico",
+        "input": "email"
+      },
+      "hoursText": {
+        "type": "string",
+        "label": "Horarios",
+        "input": "textarea"
+      },
+      "mapUrl": {
+        "type": "string",
+        "label": "Enlace de mapa",
+        "input": "url"
+      }
+    }
+  },
+  "collectionVersion": 1,
+  "collectionLimit": 1000
+}

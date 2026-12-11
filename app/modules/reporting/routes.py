@@ -8,9 +8,17 @@ from app.modules.auth.dependencies import get_current_admin_user
 from app.modules.reporting.finance import FinanceService, OperatingCostInput
 from app.modules.reporting.insights import InsightsService
 from app.modules.reporting.marketing import MarketingService
-from app.modules.reporting.service import CHILE, CommercialReportingService, ReportPeriod
+from app.modules.reporting.service import (
+    CHILE,
+    CommercialReportingService,
+    ReportPeriod,
+)
 
-router = APIRouter(prefix="/admin/reports", tags=["admin-reports"], dependencies=[Depends(get_current_admin_user)])
+router = APIRouter(
+    prefix="/admin/reports",
+    tags=["admin-reports"],
+    dependencies=[Depends(get_current_admin_user)],
+)
 service = CommercialReportingService()
 insights = InsightsService()
 marketing_service = MarketingService()
@@ -37,7 +45,11 @@ def create_cost(payload: OperatingCostInput, user: dict = Depends(get_current_ad
 
 
 @router.put("/finance/costs/{cost_id}")
-def update_cost(cost_id: str, payload: OperatingCostInput, user: dict = Depends(get_current_admin_user)):
+def update_cost(
+    cost_id: str,
+    payload: OperatingCostInput,
+    user: dict = Depends(get_current_admin_user),
+):
     return finance_service.save(payload, user, cost_id)
 
 
@@ -54,7 +66,9 @@ def marketing(
 
 @router.get("/behavior")
 def behavior(
-    start: str | None = None, end: str | None = None, environment: Literal["current", "production", "test"] = "current"
+    start: str | None = None,
+    end: str | None = None,
+    environment: Literal["current", "production", "test"] = "current",
 ):
     return insights.behavior(ReportPeriod(start, end), environment)
 
@@ -83,8 +97,19 @@ def commercial_report(
     productType: Literal["", "website", "invitation"] = "",
     page: int = Query(1, ge=1),
     pageSize: int = Query(25, ge=1, le=100),
+    discountCode: str = Query("", max_length=32),
+    salesOnly: bool = False,
 ):
-    return service.report(ReportPeriod(start, end), environment, provider, productType, page, pageSize)
+    return service.report(
+        ReportPeriod(start, end),
+        environment,
+        provider,
+        productType,
+        page,
+        pageSize,
+        discountCode,
+        salesOnly,
+    )
 
 
 @router.get("/commercial.csv")
@@ -94,10 +119,12 @@ def commercial_csv(
     environment: Literal["current", "production", "test"] = "current",
     provider: Literal["", "transbank", "mercadopago"] = "",
     productType: Literal["", "website", "invitation"] = "",
+    discountCode: str = Query("", max_length=32),
+    salesOnly: bool = False,
 ):
     period = ReportPeriod(start, end)
     return StreamingResponse(
-        service.export(period, environment, provider, productType),
+        service.export(period, environment, provider, productType, discountCode, salesOnly),
         media_type="text/csv; charset=utf-8",
         headers={
             "Content-Disposition": f'attachment; filename="nuvly-ventas-{environment}-{period.start}-{period.end}.csv"',

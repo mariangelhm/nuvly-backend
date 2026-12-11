@@ -1,0 +1,5585 @@
+[
+  {
+    "id": "id-object",
+    "expected": false,
+    "reason": "El ID es una cadena no vacía.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": {},
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "id-array",
+    "expected": false,
+    "reason": "El ID es una cadena no vacía.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": [],
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "id-bool",
+    "expected": false,
+    "reason": "El ID es una cadena no vacía.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": true,
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "id-number",
+    "expected": false,
+    "reason": "El ID es una cadena no vacía.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": 7,
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "id-null",
+    "expected": false,
+    "reason": "El ID es una cadena no vacía.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": null,
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "id-empty",
+    "expected": false,
+    "reason": "El ID es una cadena no vacía.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "duplicate-id",
+    "expected": false,
+    "reason": "IDs únicos.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true
+                  },
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "category-object",
+    "expected": false,
+    "reason": "Referencia local tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": {}
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "category-array",
+    "expected": false,
+    "reason": "Referencia local tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": []
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "category-bool",
+    "expected": false,
+    "reason": "Referencia local tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": true
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "category-number",
+    "expected": false,
+    "reason": "Referencia local tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": 7
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "category-empty",
+    "expected": false,
+    "reason": "Referencia local tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": ""
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "category-missing",
+    "expected": false,
+    "reason": "Referencia local tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": "other-owner-category"
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "category-null",
+    "expected": true,
+    "reason": "Sin categoría es válido.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": null
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "category-valid",
+    "expected": true,
+    "reason": "Categoría de esta colección.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [
+                  {
+                    "id": "cat",
+                    "name": "Grupo",
+                    "order": 0,
+                    "enabled": true
+                  }
+                ],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": "cat"
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-root-on",
+    "expected": true,
+    "reason": "Solo bloques habilitados del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": "root-on"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-root-off",
+    "expected": false,
+    "reason": "Solo bloques habilitados del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": "root-off"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-nested-on",
+    "expected": true,
+    "reason": "Solo bloques habilitados del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": "nested-on"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-nested-off",
+    "expected": false,
+    "reason": "Solo bloques habilitados del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": "nested-off"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-nested-settings-off",
+    "expected": false,
+    "reason": "Solo bloques habilitados del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": "nested-settings-off"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-missing",
+    "expected": false,
+    "reason": "Solo bloques habilitados del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": "missing"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-block-other-site",
+    "expected": false,
+    "reason": "Solo bloques habilitados del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": "block-other-site"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "page-page-on",
+    "expected": true,
+    "reason": "Solo páginas habilitadas del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "page",
+                      "pageId": "page-on"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "page-page-off",
+    "expected": false,
+    "reason": "Solo páginas habilitadas del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "page",
+                      "pageId": "page-off"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "page-settings-off",
+    "expected": false,
+    "reason": "Solo páginas habilitadas del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "page",
+                      "pageId": "settings-off"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "page-missing",
+    "expected": false,
+    "reason": "Solo páginas habilitadas del sitio.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "page",
+                      "pageId": "missing"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "action-type-object",
+    "expected": false,
+    "reason": "Tipo de acción conocido.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": {}
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "action-type-array",
+    "expected": false,
+    "reason": "Tipo de acción conocido.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": []
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "action-type-bool",
+    "expected": false,
+    "reason": "Tipo de acción conocido.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": true
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "action-type-number",
+    "expected": false,
+    "reason": "Tipo de acción conocido.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": 7
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "action-type-null",
+    "expected": false,
+    "reason": "Tipo de acción conocido.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": null
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "action-type-empty",
+    "expected": false,
+    "reason": "Tipo de acción conocido.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": ""
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "external-valid",
+    "expected": true,
+    "reason": "HTTPS público.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "external",
+                      "url": "https://example.com/valid"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "external-invalid",
+    "expected": false,
+    "reason": "No ejecutar javascript.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "external",
+                      "url": "javascript:alert(1)"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "inactive-item-invalid-action",
+    "expected": false,
+    "reason": "Desactivar no omite validación de datos guardados.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": false,
+                    "action": {
+                      "type": "section",
+                      "blockId": "missing"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "media-url-invalid",
+    "expected": false,
+    "reason": "URL multimedia segura.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "media": {
+                      "url": "javascript:alert(1)"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-reference-object",
+    "expected": false,
+    "reason": "Referencia de bloque tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": {}
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-reference-array",
+    "expected": false,
+    "reason": "Referencia de bloque tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": []
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-reference-bool",
+    "expected": false,
+    "reason": "Referencia de bloque tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": true
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-reference-number",
+    "expected": false,
+    "reason": "Referencia de bloque tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": 7
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-reference-null",
+    "expected": false,
+    "reason": "Referencia de bloque tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": null
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "section-reference-empty",
+    "expected": false,
+    "reason": "Referencia de bloque tipada.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "action": {
+                      "type": "section",
+                      "blockId": ""
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "visibility-is-not-url-false",
+    "expected": true,
+    "reason": "Las banderas de visibilidad no son destinos.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": null
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {
+            "elementVisibility": {
+              "loginUrl": false,
+              "buttonUrl": false,
+              "serviceImage1": false
+            }
+          }
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "visibility-is-not-url-true",
+    "expected": true,
+    "reason": "Las banderas de visibilidad no son destinos.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": null
+                  }
+                ]
+              }
+            }
+          },
+          "settings": {
+            "elementVisibility": {
+              "loginUrl": true,
+              "buttonUrl": true,
+              "serviceImage1": true
+            }
+          }
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "actual-url-boolean-rejected",
+    "expected": false,
+    "reason": "Un destino real no admite booleanos.",
+    "document": {
+      "title": "Paridad",
+      "blocks": [
+        {
+          "id": "source",
+          "type": "services",
+          "variant": "SE1-Glass-Card",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "collections": {
+              "itemsText": {
+                "version": 1,
+                "categories": [],
+                "items": [
+                  {
+                    "id": "row-a",
+                    "name": "Servicio",
+                    "order": 0,
+                    "enabled": true,
+                    "categoryId": null
+                  }
+                ]
+              }
+            },
+            "buttonUrl": true
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-on",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": true,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        },
+        {
+          "id": "root-off",
+          "type": "content",
+          "variant": "COE1-Focus-Reveal",
+          "enabled": false,
+          "order": 1,
+          "props": {
+            "title": "Destino"
+          },
+          "settings": {}
+        }
+      ],
+      "pages": [
+        {
+          "id": "page-on",
+          "kind": "linked",
+          "title": "Activa",
+          "path": "/activa",
+          "enabled": true,
+          "blocks": [
+            {
+              "id": "nested-on",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "page-off",
+          "kind": "linked",
+          "title": "Oculta",
+          "path": "/oculta",
+          "enabled": false,
+          "blocks": [
+            {
+              "id": "nested-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        },
+        {
+          "id": "settings-off",
+          "kind": "linked",
+          "title": "Oculta configuración",
+          "path": "/oculta-config",
+          "enabled": true,
+          "settings": {
+            "enabled": false
+          },
+          "blocks": [
+            {
+              "id": "nested-settings-off",
+              "type": "content",
+              "variant": "COE1-Focus-Reveal",
+              "enabled": true,
+              "order": 1,
+              "props": {
+                "title": "Destino"
+              },
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

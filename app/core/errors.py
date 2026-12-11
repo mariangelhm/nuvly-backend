@@ -17,7 +17,8 @@ class NuvlyError(Exception):
 
 
 def _request_context(request: Request) -> str:
-    return f"{request.method} {request.url.path}"
+    route = getattr(request.scope.get("route"), "path", "unmatched")
+    return f"{request.method} {route}"
 
 
 def _validation_details(exc: RequestValidationError) -> list[dict[str, object]]:
@@ -99,11 +100,16 @@ async def handle_response_validation_error(request: Request, exc: ResponseValida
 async def handle_unexpected_error(request: Request, exc: Exception):
     frames = [(frame.filename, frame.lineno, frame.name) for frame in traceback.extract_tb(exc.__traceback__)]
     logger.error(
-        "Unhandled exception | request=%s type=%s frames=%s", _request_context(request), type(exc).__name__, frames
+        "Unhandled exception | request=%s type=%s frames=%s",
+        _request_context(request),
+        type(exc).__name__,
+        frames,
+        extra={"requestId": request.scope.get("nuvly_request_id")},
     )
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={"error": {"code": "INTERNAL_SERVER_ERROR", "message": "Internal server error."}},
+        headers={"X-Request-ID": request.scope["nuvly_request_id"]} if request.scope.get("nuvly_request_id") else None,
     )
 
 

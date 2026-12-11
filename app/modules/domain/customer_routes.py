@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Query, Request
 
 from app.core.rate_limits import consume_rate_limit
 from app.modules.auth.dependencies import get_current_user, get_current_user_optional
+from app.modules.domain.repository import DomainRepository
 from app.modules.domain.schemas import (
     CustomerInvitationResponse,
     CustomerInvitationUpdate,
@@ -19,10 +20,23 @@ from app.modules.domain.services import (
     CUSTOMER_WEBSITE_CONFIG,
     CustomerProjectService,
 )
+from app.modules.payments.billing import customer_billing
+from app.modules.payments.schemas import CustomerBillingResponse
 
 router = APIRouter(prefix="/customer", tags=["customer"])
 invitation_service = CustomerProjectService(CUSTOMER_INVITATION_CONFIG)
 website_service = CustomerProjectService(CUSTOMER_WEBSITE_CONFIG)
+billing_repository = DomainRepository()
+
+
+@router.get("/billing", response_model=CustomerBillingResponse)
+def list_customer_billing(
+    current_user: dict = Depends(get_current_user),
+    limit: int = Query(default=10, ge=1, le=200),
+    skip: int = Query(default=0, ge=0),
+):
+    # Read recorded payments only: no gateway verification, publication or emails.
+    return customer_billing(billing_repository, current_user.get("id"), limit, skip)
 
 
 @router.post("/invitations/{project_id}/claim", response_model=CustomerInvitationResponse)

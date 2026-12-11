@@ -20,7 +20,10 @@ def _collect_document_blocks(document: Dict[str, Any]) -> List[Dict[str, Any]]:
         for page in pages:
             collected.extend(block for block in page.get("blocks") or [] if block.get("enabled") is not False)
         return collected
-    return [block for block in document.get("blocks") or [] if block.get("enabled") is not False]
+    blocks = list(document.get("blocks") or [])
+    for page in (document.get("metadata") or {}).get("linkedPages") or []:
+        blocks.extend(page.get("blocks") or [])
+    return [block for block in blocks if block.get("enabled") is not False]
 
 
 def _resolve_block_component_code(block: Dict[str, Any]) -> str:

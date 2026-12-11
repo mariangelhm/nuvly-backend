@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from types import SimpleNamespace
 
 from fastapi import FastAPI
 from starlette.requests import Request
@@ -23,6 +24,7 @@ def _build_request() -> Request:
             "method": "GET",
             "root_path": "",
             "path": "/api/pricing/components",
+            "route": SimpleNamespace(path="/api/pricing/components"),
             "headers": [],
         }
     )

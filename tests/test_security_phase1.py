@@ -27,11 +27,14 @@ def request(method="POST", **headers):
 
 
 def exchange(app, method, path, headers=None, body=None):
+    path, _, query = path.partition("?")
+
     async def run():
         messages = []
 
         async def receive():
-            return {"type": "http.request", "body": json.dumps(body or {}).encode(), "more_body": False}
+            content = body if isinstance(body, bytes) else json.dumps(body).encode() if body is not None else b""
+            return {"type": "http.request", "body": content, "more_body": False}
 
         async def send(message):
             messages.append(message)
@@ -39,13 +42,13 @@ def exchange(app, method, path, headers=None, body=None):
         await app(
             {
                 "type": "http",
-                "asgi": {"version": "3.0"},
+                "asgi": {"version": "3.0", "spec_version": "2.4"},
                 "http_version": "1.1",
                 "scheme": "https",
                 "method": method,
                 "path": path,
                 "raw_path": path.encode(),
-                "query_string": b"",
+                "query_string": query.encode(),
                 "root_path": "",
                 "server": ("api.test", 443),
                 "client": ("test", 1),
@@ -57,7 +60,10 @@ def exchange(app, method, path, headers=None, body=None):
             send,
         )
         start = next(m for m in messages if m["type"] == "http.response.start")
-        return start["status"], dict(start["headers"]), json.loads(b"".join(m.get("body", b"") for m in messages))
+        response_headers = dict(start["headers"])
+        content = b"".join(m.get("body", b"") for m in messages)
+        payload = json.loads(content) if content and b"json" in response_headers.get(b"content-type", b"") else content
+        return start["status"], response_headers, payload
 
     return asyncio.run(run())
 
@@ -285,7 +291,8 @@ def test_cors_configuration_rejects_ambiguous_or_wildcard_origins(origin):
         Settings(_env_file=None, MONGODB_URI="mongodb://offline", CORS_ORIGINS=origin, APP_ENV="test")
 
 
-def test_production_configuration_requires_trusted_https_origins():
+@pytest.mark.parametrize("environment", ["production", "staging", "uat"])
+def test_production_configuration_requires_trusted_https_origins(environment):
     from pydantic import ValidationError
 
     from app.core.config import Settings
@@ -293,7 +300,8 @@ def test_production_configuration_requires_trusted_https_origins():
     config = dict(
         _env_file=None,
         MONGODB_URI="mongodb://offline",
-        APP_ENV="production",
+        APP_ENV=environment,
+        MONGODB_DB_NAME="synthetic_deployed_database",
         PUBLIC_BASE_URL="https://api.test",
         FRONTEND_PUBLIC_BASE_URL="https://front.test",
         CORS_ORIGINS="https://front.test",

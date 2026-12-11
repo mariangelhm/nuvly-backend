@@ -19,6 +19,8 @@ El runner usa fixtures y un directorio temporal, bloquea conexiones de red y no 
 
 Guías operativas: [contratos y concurrencia](docs/api-contracts.md), [paginación](docs/customer-product-pagination.md), [uploads durables](docs/media-storage.md), [límites antiabuso](docs/abuse-limits.md) y [activación de Webpay](docs/production-payments.md). Las variables del entorno están en `.env.example`; los secretos se configuran fuera del repositorio.
 
+El roadmap de producto se administra desde la vista admin del frontend mediante `GET/PUT /api/admin/roadmap/web`, exclusivos de administradores. La colección `product_roadmaps` conserva la lista con una revisión para rechazar escrituras obsoletas (409). Antes del primer guardado, el GET ofrece las once ideas iniciales de `app/modules/roadmap/web_defaults.json` sin escribir en Mongo. El roadmap no habilita componentes comerciales ni cambia precios.
+
 Antes de promover una versión, verificar en staging TLS de Mongo, índices, restore de backups/assets, dos sesiones guardando el mismo borrador, aislamiento de clientes y retorno de pago. Conservar artefacto y configuración anteriores para rollback. Deshabilitar cobros nuevos antes de revertir un adaptador de pago; no eliminar pagos, snapshots ni uploads durante la reversión. Verificar compatibilidad de datos antes de revertir código que cambie esquemas. Los tests locales no habilitan producción automáticamente.
 
 ## Inicio rápido (entorno ya instalado)
@@ -329,6 +331,8 @@ Estas operaciones se realizan explícitamente contra el entorno autorizado; no s
 ejecutan al arrancar ni al instalar el código.
 
 ## Deploy en Render
+
+Para el nuevo destino Google Cloud, usar la [guía de Cloud Run](docs/google-cloud.md), `Dockerfile`, `cloudbuild.yaml` y `deploy/cloud-run.yaml.example`. El montaje de Cloud Storage sustituye al disco local sin cambiar las rutas públicas de uploads. Los comandos siguientes de Render corresponden al alojamiento anterior.
 
 Las imágenes de producción requieren un volumen durable configurado. Ver
 [almacenamiento y restauración de media](docs/media-storage.md) antes de desplegar;

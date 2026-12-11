@@ -1,0 +1,159 @@
+{
+  "profile": {
+    "name": "Café real",
+    "phone": "+56 2 2345 6789",
+    "whatsapp": "+56 9 1234 5678",
+    "email": "hola@example.com",
+    "whatsappMessage": "Hola & café",
+    "websiteUrl": "https://example.com",
+    "primaryLocationId": "south",
+    "regional": {
+      "timezone": "America/Santiago"
+    },
+    "hours": {
+      "monday": {
+        "mode": "intervals",
+        "intervals": [
+          {
+            "start": "22:00",
+            "end": "02:00",
+            "nextDay": true
+          }
+        ]
+      },
+      "sunday": {
+        "mode": "closed",
+        "intervals": []
+      }
+    },
+    "locations": [
+      {
+        "id": "north",
+        "name": "Norte",
+        "address": "Calle norte",
+        "city": "Santiago",
+        "country": "CL",
+        "hoursMode": "hidden",
+        "enabled": true,
+        "order": 1,
+        "phone": "+56 2 3456 7890"
+      },
+      {
+        "id": "south",
+        "name": "Sur",
+        "address": "Calle sur",
+        "hoursMode": "inherit",
+        "enabled": true,
+        "order": 0
+      }
+    ],
+    "socialLinks": [
+      {
+        "id": "ig",
+        "platform": "instagram",
+        "label": "Instagram real",
+        "url": "https://instagram.com/real",
+        "enabled": true,
+        "order": 1
+      },
+      {
+        "id": "old",
+        "platform": "x",
+        "url": "https://x.com/old",
+        "enabled": false,
+        "order": 0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "source": "name",
+      "expected": "Café real"
+    },
+    {
+      "source": "phoneUrl",
+      "expected": "tel:+56223456789"
+    },
+    {
+      "source": "whatsappUrl",
+      "expected": "https://wa.me/56912345678?text=Hola%20%26%20caf%C3%A9"
+    },
+    {
+      "source": "emailUrl",
+      "expected": "mailto:hola@example.com"
+    },
+    {
+      "source": "address",
+      "expected": "Calle sur"
+    },
+    {
+      "source": "address",
+      "binding": {
+        "locationId": "north"
+      },
+      "expected": "Calle norte, Santiago, CL"
+    },
+    {
+      "source": "address",
+      "binding": {
+        "locationId": "missing"
+      },
+      "expected": ""
+    },
+    {
+      "source": "hours",
+      "expected": "Lunes: 22:00–02:00 (+1 día); Domingo: Cerrado (America/Santiago)"
+    },
+    {
+      "source": "hours",
+      "binding": {
+        "locationId": "north"
+      },
+      "expected": ""
+    },
+    {
+      "source": "instagram",
+      "expected": "https://instagram.com/real"
+    },
+    {
+      "source": "tiktok",
+      "expected": ""
+    },
+    {
+      "source": "socialLinks",
+      "expected": "Instagram real|https://instagram.com/real"
+    },
+    {
+      "source": "contactDetails",
+      "expected": "Teléfono|+56 2 2345 6789\nWhatsApp|+56 9 1234 5678\nCorreo|hola@example.com\nDirección|Calle sur\nHorarios|Lunes: 22:00–02:00 (+1 día); Domingo: Cerrado (America/Santiago)"
+    },
+    {
+      "source": "hours",
+      "binding": {
+        "locationId": "missing"
+      },
+      "expected": ""
+    },
+    {
+      "source": "phoneUrl",
+      "binding": {
+        "locationId": "north"
+      },
+      "expected": "tel:+56234567890"
+    },
+    {
+      "source": "phoneUrl",
+      "binding": {
+        "locationId": "missing"
+      },
+      "expected": ""
+    },
+    {
+      "source": "whatsappUrl",
+      "binding": {
+        "locationId": "north"
+      },
+      "expected": ""
+    }
+  ]
+}

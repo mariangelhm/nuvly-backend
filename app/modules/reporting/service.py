@@ -35,7 +35,11 @@ class ReportPeriod:
             self.start = date.fromisoformat(start) if start else today.replace(day=1)
             self.end = date.fromisoformat(end) if end else today
         except ValueError, TypeError:
-            raise NuvlyError("Usa fechas válidas con formato año-mes-día.", 422, "INVALID_REPORT_DATES")
+            raise NuvlyError(
+                "Usa fechas válidas con formato año-mes-día.",
+                422,
+                "INVALID_REPORT_DATES",
+            )
         if self.end < self.start or (self.end - self.start).days >= 366:
             raise NuvlyError(
                 "Elige un período de hasta 366 días y una fecha final posterior a la inicial.",
@@ -49,7 +53,11 @@ class ReportPeriod:
         return value is not None and self.since <= value < self.until
 
     def as_dict(self):
-        return {"start": self.start.isoformat(), "end": self.end.isoformat(), "timezone": "America/Santiago"}
+        return {
+            "start": self.start.isoformat(),
+            "end": self.end.isoformat(),
+            "timezone": "America/Santiago",
+        }
 
 
 def money(value):
@@ -61,7 +69,11 @@ def money(value):
 
 
 def payment_environment(payment):
-    if payment.get("testMode") is True or payment.get("environment") in ("integration", "test", "sandbox"):
+    if payment.get("testMode") is True or payment.get("environment") in (
+        "integration",
+        "test",
+        "sandbox",
+    ):
         return "test"
     if payment.get("environment") == "production":
         return "production"
@@ -69,17 +81,29 @@ def payment_environment(payment):
     return "unknown"
 
 
-def selected_payment(payment, period, environment, provider="", product_type=""):
+def selected_payment(
+    payment,
+    period,
+    environment,
+    provider="",
+    product_type="",
+    discount_code="",
+    sales_only=False,
+):
     if payment_environment(payment) != environment or payment.get("currency", "CLP") != "CLP":
         return None
     if provider and payment.get("provider") != provider:
         return None
     if product_type and payment.get("projectType") != product_type:
         return None
+    if discount_code and str(payment.get("discountCode") or "").strip().upper() != discount_code.strip().upper():
+        return None
     created = parsed_time(payment.get("createdAt"))
     paid = parsed_time(payment.get("paidAt") or payment.get("updatedAt") or payment.get("createdAt"))
     refunded = parsed_time(payment.get("refundedAt") or payment.get("updatedAt"))
     approved = payment.get("status") in ("paid", "refunded") and period.includes(paid)
+    if sales_only and not approved:
+        return None
     refund_amount = payment.get("refundedAmount", payment.get("refundAmount"))
     refund_amount = (
         money(refund_amount)
@@ -114,6 +138,9 @@ def payment_row(payment, event):
             "createdAt",
             "paidAt",
             "planTier",
+            "discountCode",
+            "discountAmount",
+            "subtotalAmount",
         )
     } | {
         "refundAmount": float(event["refund"]),
@@ -122,18 +149,35 @@ def payment_row(payment, event):
 
 
 def build_commercial_report(
-    records, period, environment="production", provider="", product_type="", page=1, page_size=25
+    records,
+    period,
+    environment="production",
+    provider="",
+    product_type="",
+    page=1,
+    page_size=25,
+    discount_code="",
+    sales_only=False,
 ):
     gross = refunds = Decimal(0)
     counts = Counter()
     days = defaultdict(lambda: {"sales": Decimal(0), "refunds": Decimal(0), "count": 0})
     products = defaultdict(lambda: {"amount": Decimal(0), "count": 0})
     providers = defaultdict(lambda: {"amount": Decimal(0), "count": 0})
+    discounts = defaultdict(lambda: {"amount": Decimal(0), "count": 0, "discountAmount": Decimal(0)})
     customers = set()
     rows = []
     total = 0
     for payment in records:
-        event = selected_payment(payment, period, environment, provider, product_type)
+        event = selected_payment(
+            payment,
+            period,
+            environment,
+            provider,
+            product_type,
+            discount_code,
+            sales_only,
+        )
         if not event:
             continue
         amount = money(payment.get("amount"))
@@ -149,6 +193,10 @@ def build_commercial_report(
         if event["approved"]:
             counts["approved"] += 1
             gross += amount
+            code = str(payment.get("discountCode") or "").strip().upper()
+            discounts[code]["amount"] += amount
+            discounts[code]["count"] += 1
+            discounts[code]["discountAmount"] += money(payment.get("discountAmount")) or Decimal(0)
             day = days[event["paid"].astimezone(CHILE).date().isoformat()]
             day["sales"] += amount
             day["count"] += 1
@@ -203,6 +251,15 @@ def build_commercial_report(
         "daily": daily,
         "byProduct": groups(products),
         "byProvider": groups(providers),
+        "byDiscount": [
+            {
+                "code": code,
+                "amount": float(value["amount"]),
+                "count": value["count"],
+                "discountAmount": float(value["discountAmount"]),
+            }
+            for code, value in sorted(discounts.items(), key=lambda item: item[1]["amount"], reverse=True)
+        ],
         "payments": rows,
         "total": total,
         "page": page,
@@ -219,20 +276,48 @@ class CommercialReportingService:
     def __init__(self, repository=None):
         self.repository = repository or DomainRepository()
 
-    def report(self, period, environment="current", provider="", product_type="", page=1, page_size=25):
+    def report(
+        self,
+        period,
+        environment="current",
+        provider="",
+        product_type="",
+        page=1,
+        page_size=25,
+        discount_code="",
+        sales_only=False,
+    ):
         environment = resolve_report_environment(environment)
         records = list(self.repository.iter_commercial_payments(period.since, period.until))
-        report = build_commercial_report(records, period, environment, provider, product_type, page, page_size)
+        report = build_commercial_report(
+            records,
+            period,
+            environment,
+            provider,
+            product_type,
+            page,
+            page_size,
+            discount_code,
+            sales_only,
+        )
         approved = Counter()
         for payment in records:
             mode = payment_environment(payment)
-            event = selected_payment(payment, period, mode, provider, product_type)
+            event = selected_payment(payment, period, mode, provider, product_type, discount_code, sales_only)
             if event and event["approved"] and money(payment.get("amount")) is not None:
                 approved[mode] += 1
         report["approvedByEnvironment"] = {key: approved[key] for key in ("production", "test", "unknown")}
         return report
 
-    def export(self, period, environment, provider="", product_type=""):
+    def export(
+        self,
+        period,
+        environment,
+        provider="",
+        product_type="",
+        discount_code="",
+        sales_only=False,
+    ):
         environment = resolve_report_environment(environment)
         buffer = StringIO()
         writer = csv.writer(buffer, delimiter=";")
@@ -251,11 +336,21 @@ class CommercialReportingService:
                 "Fecha creación UTC",
                 "Correo",
                 "Ambiente",
+                "Código de descuento",
+                "Descuento CLP",
             ]
         )
         yield "\ufeff" + buffer.getvalue()
         for payment in self.repository.iter_commercial_payments(period.since, period.until):
-            event = selected_payment(payment, period, environment, provider, product_type)
+            event = selected_payment(
+                payment,
+                period,
+                environment,
+                provider,
+                product_type,
+                discount_code,
+                sales_only,
+            )
             if not event or money(payment.get("amount")) is None:
                 continue
             buffer.seek(0)
@@ -280,6 +375,8 @@ class CommercialReportingService:
                     csv_cell(payment.get("createdAt")),
                     csv_cell(payment.get("receiptEmailStatus")),
                     environment,
+                    csv_cell(payment.get("discountCode")),
+                    csv_cell(payment.get("discountAmount", 0)),
                 ]
             )
             yield buffer.getvalue()

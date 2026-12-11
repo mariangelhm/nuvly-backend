@@ -4,7 +4,12 @@ from fastapi import FastAPI
 from app.core.errors import NuvlyError
 from app.modules.auth import dependencies
 from app.modules.reporting.routes import router
-from app.modules.reporting.service import CommercialReportingService, ReportPeriod, build_commercial_report, csv_cell
+from app.modules.reporting.service import (
+    CommercialReportingService,
+    ReportPeriod,
+    build_commercial_report,
+    csv_cell,
+)
 from app.modules.support.routes import admin_router
 
 
@@ -46,6 +51,88 @@ def test_sales_exclude_tests_unknown_pending_failed_and_bad_amounts():
     assert report["total"] == 3
     tests = build_commercial_report(rows, ReportPeriod("2026-11-01", "2026-11-30"), "test")
     assert tests["summary"]["grossSales"] == 1000
+
+
+def test_discount_sales_are_aggregated_before_pagination_and_filtered_by_approval_date():
+    period = ReportPeriod("2026-11-02", "2026-11-08")
+    rows = [
+        payment(discountCode="LANZA", discountAmount=200),
+        payment(
+            id="second",
+            discountCode="LANZA",
+            discountAmount=100,
+            projectType="invitation",
+        ),
+        payment(id="no-code"),
+        payment(id="pending", status="pending", discountCode="LANZA", discountAmount=500),
+        payment(id="test", environment="integration", discountCode="LANZA"),
+        payment(id="outside", paidAt="2026-11-01T04:00:00Z", discountCode="LANZA"),
+        payment(
+            id="returned",
+            status="refunded",
+            discountCode="OTRO",
+            refundedAt="2026-11-04T12:00:00Z",
+        ),
+    ]
+    report = build_commercial_report(rows, period, page_size=1, sales_only=True)
+    assert report["total"] == 4
+    assert len(report["payments"]) == 1
+    assert report["payments"][0]["discountCode"] == "LANZA"
+    assert report["payments"][0]["discountAmount"] == 200
+    by_code = {row["code"]: row for row in report["byDiscount"]}
+    assert by_code["LANZA"] == {
+        "code": "LANZA",
+        "amount": 2000,
+        "count": 2,
+        "discountAmount": 300,
+    }
+    assert by_code[""]["count"] == 1
+    assert report["summary"]["refunds"] == 1000
+    selected = build_commercial_report(rows, period, product_type="website", discount_code=" lanza ", sales_only=True)
+    assert selected["total"] == 1
+    assert selected["summary"]["grossSales"] == 1000
+
+
+def test_discount_export_matches_sales_filters_and_includes_code_and_amount():
+    import csv
+    from io import StringIO
+
+    class Repo:
+        def iter_commercial_payments(self, *_):
+            return iter(
+                [
+                    payment(discountCode="LANZA", discountAmount=200),
+                    payment(id="pending", status="pending", discountCode="LANZA"),
+                    payment(id="other", discountCode="OTRO"),
+                ]
+            )
+
+    content = "".join(
+        CommercialReportingService(Repo()).export(
+            ReportPeriod("2026-11-01", "2026-11-30"),
+            "production",
+            discount_code="LANZA",
+            sales_only=True,
+        )
+    )
+    rows = list(csv.DictReader(StringIO(content.lstrip("\ufeff")), delimiter=";"))
+    assert len(rows) == 1
+    assert rows[0]["Código de descuento"] == "LANZA"
+    assert rows[0]["Descuento CLP"] == "200"
+
+
+def test_commercial_repository_projects_discount_fields():
+    from app.modules.domain.repository import DomainRepository
+
+    class Collection:
+        def aggregate(self, pipeline, **_):
+            fields = pipeline[-1]["$project"]
+            assert all(fields[key] == 1 for key in ("discountCode", "discountAmount", "subtotalAmount"))
+            return iter([])
+
+    repository = DomainRepository()
+    repository.collection = lambda _: Collection()
+    list(repository.iter_commercial_payments(None, None))
 
 
 def test_refund_of_previous_month_and_partial_refund_use_event_date():
@@ -125,7 +212,11 @@ def test_reports_require_admin_on_server(monkeypatch, path):
     app = FastAPI()
     app.include_router(router, prefix="/api")
     app.include_router(admin_router, prefix="/api")
-    monkeypatch.setattr(dependencies, "get_current_internal_user", lambda _: {"id": "dev", "internalRole": "developer"})
+    monkeypatch.setattr(
+        dependencies,
+        "get_current_internal_user",
+        lambda _: {"id": "dev", "internalRole": "developer"},
+    )
     route = next(
         r
         for r in [*router.routes, *admin_router.routes]

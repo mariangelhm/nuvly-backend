@@ -12,4 +12,5 @@ google-auth[requests]>=2.40.0
 requests>=2.34.2
 reportlab>=4.4,<6
 Pillow>=11
+pypdf>=7.0.1,<8
 tzdata>=2025.2

@@ -17,8 +17,11 @@ from app.core.errors import NuvlyError
 from app.core.utils import new_id, slugify, utc_now_iso
 from app.core.value_types import clp_amount
 from app.modules.domain.commercial_rules import CommercialRulesService
+from app.modules.domain.image_limits import validate_project_media_quota
+from app.modules.domain.component_contracts import assert_website_components
 from app.modules.domain.configs import TemplateConfig
 from app.modules.domain.defaults import default_template_document
+from app.modules.domain.destinations import assert_website_destinations
 from app.modules.domain.normalizer import normalize_document
 from app.modules.domain.project_support import (
     COMMON_EXPERIENCE_FIELDS,
@@ -32,6 +35,7 @@ from app.modules.domain.project_support import (
 from app.modules.domain.public_projection import public_metadata
 from app.modules.domain.repository import DomainRepository
 from app.modules.domain.schemas import PublishRequest
+from app.modules.media.library import public_resources, referenced_ids, validate_references
 from app.modules.pricing.service import PricingPlanService
 
 logger = logging.getLogger(__name__)
@@ -153,10 +157,12 @@ class TemplateService:
         document = normalize_document(document, "templateStatus")
         document = self._apply_template_base_price_defaults(document)
         document = self.commercial_rules.validate_document(document)
+        validate_project_media_quota(document)
         self._ensure_slug_available(document["slug"])
         logger.info("Template created | collection=%s id=%s", self.config.collection, document["id"])
+        validate_references(document, system=True)
         stored = self.repository.insert_document(self.config.collection, document, self.config.duplicate_message)
-        return _decorate_public_media(stored, base_url=base_url)
+        return _decorate_public_media(stored, base_url=base_url, private=True)
 
     def _merge_missing_template_fields(self, current: Dict[str, Any], document: Dict[str, Any]) -> Dict[str, Any]:
         merged = deepcopy(document)
@@ -232,8 +238,12 @@ class TemplateService:
         document = normalize_document(document, "templateStatus")
         document = self._apply_template_base_price_defaults(document)
         document = self.commercial_rules.validate_document(document)
+        validate_project_media_quota(document)
         self._ensure_slug_available(document["slug"], current_id=template_id)
         logger.info("Template updated | collection=%s id=%s", self.config.collection, template_id)
+        validate_references(document, system=True)
+        if "publishedMediaAssetIds" in current:
+            document["publishedMediaAssetIds"] = current["publishedMediaAssetIds"]
         stored = self.repository.replace_document(
             self.config.collection,
             template_id,
@@ -243,7 +253,7 @@ class TemplateService:
             self.config.duplicate_message,
             expected_updated_at=current.get("updatedAt"),
         )
-        return _decorate_public_media(stored, base_url=base_url)
+        return _decorate_public_media(stored, base_url=base_url, private=True)
 
     def update_status(
         self,
@@ -293,6 +303,9 @@ class TemplateService:
         current = self._get_template_document(template_id)
         now = utc_now_iso()
         document = deepcopy(current)
+        if self.config.entity_kind == "website":
+            assert_website_destinations(document)
+            assert_website_components(document)
         if document["templateStatus"] != "published":
             document["templateStatus"] = "published"
             append_status_history(document, "templateStatus", changed_by, reason)
@@ -300,6 +313,7 @@ class TemplateService:
         document = normalize_document(document, "templateStatus")
         document = self._apply_template_base_price_defaults(document, publish_request=publish_request)
         document = self.commercial_rules.validate_document(document)
+        validate_project_media_quota(document)
 
         latest = self.repository.find_documents(
             self.config.snapshot_collection, {"sourceId": template_id}, limit=1, sort_field="version", sort_direction=-1
@@ -315,6 +329,9 @@ class TemplateService:
             "createdAt": now,
             "publishedAt": now,
         }
+        validate_references(document, system=True)
+        snapshot["mediaAssetIds"] = sorted(referenced_ids(snapshot))
+        document["publishedMediaAssetIds"] = snapshot["mediaAssetIds"]
         self.repository.insert_document(
             self.config.snapshot_collection,
             snapshot,
@@ -344,7 +361,7 @@ class TemplateService:
             snapshot["id"],
             version,
         )
-        return _decorate_public_media(snapshot, base_url=base_url)
+        return _decorate_public_media(snapshot, base_url=base_url, private=True)
 
     def unpublish(
         self, template_id: str, changed_by: Optional[str] = None, reason: Optional[str] = "unpublish_template"
@@ -464,7 +481,7 @@ class TemplateService:
                 payload[field] = deepcopy(document[field])
         if self.config.data_field in document:
             payload[self.config.data_field] = deepcopy(document.get(self.config.data_field))
-        return payload
+        return public_resources(payload)
 
     def _build_public_card(self, document: Dict[str, Any], base_url: str | None = None) -> Dict[str, Any]:
         card = {
@@ -502,4 +519,4 @@ class TemplateService:
         prepared = deepcopy(document)
         prepared["experienceType"] = self.config.experience_type
         normalized = normalize_document(prepared, "templateStatus")
-        return _absolutize_uploaded_media_urls(normalized, _resolve_public_asset_base_url(base_url))
+        return _decorate_public_media(normalized, base_url, private=True)

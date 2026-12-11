@@ -1,0 +1,1649 @@
+{
+  "navigation:ME1-Overlay-Nav": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:ME2-Split-Nav": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:ME3-Minimal-Sticky": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:ME4-Editorial-Masthead": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:ME5-Soft-Studio": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:MA1-Kinetic-Typography-Reveal": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:MA2-Neomorphic-Inverted": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:MA3-Distorted-Mesh-Gradient": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:MP1-Organic-Premium-Frame": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:MP4-Musicians-Right-Drawer": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "navigation:MP2-Breadcrumb-Multipage": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "navigation:MP3-Organic-Login": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "dashboard:DBP1-SaaS-Operations-Board": {},
+  "hero:HE1-Modern-Impact": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE2-Split-Screen": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE4-Editorial-Spread": {
+    "secondaryButtonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE7-Boutique-Spread": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE8-Panorama-Story": {
+    "secondaryButtonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE9-Offset-Editorial": {
+    "secondaryButtonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE10-Typographic-Poster": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE11-Campaign-Billboard": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE12-Performance-Stage": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE13-Graphic-Manifesto": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE14-Movement-Stage": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE15-Project-Blueprint": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE16-Method-Grid": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE17-Cover-Story": {
+    "secondaryButtonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE3-Parallax-Layered": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE6-Poster-Stage": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HE5-Bento-Studio": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HA1-Multi-Layer-Kinetic-Parallax": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HA2-Zoom-On-Scroll-Reveal": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HA3-Immersion-Typography-Tunnel": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HA5-Social-Access-Hero": {
+    "logoImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "instagramUrl": {
+      "sources": [
+        "instagram"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "tiktokUrl": {
+      "sources": [
+        "tiktok"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HP1-Editorial-Video-Upload": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HP2-Editorial-Video-Youtube": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "hero:HP3-Cinematic-Image-Frame": {
+    "title": {
+      "sources": [
+        "name"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "projects:PE1-Masonry-Grid": {},
+  "projects:PE2-Parallax-Tiles-Reveal": {},
+  "projects:PE3-Interactive-Tabs": {},
+  "projects:PE4-Filtered-Masonry": {},
+  "projects:PA1-Infinite-Draggable-Grid": {},
+  "projects:PA2-Full-Width-Slider": {},
+  "projects:PA3-Liquid-Distortion-Hover": {},
+  "projects:PP1-Smart-Sync-Reader": {},
+  "projects:PP2-Editorial-Triptych": {},
+  "beforeAfter:BAE1-Slider-Classic": {},
+  "beforeAfter:BAE2-Fade-Interaction": {},
+  "beforeAfter:BAE3-Diagonal-Split": {},
+  "beforeAfter:BAA1-Lens-Magnifier-Effect": {},
+  "beforeAfter:BAA2-3D-Card-Flip": {},
+  "beforeAfter:BAP1-Curtain-Reveal-Parallax": {},
+  "cartas:CME1-Classic-Menu": {},
+  "cartas:CME2-Editorial-Tasting-Menu": {},
+  "cartas:CME3-Category-Carousel-Menu": {},
+  "services:SE1-Glass-Card": {},
+  "services:SE2-Blueprint-Style": {},
+  "services:SE3-Number-Focus": {},
+  "services:SA1-Neomorphic-Hover-Depth": {},
+  "services:SA2-Kinetic-Icon-Animation": {},
+  "services:SA3-Floating-3D-Layers": {},
+  "services:SA4-Bento-Kinetic-Stack": {},
+  "services:SA5-Event-Three-Up": {},
+  "services:SE4-Editorial-Folio": {},
+  "services:SE5-Soft-Folio": {},
+  "services:SE6-Price-Ledger": {},
+  "services:SP1-Dynamic-Path-Cards": {},
+  "services:SP2-Premium-Circle-Link-Canvas": {},
+  "process:TE1-Vertical-Snake": {},
+  "process:TE2-Horizontal-Steps": {},
+  "process:TA1-Circular-Orbit": {},
+  "process:TP1-Blueprint-Scanner": {},
+  "socialProof:PSE1-Infinite-Marquee": {
+    "instagramUrl": {
+      "sources": [
+        "instagram"
+      ],
+      "customer": false,
+      "hide": true
+    },
+    "tiktokUrl": {
+      "sources": [
+        "tiktok"
+      ],
+      "customer": false,
+      "hide": true
+    }
+  },
+  "socialProof:PSE2-Quote-Bubble": {
+    "instagramUrl": {
+      "sources": [
+        "instagram"
+      ],
+      "customer": false,
+      "hide": true
+    },
+    "tiktokUrl": {
+      "sources": [
+        "tiktok"
+      ],
+      "customer": false,
+      "hide": true
+    }
+  },
+  "socialProof:PSE3-Editorial-Quotation": {},
+  "socialProof:PSA1-Editorial-Float": {},
+  "socialProof:PSA3-Social-Creator-Card": {
+    "instagramUrl": {
+      "sources": [
+        "instagram"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "tiktokUrl": {
+      "sources": [
+        "tiktok"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "socialProof:PSP1-Auto-Scroll-Rating-Marquee": {
+    "instagramUrl": {
+      "sources": [
+        "instagram"
+      ],
+      "customer": false,
+      "hide": true
+    },
+    "tiktokUrl": {
+      "sources": [
+        "tiktok"
+      ],
+      "customer": false,
+      "hide": true
+    }
+  },
+  "socialProof:PSP2-Video-Grid": {},
+  "branches:SUE1-Location-List": {
+    "itemsText": {
+      "sources": [
+        "locations"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "branches:SUP1-Interactive-Location-Grid": {
+    "itemsText": {
+      "sources": [
+        "locations"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "immersiveVideo:VIP1-Cinematic-Theater-Modal": {},
+  "youtubeVideo:YTE1-Embedded-Youtube": {},
+  "whatsappFloating:WAE1-Floating-Button": {
+    "phoneNumber": {
+      "sources": [
+        "whatsapp",
+        "phone"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "message": {
+      "sources": [
+        "whatsappMessage"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "whatsappFloating:WAE2-Floating-With-Label": {
+    "phoneNumber": {
+      "sources": [
+        "whatsapp",
+        "phone"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "message": {
+      "sources": [
+        "whatsappMessage"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "whatsappFloating:WAA1-Footer-Docked-Help": {
+    "phoneNumber": {
+      "sources": [
+        "whatsapp",
+        "phone"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "message": {
+      "sources": [
+        "whatsappMessage"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "blankCanvas:BCE1-Blank-Canvas": {},
+  "mantenedor:MTP1-Configurable-Maintainer": {},
+  "content:COE1-Focus-Reveal": {
+    "body": {
+      "sources": [
+        "description",
+        "shortDescription"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "content:COA1-Data-Wall": {
+    "body": {
+      "sources": [
+        "description",
+        "shortDescription"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "content:COA2-Interactive-Blueprint-Glossary": {
+    "body": {
+      "sources": [
+        "description",
+        "shortDescription"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "content:COA3-Band-Story-Split": {
+    "body": {
+      "sources": [
+        "description",
+        "shortDescription"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "leadForm:LFE1-Direct-Contact": {
+    "body": {
+      "sources": [
+        "description",
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "leadForm:LFP1-Multi-Step": {
+    "body": {
+      "sources": [
+        "description",
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "whatsappUrl",
+        "emailUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "leadForm:LFP2-Map-Lead": {
+    "body": {
+      "sources": [
+        "description",
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "leadForm:LFP3-Conversational": {
+    "body": {
+      "sources": [
+        "description",
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "whatsappUrl",
+        "emailUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "leadForm:LFP4-Gamified-Cost-Calculator": {
+    "body": {
+      "sources": [
+        "description",
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "leadForm:LFP5-Step-by-Step-Modal-Reveal": {
+    "body": {
+      "sources": [
+        "description",
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "footer:FTE1-Industrial-Dark": {
+    "title": {
+      "sources": [
+        "name",
+        "shortName"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "body": {
+      "sources": [
+        "shortDescription",
+        "description"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "footerImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "itemsText": {
+      "sources": [
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "footer:FTE2-Minimal-Clean": {
+    "title": {
+      "sources": [
+        "name",
+        "shortName"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "body": {
+      "sources": [
+        "shortDescription",
+        "description"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "footerImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "itemsText": {
+      "sources": [
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "footer:FTE3-Column-Big-Text": {
+    "title": {
+      "sources": [
+        "name",
+        "shortName"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "body": {
+      "sources": [
+        "shortDescription",
+        "description"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "footerImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": false,
+      "hide": true
+    },
+    "itemsText": {
+      "sources": [
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "footer:FTA1-Particle-Background-Shader": {
+    "title": {
+      "sources": [
+        "name",
+        "shortName"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "body": {
+      "sources": [
+        "shortDescription",
+        "description"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "footerImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": false,
+      "hide": true
+    },
+    "itemsText": {
+      "sources": [
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "footer:FTA2-Kinetic-Typo-Marquee": {
+    "title": {
+      "sources": [
+        "name",
+        "shortName"
+      ],
+      "customer": false,
+      "hide": true
+    },
+    "body": {
+      "sources": [
+        "shortDescription",
+        "description"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "footerImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": false,
+      "hide": true
+    },
+    "itemsText": {
+      "sources": [
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "footer:FTA3-Reveal-on-Scroll-Total": {
+    "title": {
+      "sources": [
+        "name",
+        "shortName"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "body": {
+      "sources": [
+        "shortDescription",
+        "description"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "footerImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "itemsText": {
+      "sources": [
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "footer:FTP1-Corporate-Network-Hub": {
+    "title": {
+      "sources": [
+        "name",
+        "shortName"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "body": {
+      "sources": [
+        "shortDescription",
+        "description"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "footerImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": false,
+      "hide": true
+    },
+    "itemsText": {
+      "sources": [
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "footer:FTP2-Musicians-Contact-Stage": {
+    "title": {
+      "sources": [
+        "name",
+        "shortName"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "body": {
+      "sources": [
+        "shortDescription",
+        "description"
+      ],
+      "customer": true,
+      "hide": true
+    },
+    "footerImage": {
+      "sources": [
+        "logo"
+      ],
+      "customer": false,
+      "hide": true
+    },
+    "itemsText": {
+      "sources": [
+        "contactDetails",
+        "phone",
+        "email",
+        "address",
+        "hours",
+        "socialLinks"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "products:PR1-Grid": {
+    "currency": {
+      "sources": [
+        "currency"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "products:PR2-Editorial": {
+    "currency": {
+      "sources": [
+        "currency"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "products:PR3-List": {
+    "currency": {
+      "sources": [
+        "currency"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "pricingPackages:PK1-Grid": {
+    "currency": {
+      "sources": [
+        "currency"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "pricingPackages:PK2-Comparison": {
+    "currency": {
+      "sources": [
+        "currency"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "pricingPackages:PK3-List": {
+    "currency": {
+      "sources": [
+        "currency"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "faq:FQ1-Accordion": {
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "faq:FQ2-Columns": {
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "faq:FQ3-Editorial": {
+    "buttonUrl": {
+      "sources": [
+        "phoneUrl",
+        "whatsappUrl",
+        "emailUrl",
+        "websiteUrl"
+      ],
+      "customer": true,
+      "hide": true,
+      "actionSlot": "primary"
+    }
+  },
+  "team:TM1-Grid": {},
+  "team:TM2-Editorial": {},
+  "team:TM3-List": {},
+  "promotions:PM1-Banner": {
+    "currency": {
+      "sources": [
+        "currency"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "promotions:PM2-Grid": {
+    "currency": {
+      "sources": [
+        "currency"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "promotions:PM3-Editorial": {
+    "currency": {
+      "sources": [
+        "currency"
+      ],
+      "customer": true,
+      "hide": true
+    }
+  },
+  "certifications:CR1-Grid": {},
+  "certifications:CR2-List": {},
+  "certifications:CR3-Badges": {},
+  "documents:DC1-Grid": {},
+  "documents:DC2-List": {},
+  "documents:DC3-Covers": {}
+}

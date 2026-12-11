@@ -1,0 +1,112 @@
+[
+  {
+    "id": "WEB-001",
+    "title": "Solicitudes de reserva con email",
+    "description": "Servicio, fecha y hora solicitadas, datos de contacto, registro y confirmación manual del negocio por email. Permitir rechazar o cancelar. La solicitud no garantiza disponibilidad.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "first",
+    "acceptance": "La solicitud queda guardada como pendiente; solo el negocio autorizado puede confirmarla o rechazarla. El cliente recibe emails de recepción y de cambio de estado. Se informa claramente que enviar una solicitud no garantiza disponibilidad.",
+    "notes": "Estados propuestos: pendiente, confirmada, rechazada y cancelada. Guardar servicio, contacto, fecha/hora, zona horaria y cambios de estado. Disponibilidad automática y sincronización de calendarios corresponden a una ampliación."
+  },
+  {
+    "id": "WEB-002",
+    "title": "Cotizaciones",
+    "description": "Solicitud con datos del servicio, necesidades y adjuntos opcionales; panel con estados y aviso por email.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "first",
+    "acceptance": "",
+    "notes": "Primera etapa"
+  },
+  {
+    "id": "WEB-003",
+    "title": "Inscripciones a eventos o clases",
+    "description": "Formulario, cupos, lista de inscritos y confirmación por email; impedir superar el cupo.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "first",
+    "acceptance": "",
+    "notes": "Primera etapa"
+  },
+  {
+    "id": "WEB-004",
+    "title": "Reservas con disponibilidad real",
+    "description": "Horarios por servicio, duración, bloqueos, capacidad, zona horaria y prevención de reservas simultáneas del mismo cupo; reagendar y cancelar.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "next",
+    "acceptance": "",
+    "notes": "Segunda etapa, después de WEB-001"
+  },
+  {
+    "id": "WEB-005",
+    "title": "Catálogo administrable",
+    "description": "Gestionar productos o servicios, categorías, precios y disponibilidad desde un panel propio del negocio.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "next",
+    "acceptance": "",
+    "notes": "Segunda etapa"
+  },
+  {
+    "id": "WEB-006",
+    "title": "Pedidos y encargos",
+    "description": "Recibir opciones, cantidades y fecha solicitada; gestionar estados y notificar al cliente. Primera versión sin cobro online.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "next",
+    "acceptance": "",
+    "notes": "Segunda etapa"
+  },
+  {
+    "id": "WEB-007",
+    "title": "Área de clientes del negocio",
+    "description": "Acceso privado a las reservas, pedidos, documentos o avances de cada cliente.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "next",
+    "acceptance": "",
+    "notes": "Segunda etapa, con un módulo operativo previo"
+  },
+  {
+    "id": "WEB-008",
+    "title": "Seguimiento de trabajos",
+    "description": "Estados, fechas y actualizaciones de una solicitud o trabajo; consulta por el cliente autorizado.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "next",
+    "acceptance": "",
+    "notes": "Segunda etapa"
+  },
+  {
+    "id": "WEB-009",
+    "title": "Contenido administrable",
+    "description": "Gestionar novedades, artículos o proyectos mediante un panel y controlar su publicación.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "later",
+    "acceptance": "",
+    "notes": "Por priorizar"
+  },
+  {
+    "id": "WEB-010",
+    "title": "Reseñas verificadas",
+    "description": "Solicitar valoración tras una atención, asociarla a una operación real y moderarla antes de publicar.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "later",
+    "acceptance": "",
+    "notes": "Después del módulo que registra la atención"
+  },
+  {
+    "id": "WEB-011",
+    "title": "Pagos y abonos del negocio",
+    "description": "Asociar cobros a reservas, inscripciones o pedidos; verificar confirmación del proveedor, duplicados y devoluciones según el alcance definido.",
+    "product": "advanced",
+    "status": "idea",
+    "priority": "later",
+    "acceptance": "",
+    "notes": "Después del módulo operativo y del diseño del flujo de cobro"
+  }
+]

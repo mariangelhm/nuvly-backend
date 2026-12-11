@@ -1,24 +1,33 @@
+from threading import Lock
+
 from pymongo import ASCENDING, MongoClient
 from pymongo.database import Database
 
 from app.core.config import get_settings
 
 _client: MongoClient | None = None
+_client_lock = Lock()
 
 
 def get_client() -> MongoClient:
     global _client
     if _client is None:
-        settings = get_settings()
-        _client = MongoClient(
-            settings.mongodb_uri,
-            serverSelectionTimeoutMS=20000,
-            connectTimeoutMS=20000,
-            socketTimeoutMS=20000,
-            tls=True,
-            tlsAllowInvalidCertificates=False,
-            tlsAllowInvalidHostnames=False,
-        )
+        with _client_lock:
+            if _client is None:
+                settings = get_settings()
+                _client = MongoClient(
+                    settings.mongodb_uri,
+                    maxPoolSize=settings.mongodb_max_pool_size,
+                    minPoolSize=0,
+                    maxConnecting=2,
+                    waitQueueTimeoutMS=settings.mongodb_wait_queue_timeout_ms,
+                    serverSelectionTimeoutMS=settings.mongodb_server_selection_timeout_ms,
+                    connectTimeoutMS=settings.mongodb_connect_timeout_ms,
+                    socketTimeoutMS=settings.mongodb_socket_timeout_ms,
+                    tls=True,
+                    tlsAllowInvalidCertificates=False,
+                    tlsAllowInvalidHostnames=False,
+                )
     return _client
 
 
@@ -29,6 +38,23 @@ def get_database() -> Database:
 
 def create_indexes() -> None:
     db = get_database()
+    # Repository lookups use id rather than Mongo's generated _id. Enforce that
+    # identity for editable resources and snapshots, including concurrent writes.
+    for name in (
+        "customer_websites",
+        "customer_invitations",
+        "website_templates",
+        "invitation_templates",
+        "customer_website_snapshots",
+        "customer_invitation_snapshots",
+        "website_template_snapshots",
+        "invitation_template_snapshots",
+    ):
+        getattr(db, name).create_index([("id", ASCENDING)], unique=True)
+    db.business_profiles.create_index([("id", ASCENDING)], unique=True)
+    db.business_profiles.create_index([("ownerId", ASCENDING), ("requestId", ASCENDING)], unique=True)
+    db.business_profiles.create_index([("ownerId", ASCENDING), ("updatedAt", -1)])
+    db.customer_websites.create_index([("businessProfileId", ASCENDING)])
     db.rate_limits.create_index([("expiresAt", ASCENDING)], expireAfterSeconds=0)
     db.operating_costs.create_index([("id", ASCENDING)], unique=True)
     db.operating_costs.create_index([("environment", ASCENDING), ("active", ASCENDING), ("incurredOn", ASCENDING)])
@@ -39,6 +65,9 @@ def create_indexes() -> None:
     db.experience_metrics.create_index([("environment", ASCENDING), ("receivedAt", ASCENDING)])
     db.experience_metrics.create_index([("expiresAt", ASCENDING)], expireAfterSeconds=0)
     db.payments.create_index([("projectId", ASCENDING)])
+    db.payments.create_index(
+        [("ownerId", ASCENDING), ("status", ASCENDING), ("paidAt", -1), ("createdAt", -1), ("id", ASCENDING)]
+    )
     db.users.create_index([("id", ASCENDING)], unique=True)
     db.users.create_index([("emailNormalized", ASCENDING)], unique=True)
     db.users.create_index(
@@ -126,6 +155,26 @@ def create_indexes() -> None:
     db.discount_codes.create_index([("codeNormalized", ASCENDING)], unique=True)
     db.discount_codes.create_index([("active", ASCENDING), ("createdAt", ASCENDING)])
     db.media_assets.create_index([("id", ASCENDING)], unique=True)
+    db.media_assets.create_index(
+        [("ownerId", ASCENDING), ("sha256", ASCENDING)],
+        unique=True,
+        partialFilterExpression={"sha256": {"$type": "string"}},
+    )
+    db.media_assets.create_index([("ownerId", ASCENDING), ("createdAt", -1), ("id", ASCENDING)])
+    for name in (
+        "business_profiles",
+        "customer_websites",
+        "customer_invitations",
+        "website_templates",
+        "invitation_templates",
+        "customer_website_snapshots",
+        "customer_invitation_snapshots",
+        "website_template_snapshots",
+        "invitation_template_snapshots",
+    ):
+        getattr(db, name).create_index([("mediaAssetIds", ASCENDING)])
+        if not name.endswith("_snapshots") and name != "business_profiles":
+            getattr(db, name).create_index([("publishedMediaAssetIds", ASCENDING)])
     db.media_assets.create_index([("scope", ASCENDING)])
     db.media_assets.create_index([("ownerId", ASCENDING)])
     db.media_assets.create_index([("createdAt", ASCENDING)])

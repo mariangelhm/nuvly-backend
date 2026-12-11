@@ -11,6 +11,7 @@ from app.core.catalog import (
 from app.core.errors import NuvlyError
 from app.core.utils import slugify
 from app.modules.domain.block_registry import BLOCK_REGISTRY
+from app.modules.domain.collection_contracts import compact_collection_origins
 from app.modules.domain.defaults import default_main_page, default_page_source
 from app.modules.domain.states import DOCUMENT_STATES
 
@@ -267,6 +268,9 @@ def _sync_pages_and_legacy_fields(normalized: Dict[str, Any], pages: List[Dict[s
     primary_blocks = primary_page.get("blocks", [])
     normalized["blocks"] = primary_blocks
     normalized["pages"] = pages
+    for page in pages:
+        for block in page.get("blocks", []):
+            compact_collection_origins(block)
 
     normalized["metadata"] = normalized.get("metadata") or {}
     normalized["metadata"]["linkedPages"] = [deepcopy(page) for page in pages if page.get("kind") != PRIMARY_PAGE_KIND]
@@ -348,4 +352,12 @@ def normalize_document(document: Dict[str, Any], status_field: str) -> Dict[str,
     normalized["metadata"].setdefault("tags", [])
     normalized["metadata"].setdefault("linkedPages", [])
 
+    from app.modules.media.library import canonical_tree, referenced_ids
+
+    normalized = canonical_tree(normalized)
+    media_ids = referenced_ids(normalized)
+    if media_ids:
+        normalized["mediaAssetIds"] = sorted(media_ids)
+    elif "mediaAssetIds" in normalized:
+        normalized["mediaAssetIds"] = []
     return normalized

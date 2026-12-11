@@ -11,6 +11,77 @@ logger = logging.getLogger(__name__)
 
 
 class DomainRepository:
+    def insert_business_profile(self, document):
+        filters = {"ownerId": document["ownerId"], "requestId": document["requestId"]}
+        collection = self.collection("business_profiles")
+        try:
+            stored = collection.find_one_and_update(
+                filters, {"$setOnInsert": document}, upsert=True, return_document=ReturnDocument.AFTER
+            )
+        except DuplicateKeyError:
+            stored = collection.find_one(filters)
+            if not stored:
+                raise NuvlyError("No se pudo crear el negocio. Reintenta.", 409, "BUSINESS_CREATE_CONFLICT") from None
+        return self._public_document(stored)
+
+    def customer_billing_page(self, owner_id, limit, skip):
+        if not owner_id:
+            return {"items": [], "total": 0}
+        if not 1 <= limit <= 200 or skip < 0:
+            raise ValueError("Invalid page bounds")
+        fields = {
+            key: 1
+            for key in (
+                "id",
+                "projectId",
+                "projectType",
+                "projectTitle",
+                "planTier",
+                "provider",
+                "status",
+                "amount",
+                "currency",
+                "paidAt",
+                "createdAt",
+                "environment",
+                "testMode",
+                "billingTerms",
+                "termsAcceptance.billingTerms",
+            )
+        }
+        fields["_id"] = 0
+        pipeline = [
+            {"$match": {"ownerId": owner_id, "status": "paid"}},
+            {"$sort": {"paidAt": -1, "createdAt": -1, "id": 1}},
+            {
+                "$facet": {
+                    "items": [{"$skip": skip}, {"$limit": limit}, {"$project": fields}],
+                    "count": [{"$count": "total"}],
+                }
+            },
+        ]
+        result = next(iter(self.collection("payments").aggregate(pipeline, maxTimeMS=10000)), {})
+        counts = result.get("count") or []
+        return {"items": result.get("items", []), "total": counts[0]["total"] if counts else 0}
+
+    def customer_service_dates(self, project_type, project_id, owner_id):
+        if project_type != "website" or not project_id or not owner_id:
+            return {}
+        service = self.collection("customer_websites").find_one(
+            {"id": project_id, "ownerId": owner_id},
+            {"_id": 0, "firstPublishedAt": 1, "subscription": 1},
+        )
+        if service is None:
+            return {}
+        service["publicationKnown"] = True
+        if not service.get("firstPublishedAt"):
+            first = self.collection("customer_website_snapshots").find_one(
+                {"sourceId": project_id}, {"_id": 0, "publishedAt": 1}, sort=[("version", 1)]
+            )
+            if first:
+                service["firstPublishedAt"] = first.get("publishedAt")
+        return service
+
     def customer_product_page(self, collection_name, owner_id, limit, skip):
         from app.modules.domain.product_listing import customer_product_page_pipeline
 
@@ -224,6 +295,9 @@ class DomainRepository:
                 "environment",
                 "testMode",
                 "planTier",
+                "discountCode",
+                "discountAmount",
+                "subtotalAmount",
             )
         }
         fields["_id"] = 0
@@ -383,15 +457,9 @@ class DomainRepository:
         except DuplicateKeyError as exc:
             context = self._duplicate_key_context(exc)
             logger.warning(
-                "Duplicate key on insert | database=%s collection=%s slug=%s id=%s indexName=%s keyPattern=%s keyValue=%s details=%s",
-                self.database_name(),
+                "Duplicate key on insert | collection=%s keyFields=%s",
                 collection_name,
-                document.get("slug"),
-                document.get("id"),
-                context["index_name"],
-                context["key_pattern"],
-                context["key_value"],
-                context["details"],
+                sorted(context["key_pattern"]),
             )
             if context["is_slug_duplicate"] or context["is_code_duplicate"] or context["is_snapshot_version_duplicate"]:
                 raise NuvlyError(duplicate_message, 409, duplicate_code)
@@ -441,12 +509,9 @@ class DomainRepository:
         filters = {"slug": slug}
         document = self.find_document(collection_name, filters)
         logger.info(
-            "Slug lookup | database=%s collection=%s slug=%s found=%s foundId=%s",
-            self.database_name(),
+            "Slug lookup | collection=%s found=%s",
             collection_name,
-            slug,
             document is not None,
-            document.get("id") if document else None,
         )
         return document
 
@@ -469,15 +534,9 @@ class DomainRepository:
         except DuplicateKeyError as exc:
             context = self._duplicate_key_context(exc)
             logger.warning(
-                "Duplicate key on replace | database=%s collection=%s slug=%s id=%s indexName=%s keyPattern=%s keyValue=%s details=%s",
-                self.database_name(),
+                "Duplicate key on replace | collection=%s keyFields=%s",
                 collection_name,
-                document.get("slug"),
-                document_id,
-                context["index_name"],
-                context["key_pattern"],
-                context["key_value"],
-                context["details"],
+                sorted(context["key_pattern"]),
             )
             if context["is_slug_duplicate"] or context["is_code_duplicate"]:
                 raise NuvlyError(duplicate_message, 409, duplicate_code)

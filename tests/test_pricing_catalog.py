@@ -441,7 +441,7 @@ def test_catalog_components_includes_modern_navigation_premium_variants() -> Non
         variant = variants_by_code[variant_code]
         assert variant["name"] == name
         assert variant["description"] == description
-        assert variant["variantTier"] == "premium"
+        assert variant["variantTier"] == ("premium" if variant_code == "MP3-Organic-Login" else "advanced")
         assert variant["status"] == "included"
         assert variant["locked"] is False
         assert variant["lockLabel"] == ""
@@ -620,7 +620,8 @@ def test_catalog_components_marks_blocked_variants_by_plan() -> None:
         variant for variant in branches["variants"] if variant["variantCode"] == "SUE1-Location-List"
     )
     assert basic_branches_variant["status"] == "included"
-    assert branches_variant["status"] == "blocked"
+    assert branches_variant["status"] == "included"
+    assert branches_variant["locked"] is False
     assert projects["allowedByCategory"] is True
     assert projects["status"] == "included"
     assert project_variant["status"] == "included"

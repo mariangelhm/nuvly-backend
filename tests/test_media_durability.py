@@ -6,11 +6,12 @@ from app.modules.media import service
 
 
 @pytest.mark.parametrize("root,durable", [(None, False), ("relative/path", True), (None, True)])
-def test_production_refuses_unconfigured_durable_storage(monkeypatch, root, durable):
+@pytest.mark.parametrize("environment", ["production", "staging", "uat"])
+def test_production_refuses_unconfigured_durable_storage(monkeypatch, root, durable, environment):
     monkeypatch.setattr(
         service,
         "get_settings",
-        lambda: SimpleNamespace(app_env="production", media_storage_root=root, media_storage_durable=durable),
+        lambda: SimpleNamespace(app_env=environment, media_storage_root=root, media_storage_durable=durable),
     )
     with pytest.raises(RuntimeError, match="durable volume"):
         service.ensure_static_directories()

@@ -20,6 +20,7 @@ class WebsiteVersionsService:
         "seo",
         "metadata",
         "websiteData",
+        "businessProfileData",
         "content",
         "templateComponent",
         "selectedComponentExtras",
@@ -94,7 +95,7 @@ class WebsiteVersionsService:
                 "publicSlug": payload.get("publicSlug"),
             }
         )
-        return _decorate_public_media(snapshot, base_url=base_url)
+        return _decorate_public_media(snapshot, base_url=base_url, private=True)
 
     def restore(self, project_id, snapshot_id, expected_snapshot_id, actor, note=""):
         current = self._project(project_id)
@@ -115,6 +116,8 @@ class WebsiteVersionsService:
                 document[key] = deepcopy(source["snapshot"][key])
             elif key in ("content", "templateComponent"):
                 document[key] = None
+            elif key == "businessProfileData":
+                document[key] = {}
         # Historic visual metadata must not revert the customer's current plan/prices.
         for key in ("planTier", "productType", "templateCategory", "basePrice", "basePriceSource"):
             if key in (current.get("metadata") or {}):
@@ -146,14 +149,29 @@ class WebsiteVersionsService:
             "publishedAt": now,
             "restoration": restoration,
         }
+        if source.get("businessProfileRef"):
+            snapshot["businessProfileRef"] = deepcopy(source["businessProfileRef"])
+        from app.modules.media.library import referenced_ids
+
+        snapshot["mediaAssetIds"] = sorted(referenced_ids(snapshot))
         self.repository.insert_document(
             self.config.snapshot_collection,
             snapshot,
             duplicate_message="La web cambió. Actualiza el historial y vuelve a intentarlo.",
             duplicate_code="WEBSITE_VERSION_CONFLICT",
         )
-        changes = {key: deepcopy(document[key]) for key in self.CONTENT_FIELDS if key in document}
-        changes.update(publishedSnapshotId=snapshot["id"], lastPublishedAt=now, updatedAt=now)
+        changes = {
+            key: deepcopy(document[key])
+            for key in self.CONTENT_FIELDS
+            if key in document and key != "businessProfileData"
+        }
+        changes.update(
+            publishedSnapshotId=snapshot["id"],
+            lastPublishedAt=now,
+            updatedAt=now,
+            mediaAssetIds=sorted(referenced_ids(document)),
+            publishedMediaAssetIds=sorted(referenced_ids(snapshot)),
+        )
         event = {
             "status": "published",
             "changedAt": now,

@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-11-25T15:19:06.570608+00:00",
+  "mode": "public-read-only",
+  "phaseComplete": false,
+  "checks": {
+    "/": {
+      "httpStatus": 200,
+      "https": true,
+      "headers": {
+        "cache-control": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "access-control-allow-origin": null,
+        "access-control-allow-credentials": null
+      },
+      "declaredEnvironment": "production"
+    },
+    "/api/health": {
+      "httpStatus": 200,
+      "https": true,
+      "headers": {
+        "cache-control": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "access-control-allow-origin": null,
+        "access-control-allow-credentials": null
+      },
+      "ready": true
+    },
+    "/api/auth/me": {
+      "httpStatus": 401,
+      "https": true,
+      "headers": {
+        "cache-control": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "access-control-allow-origin": null,
+        "access-control-allow-credentials": null
+      }
+    },
+    "/api/payments/providers": {
+      "httpStatus": 422,
+      "https": true,
+      "headers": {
+        "cache-control": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "access-control-allow-origin": null,
+        "access-control-allow-credentials": null
+      },
+      "environment": null,
+      "testMode": null
+    },
+    "untrustedCors": {
+      "httpStatus": 400,
+      "allowOrigin": null,
+      "blocked": true
+    }
+  }
+}

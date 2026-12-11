@@ -10,12 +10,15 @@ from app.core.config import get_settings
 from app.core.database import close_database, create_indexes, ping_database
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
+from app.core.public_origin import PublicOriginMiddleware
 from app.core.rate_limits import AbuseLimitMiddleware
+from app.core.request_context import RequestContextMiddleware
 from app.core.security_headers import SecurityHeadersMiddleware
 from app.modules.auth.routes import admin_router as auth_admin_router
 from app.modules.auth.routes import router as auth_router
 from app.modules.catalog.routes import admin_router as catalog_admin_router
 from app.modules.catalog.routes import router as catalog_router
+from app.modules.domain.business_routes import router as business_router
 from app.modules.domain.customer_routes import router as customer_router
 from app.modules.domain.public_routes import router as public_router
 from app.modules.domain.studio_routes import admin_router as studio_admin_router
@@ -30,6 +33,8 @@ from app.modules.pricing.routes import router as pricing_router
 from app.modules.pricing.service import ensure_pricing_seed
 from app.modules.reporting.analytics import router as analytics_router
 from app.modules.reporting.routes import router as reporting_router
+from app.modules.roadmap.routes import router as roadmap_router
+from app.modules.roadmap.template_reviews import router as template_reviews_router
 from app.modules.support.routes import admin_router as support_admin_router
 from app.modules.support.routes import router as support_router
 
@@ -102,7 +107,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.add_middleware(SecurityHeadersMiddleware, api_prefix=settings.api_prefix)
+app.add_middleware(SecurityHeadersMiddleware, api_prefix=settings.api_prefix, app_env=settings.app_env)
+if settings.app_env in {"staging", "uat", "production", "prod"}:
+    app.add_middleware(PublicOriginMiddleware, origin=settings.public_base_url)
+app.add_middleware(RequestContextMiddleware)
 register_exception_handlers(app)
 app.include_router(auth_router, prefix=settings.api_prefix)
 app.include_router(auth_admin_router, prefix=settings.api_prefix)
@@ -117,9 +125,12 @@ app.include_router(studio_router, prefix=settings.api_prefix)
 app.include_router(studio_admin_router, prefix=settings.api_prefix)
 app.include_router(public_router, prefix=settings.api_prefix)
 app.include_router(customer_router, prefix=settings.api_prefix)
+app.include_router(business_router, prefix=settings.api_prefix)
 app.include_router(support_router, prefix=settings.api_prefix)
 app.include_router(reporting_router, prefix=settings.api_prefix)
 app.include_router(analytics_router, prefix=settings.api_prefix)
+app.include_router(roadmap_router, prefix=settings.api_prefix)
+app.include_router(template_reviews_router, prefix=settings.api_prefix)
 app.include_router(support_admin_router, prefix=settings.api_prefix)
 
 

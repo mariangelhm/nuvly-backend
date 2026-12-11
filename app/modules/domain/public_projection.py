@@ -2,6 +2,9 @@
 
 from copy import deepcopy
 
+from app.modules.domain.collection_public import public_collection_tree
+from app.modules.domain.demo_content import public_demo_tree
+
 PUBLIC_EXPERIENCE_FIELDS = frozenset(
     {
         "id",
@@ -24,6 +27,8 @@ PUBLIC_EXPERIENCE_FIELDS = frozenset(
         "metadata",
         "invitationData",
         "websiteData",
+        "mediaResources",
+        "businessProfileData",
         "templateId",
         "templateSnapshotId",
         "version",
@@ -98,6 +103,12 @@ def public_metadata(metadata: dict) -> dict:
 
 def public_experience(document: dict) -> dict:
     projected = {key: value for key, value in document.items() if key in PUBLIC_EXPERIENCE_FIELDS}
+    if "businessProfileData" in projected:
+        from app.modules.domain.business_profiles import public_business_data
+
+        projected["businessProfileData"] = public_business_data(projected["businessProfileData"])
     if "metadata" in projected:
         projected["metadata"] = public_metadata(projected["metadata"] or {})
-    return remove_private_fields(projected)
+    from app.modules.media.library import canonical_tree
+
+    return canonical_tree(public_demo_tree(public_collection_tree(remove_private_fields(projected))))

@@ -10,6 +10,12 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/health", tags=["health"])
 
 
+@router.get("/live")
+def liveness():
+    # A database outage must fail readiness without triggering restart loops.
+    return JSONResponse(content={"status": "alive"}, headers={"Cache-Control": "no-store"})
+
+
 @router.get("")
 def health_check(request: Request):
     startup_status = getattr(request.app.state, "startup_status", "unknown")

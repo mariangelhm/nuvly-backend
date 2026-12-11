@@ -19,6 +19,7 @@ from app.core.catalog import (
     normalize_variant_level,
 )
 from app.core.errors import NuvlyError
+from app.modules.domain.commercial_policy import apply_website_visual_policy
 from app.core.utils import new_id, utc_now_iso
 from app.modules.pricing.repository import PricingRepository
 from app.modules.pricing.schemas import PricingSeedStats
@@ -96,7 +97,7 @@ def _normalize_component_response_document(document: Dict[str, Any]) -> Dict[str
         normalized.get("componentTier"),
         default=_infer_component_tier(normalized["variants"]),
     )
-    return normalized
+    return apply_website_visual_policy(normalized)
 
 
 def _normalize_plan_document(document: Dict[str, Any]) -> Dict[str, Any]:

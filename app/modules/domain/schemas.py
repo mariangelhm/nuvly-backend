@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List, Literal, Optional, Self
+from typing import Any, ClassVar, Dict, List, Literal, Optional, Self
 
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, computed_field, model_validator
 
@@ -13,6 +13,8 @@ from app.core.catalog import (
     VariantLevel,
 )
 from app.core.value_types import CLPAmount, IsoTimestamp, clp_amount
+from app.modules.domain.component_contracts import validate_component_instance, validate_website_components
+from app.modules.domain.destinations import validate_block_media, validate_link_fields, validate_website_destinations
 from app.modules.domain.states import CustomerStatus, PaymentStatus, TemplateStatus
 
 
@@ -21,6 +23,7 @@ class DataModel(BaseModel):
 
 
 class ExperienceWriteModel(DataModel):
+    validate_link_destinations: ClassVar[bool] = True
     productType: ProductType
     templateCategory: TemplateCategoryCode
     selectedComponentExtras: Optional[List[SelectedComponentExtra]] = None
@@ -38,6 +41,9 @@ class ExperienceWriteModel(DataModel):
         metadata = self.metadata
         if isinstance(metadata, dict) and "basePrice" in metadata:
             metadata["basePrice"] = clp_amount(metadata["basePrice"])
+        if self.productType == "website" and self.validate_link_destinations:
+            validate_website_destinations(self.model_dump(mode="json", exclude_none=True))
+            validate_website_components(self.model_dump(mode="json", exclude_none=True))
         return self
 
 
@@ -70,6 +76,13 @@ class ExperienceBlock(DataModel):
     order: int = Field(default=1, ge=1)
     props: Dict[str, JsonValue] = Field(default_factory=dict)
     settings: Dict[str, JsonValue] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def validate_destinations(self) -> Self:
+        validate_link_fields(self.model_dump(mode="json"))
+        validate_block_media(self.type, self.variant, self.props)
+        validate_component_instance(self.model_dump(mode="json"))
+        return self
 
 
 class Styles(DataModel):
@@ -146,6 +159,13 @@ class WebsiteBlock(DataModel):
     props: Dict[str, JsonValue] = Field(default_factory=dict)
     settings: Dict[str, JsonValue] = Field(default_factory=dict)
     model_config = ConfigDict(extra="allow")
+
+    @model_validator(mode="after")
+    def validate_destinations(self) -> Self:
+        validate_link_fields(self.model_dump(mode="json"))
+        validate_block_media(self.type, self.variant, self.props)
+        validate_component_instance(self.model_dump(mode="json"))
+        return self
 
 
 class RestoreWebsiteVersionRequest(DataModel):
@@ -281,6 +301,9 @@ class WebsiteTemplateUpdate(ExperienceWriteModel):
 
 
 class InvitationTemplateResponse(InvitationTemplateUpdate):
+    validate_link_destinations: ClassVar[bool] = False
+    # Read DTOs preserve historical props; strict link validation belongs to writes.
+    blocks: Optional[List[Dict[str, JsonValue]]] = None  # type: ignore[assignment]
     schemaVersion: Literal[1] = 1
     id: str
     templateStatus: TemplateStatus
@@ -293,6 +316,8 @@ class InvitationTemplateResponse(InvitationTemplateUpdate):
 
 
 class WebsiteTemplateResponse(WebsiteTemplateUpdate):
+    validate_link_destinations: ClassVar[bool] = False
+    blocks: Optional[List[Dict[str, JsonValue]]] = None  # type: ignore[assignment]
     schemaVersion: Literal[1] = 1
     id: str
     templateStatus: TemplateStatus
@@ -355,6 +380,7 @@ class CustomerInvitationUpdate(ExperienceWriteModel):
 
 
 class CustomerWebsiteUpdate(ExperienceWriteModel):
+    businessProfileId: Optional[str] = Field(default=None, min_length=1, max_length=120, pattern=r"^[A-Za-z0-9_-]+$")
     expectedUpdatedAt: Optional[IsoTimestamp] = None
     saveAsDraft: bool = False
     templateComponent: Optional[str] = None
@@ -382,6 +408,8 @@ class CustomerWebsiteUpdate(ExperienceWriteModel):
 
 
 class CustomerInvitationResponse(CustomerInvitationUpdate):
+    validate_link_destinations: ClassVar[bool] = False
+    blocks: Optional[List[Dict[str, JsonValue]]] = None  # type: ignore[assignment]
     schemaVersion: Literal[1] = 1
     imageQuota: Optional[Dict[str, JsonValue]] = None
     videoQuota: Optional[Dict[str, JsonValue]] = None
@@ -405,6 +433,8 @@ class CustomerInvitationResponse(CustomerInvitationUpdate):
 
 
 class CustomerWebsiteResponse(CustomerWebsiteUpdate):
+    validate_link_destinations: ClassVar[bool] = False
+    blocks: Optional[List[Dict[str, JsonValue]]] = None  # type: ignore[assignment]
     schemaVersion: Literal[1] = 1
     videoQuota: Optional[Dict[str, JsonValue]] = None
     imageQuota: Optional[Dict[str, JsonValue]] = None

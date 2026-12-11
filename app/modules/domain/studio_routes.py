@@ -38,7 +38,7 @@ from app.modules.domain.services import (
 )
 from app.modules.domain.website_versions import WebsiteVersionsService
 
-router = APIRouter(prefix="/studio", tags=["studio"])
+router = APIRouter(prefix="/studio", tags=["studio"], dependencies=[Depends(get_current_internal_user)])
 admin_router = APIRouter(
     prefix="/admin/studio", tags=["admin-studio"], dependencies=[Depends(get_current_internal_user)]
 )

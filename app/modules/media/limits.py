@@ -43,6 +43,27 @@ class UploadedAssetHeadersMiddleware:
         self.app = app
 
     async def __call__(self, scope, receive, send):
+        # StaticFiles normalizes dot segments and Windows separators. Check the
+        # resolved filesystem target too, before allowing the static mount to run.
+        from app.modules.media.service import STATIC_DIR, media_upload_root
+
+        raw_path = scope.get("path", "").replace("\\", "/")
+        private = False
+        if raw_path.startswith("/static/"):
+            try:
+                target = (
+                    (media_upload_root() / raw_path.removeprefix("/static/uploads/"))
+                    if raw_path.startswith("/static/uploads/")
+                    else (STATIC_DIR / raw_path.removeprefix("/static/"))
+                ).resolve()
+                private = target.is_relative_to((media_upload_root() / "_private").resolve())
+            except OSError, ValueError:
+                private = True
+        if private:
+            return await JSONResponse(
+                {"error": {"code": "MEDIA_NOT_FOUND", "message": "No se encontró el archivo."}}, status_code=404
+            )(scope, receive, send)
+
         async def secure_send(message):
             if message["type"] == "http.response.start" and scope.get("path", "").startswith("/static/uploads/"):
                 message = {**message, "headers": [*message.get("headers", []), (b"x-content-type-options", b"nosniff")]}

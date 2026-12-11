@@ -20,6 +20,7 @@ from app.modules.auth.schemas import (
     GoogleLoginRequest,
     LoginRequest,
     LogoutResponse,
+    RegisterRequest,
     ResetPasswordRequest,
 )
 from app.modules.auth.service import AuthService
@@ -27,8 +28,11 @@ from app.modules.auth.service import AuthService
 
 def validate_browser_mode(request: Request) -> None:
     if request.headers.get("x-nuvly-session-mode") == "cookie":
-        require_browser_origin(request)
         browser_scope(request)
+        # Same-origin browser GETs omit Origin. Cookie authentication still
+        # requires the scope header; writes and explicit origins remain checked.
+        if request.method not in {"GET", "HEAD", "OPTIONS"} or request.headers.get("origin") is not None:
+            require_browser_origin(request)
 
 
 router = APIRouter(prefix="/auth", tags=["auth"], dependencies=[Depends(validate_browser_mode)])
@@ -56,6 +60,12 @@ def google_login(payload: GoogleLoginRequest, request: Request, response: Respon
 def login(payload: LoginRequest, request: Request, response: Response):
     consume_rate_limit("login-account", payload.email, 10, 60)
     return browser_session_response(request, response, service.login(payload))
+
+
+@router.post("/register", response_model=AuthSessionResponse, status_code=201)
+def register(payload: RegisterRequest, request: Request, response: Response):
+    consume_rate_limit("register-account", payload.email, 5, 300)
+    return browser_session_response(request, response, service.register(payload))
 
 
 @admin_router.post("/login", response_model=AuthSessionResponse)

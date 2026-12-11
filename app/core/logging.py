@@ -1,7 +1,9 @@
 import copy
+import json
 import logging
 import re
 import sys
+from datetime import datetime, timezone
 
 
 def redact(value):
@@ -39,11 +41,35 @@ class SensitiveFormatter(logging.Formatter):
         return super().format(safe)
 
 
+class JsonFormatter(SensitiveFormatter):
+    def format(self, record):
+        from app.core.request_context import request_id
+
+        payload = {
+            "severity": record.levelname,
+            "message": super().format(record),
+            "timestamp": datetime.fromtimestamp(record.created, timezone.utc).isoformat(),
+            "logger": record.name,
+        }
+        if identifier := request_id.get() or getattr(record, "requestId", None):
+            payload["requestId"] = identifier
+        for field in ("method", "route", "http_status"):
+            if hasattr(record, field):
+                payload[field] = redact(getattr(record, field))
+        return json.dumps(payload, ensure_ascii=False)
+
+
 def configure_logging() -> None:
+    from app.core.config import get_settings
+
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
         handlers=[logging.StreamHandler(sys.stdout)],
     )
     for handler in logging.getLogger().handlers:
-        handler.setFormatter(SensitiveFormatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s"))
+        handler.setFormatter(
+            JsonFormatter("%(message)s")
+            if get_settings().log_format == "json"
+            else SensitiveFormatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s")
+        )

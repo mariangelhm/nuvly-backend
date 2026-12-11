@@ -3,6 +3,9 @@
 __pycache__/
 *.pyc
 .env
+.env.*
+!.env.example
+!.env.staging.example
 .vscode/
 .idea/
 .DS_Store
@@ -13,3 +16,6 @@ __pycache__/
 .pytest_cache/
 .test-temp/
 tmp/
+
+# Rendered environment-specific Cloud Run configuration
+deploy/*.generated.yaml

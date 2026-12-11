@@ -1,5 +1,5 @@
 from functools import lru_cache
-from typing import List
+from typing import List, Literal
 from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
@@ -12,6 +12,15 @@ class Settings(BaseSettings):
     api_prefix: str = Field(default="/api", alias="API_PREFIX")
     mongodb_uri: str = Field(alias="MONGODB_URI")
     mongodb_db_name: str = Field(default="nuvly_dev", alias="MONGODB_DB_NAME")
+    mongodb_max_pool_size: int = Field(default=20, ge=1, le=200, alias="MONGODB_MAX_POOL_SIZE")
+    mongodb_wait_queue_timeout_ms: int = Field(default=5000, ge=100, le=30000, alias="MONGODB_WAIT_QUEUE_TIMEOUT_MS")
+    mongodb_server_selection_timeout_ms: int = Field(
+        default=20000, ge=100, le=30000, alias="MONGODB_SERVER_SELECTION_TIMEOUT_MS"
+    )
+    mongodb_connect_timeout_ms: int = Field(default=20000, ge=100, le=30000, alias="MONGODB_CONNECT_TIMEOUT_MS")
+    mongodb_socket_timeout_ms: int = Field(default=20000, ge=100, le=30000, alias="MONGODB_SOCKET_TIMEOUT_MS")
+    log_format: Literal["text", "json"] = Field(default="text", alias="LOG_FORMAT")
+    auth_cookie_transport: Literal["native", "firebase"] = Field(default="native", alias="AUTH_COOKIE_TRANSPORT")
     cors_origins: str = Field(
         default="http://localhost:5173,http://localhost:3000",
         alias="CORS_ORIGINS",
@@ -27,6 +36,7 @@ class Settings(BaseSettings):
     media_max_size_mb: int = Field(default=5, gt=0, alias="MEDIA_MAX_SIZE_MB")
     media_owner_daily_upload_mb: int = Field(default=100, gt=0, alias="MEDIA_OWNER_DAILY_UPLOAD_MB")
     media_storage_root: str | None = Field(default=None, alias="MEDIA_STORAGE_ROOT")
+    media_storage_backend: Literal["filesystem", "gcsfuse"] = Field(default="filesystem", alias="MEDIA_STORAGE_BACKEND")
     media_storage_durable: bool = Field(default=False, alias="MEDIA_STORAGE_DURABLE")
     smtp_host: str | None = Field(default=None, alias="SMTP_HOST")
     smtp_port: int = Field(default=587, alias="SMTP_PORT")
@@ -50,7 +60,10 @@ class Settings(BaseSettings):
     @field_validator("app_env")
     @classmethod
     def normalize_app_env(cls, value: str) -> str:
-        return value.strip().lower()
+        environment = value.strip().lower()
+        if environment not in {"development", "test", "staging", "uat", "production", "prod"}:
+            raise ValueError("APP_ENV must identify a supported local or deployed environment")
+        return environment
 
     @field_validator("cors_origins")
     @classmethod
@@ -75,7 +88,9 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_origins(self):
-        if self.app_env in {"production", "prod"}:
+        if self.app_env in {"production", "prod", "staging", "uat"}:
+            if "mongodb_db_name" not in self.model_fields_set or self.mongodb_db_name == "nuvly_dev":
+                raise ValueError("Deployed environments require an explicit database distinct from nuvly_dev")
             for value in (self.public_base_url, self.frontend_public_base_url):
                 parsed = urlsplit(value or "")
                 if (
@@ -87,11 +102,15 @@ class Settings(BaseSettings):
                     or parsed.query
                     or parsed.fragment
                 ):
-                    raise ValueError("Production requires explicit HTTPS backend and frontend origins")
+                    raise ValueError("Deployed environments require explicit HTTPS backend and frontend origins")
             if any(not origin.startswith("https://") for origin in self.cors_origin_list):
-                raise ValueError("Production CORS origins must use HTTPS")
+                raise ValueError("Deployed CORS origins must use HTTPS")
             if self.frontend_public_base_url.rstrip("/") not in self.cors_origin_list:
-                raise ValueError("The production frontend must be an explicitly trusted CORS origin")
+                raise ValueError("The deployed frontend must be an explicitly trusted CORS origin")
+        if self.app_env in {"staging", "uat"} and (
+            self.payments_environment != "integration" or self.payments_production_enabled
+        ):
+            raise ValueError("Staging and UAT require integration payments with production disabled")
         return self
 
     @property
@@ -113,8 +132,8 @@ def get_settings() -> Settings:
             field_name = ".".join(str(part) for part in error.get("loc", ()))
             if field_name:
                 missing_or_invalid.append(field_name)
-        details = ", ".join(missing_or_invalid) if missing_or_invalid else str(exc)
+        details = ", ".join(missing_or_invalid) if missing_or_invalid else "invalid configuration"
         raise RuntimeError(
             "Invalid environment configuration. Check MONGODB_URI, MONGODB_DB_NAME, API_PREFIX, CORS_ORIGINS, PUBLIC_BASE_URL, FRONTEND_PUBLIC_BASE_URL, MEDIA_MAX_SIZE_MB, SMTP_*, SUPPORT_CONTACT_EMAIL, AUTH_SESSION_TTL_DAYS and AUTH_RESET_PASSWORD_TTL_MINUTES. "
             f"Details: {details}"
-        ) from exc
+        ) from None

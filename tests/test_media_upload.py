@@ -25,6 +25,29 @@ class InMemoryMediaCollection:
     def __init__(self) -> None:
         self.documents: list[dict] = []
 
+    def find_one(self, filters):
+        from copy import deepcopy
+
+        return next((deepcopy(doc) for doc in self.documents if all(doc.get(k) == v for k, v in filters.items())), None)
+
+    def find_one_and_update(self, filters, updates, upsert=False, return_document=None):
+        from copy import deepcopy
+
+        found = self.find_one(filters)
+        if not found and upsert:
+            self.documents.append(deepcopy(updates["$setOnInsert"]))
+        return self.find_one(filters)
+
+    def update_one(self, filters, updates):
+        from copy import deepcopy
+        from types import SimpleNamespace
+
+        for doc in self.documents:
+            if all(doc.get(k) == v for k, v in filters.items()):
+                doc.update(deepcopy(updates.get("$set", {})))
+                return SimpleNamespace(matched_count=1)
+        return SimpleNamespace(matched_count=0)
+
     def insert_one(self, document: dict) -> None:
         self.documents.append(document)
 
@@ -81,8 +104,9 @@ def test_media_upload_persists_file_and_metadata(monkeypatch) -> None:
     )
 
     assert payload["id"].startswith("asset_")
-    assert payload["url"].endswith(f"/static/uploads/website_template/{payload['id']}.png")
-    assert payload["thumbnailUrl"] == payload["url"]
+    assert payload["url"].endswith(f"/api/media/assets/{payload['id']}/content")
+    assert payload["thumbnailUrl"] == payload["url"] + "?variant=thumbnail"
+    assert "preview=" in payload["thumbnailPreviewUrl"]
     assert payload["mimeType"] == "image/png"
     assert payload["width"] == 1
     assert payload["height"] == 1
@@ -90,7 +114,7 @@ def test_media_upload_persists_file_and_metadata(monkeypatch) -> None:
     assert payload["scope"] == "website_template"
     assert payload["ownerId"] == "tpl_123"
     assert len(database.media_assets.documents) == 1
-    assert (test_dir / "static" / "uploads" / "website_template" / f"{payload['id']}.png").exists()
+    assert (test_dir / "static" / "uploads" / "_private" / payload["id"] / "original.png").exists()
 
 
 def test_media_upload_rejects_invalid_file_type(monkeypatch) -> None:
@@ -160,7 +184,8 @@ def test_media_batch_upload_persists_all_assets(monkeypatch) -> None:
     assert len(payload["assets"]) == 2
     assert payload["assets"][0]["clientKey"] == "blocks.blk_hero.props.mediaImage"
     assert payload["assets"][1]["clientKey"] == "blocks.blk_gallery.props.images.0"
-    assert len(database.media_assets.documents) == 2
+    assert payload["assets"][0]["id"] == payload["assets"][1]["id"]
+    assert len(database.media_assets.documents) == 1
 
 
 def test_media_batch_upload_rejects_too_many_files(monkeypatch) -> None:

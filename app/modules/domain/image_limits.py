@@ -4,11 +4,12 @@ import re
 from urllib.parse import parse_qs, urlsplit
 
 from app.core.errors import NuvlyError
+from app.modules.domain.commercial_policy import POLICY
 
-WEBSITE_IMAGE_LIMITS = {"essential": 16, "plus": 16, "pro": 24, "custom": 60}
-INVITATION_IMAGE_LIMITS = {"essential": 8, "plus": 8, "pro": 16, "custom": 60}
-PLAN_VIDEO_LIMITS = {"essential": 0, "plus": 0, "pro": 1, "custom": 1}
-PLAN_NAMES = {"essential": "Básico", "plus": "Básico", "pro": "Avanzado", "custom": "Personalizable"}
+WEBSITE_IMAGE_LIMITS = POLICY["resources"]["websiteImages"]
+INVITATION_IMAGE_LIMITS = POLICY["resources"]["invitationImages"]
+PLAN_VIDEO_LIMITS = POLICY["resources"]["videos"]
+PLAN_NAMES = POLICY["planNames"]
 
 
 def canonical_image_url(value):
@@ -16,7 +17,7 @@ def canonical_image_url(value):
     if value.startswith("url("):
         value = value[4:-1].strip(" \"'")
     parsed = urlsplit(value)
-    return parsed.path if parsed.path.startswith(("/static/", "/media/", "/assets/")) else value
+    return parsed.path if parsed.path.startswith(("/static/", "/media/", "/assets/", "/api/media/assets/")) else value
 
 
 def canonical_video_url(value):
@@ -47,6 +48,22 @@ def project_media_urls(document, kind="image"):
             if kind == "video" and block and block.get("enabled") is False:
                 return
             for name, nested in value.items():
+                # Presentation descriptors are not owning fields. A replaced or
+                # deliberately cleared image must not keep its old quota slot.
+                if kind == "image" and name == "mediaPresentation":
+                    continue
+                # Responsive renditions describe one media resource. The owning
+                # URL is counted normally; independent image fields still count.
+                renditions = value.get("variants")
+                if (
+                    kind == "image"
+                    and name == "variants"
+                    and isinstance(renditions, dict)
+                    and isinstance(renditions.get("display"), dict)
+                    and value.get("url")
+                    and canonical_image_url(value["url"]) == canonical_image_url(renditions["display"].get("url"))
+                ):
+                    continue
                 # Shared defaults may contain videos unused by the selected variant.
                 unused_video = (
                     kind == "video"
@@ -71,6 +88,9 @@ def project_media_urls(document, kind="image"):
             for nested in value:
                 collect(nested, context, block)
         elif isinstance(value, str):
+            # A CSS ratio is presentation metadata; its spaced slash is not a URL.
+            if context.lower().endswith('.aspectratio') and re.fullmatch(r'\d+(?:\.\d+)?\s*/\s*\d+(?:\.\d+)?', value.strip()):
+                return
             image_field = bool(re.search(r"image|logo|avatar|photo|poster|thumbnail|gallery", context, re.I))
             video_field = bool(re.search(r"video|youtube", context, re.I)) and not image_field
             raw = value.strip()

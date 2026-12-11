@@ -1,26 +1,32 @@
 from __future__ import annotations
 
+import hashlib
+import re
+import secrets
 import struct
-import warnings
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from io import BytesIO
 from pathlib import Path
 from typing import Final
-from uuid import uuid4
 
 from fastapi import Request, UploadFile
-from PIL import Image, UnidentifiedImageError
+from pymongo import ReturnDocument
+from pymongo.errors import DuplicateKeyError
 
 from app.core.config import get_settings
 from app.core.database import get_database
 from app.core.errors import NuvlyError
+from app.core.utils import utc_now_iso
+from app.modules.media.library import descriptor
+from app.modules.media.processing import image_variants, inspect_pdf
+from app.modules.media.storage import write_immutable
 
 STATIC_DIR = Path("static")
 ALLOWED_CONTENT_TYPES: Final[dict[str, str]] = {
     "image/jpeg": "jpg",
     "image/png": "png",
     "image/webp": "webp",
+    "application/pdf": "pdf",
 }
 DEFAULT_SCOPE = "general"
 MAX_BATCH_FILES = 20
@@ -33,13 +39,25 @@ def media_upload_root() -> Path:
 
 def ensure_static_directories() -> None:
     settings = get_settings()
-    if settings.app_env.lower() in {"production", "prod"} and (
+    if getattr(settings, "media_storage_backend", "filesystem") == "gcsfuse" and (
+        not settings.media_storage_durable
+        or not settings.media_storage_root
+        or not Path(settings.media_storage_root).is_absolute()
+    ):
+        raise RuntimeError("GCS FUSE requires an absolute MEDIA_STORAGE_ROOT on a configured durable volume.")
+    if (
+        getattr(settings, "media_storage_backend", "filesystem") == "gcsfuse"
+        and settings.app_env in {"production", "prod", "staging", "uat"}
+        and not media_upload_root().is_mount()
+    ):
+        raise RuntimeError("Configured Cloud Storage root is not a mounted filesystem; ephemeral fallback is disabled.")
+    if settings.app_env.lower() in {"production", "prod", "staging", "uat"} and (
         not settings.media_storage_durable
         or not settings.media_storage_root
         or not Path(settings.media_storage_root).is_absolute()
     ):
         raise RuntimeError(
-            "Production media requires an absolute MEDIA_STORAGE_ROOT on a durable volume and MEDIA_STORAGE_DURABLE=true."
+            "Deployed media requires an absolute MEDIA_STORAGE_ROOT on a durable volume and MEDIA_STORAGE_DURABLE=true."
         )
     STATIC_DIR.mkdir(parents=True, exist_ok=True)
     media_upload_root().mkdir(parents=True, exist_ok=True)
@@ -185,187 +203,224 @@ def _validate_batch_size(files: list[UploadFile]) -> None:
         )
 
 
-def _build_asset_payload(
-    *,
-    file: UploadFile,
-    scope: str,
-    owner_id: str | None,
-    request: Request,
-    client_key: str | None = None,
-) -> dict:
-    settings = get_settings()
+def _safe_name(value):
+    return re.sub(r"[\x00-\x1f\x7f]", "", (value or "Archivo").replace("\\", "/").rsplit("/", 1)[-1])[:180] or "Archivo"
 
+
+def _build_asset_payload(*, file, scope, owner_id, request, client_key=None, reuse=False):
+    settings = get_settings()
+    if scope not in {"general", "customer_website", "customer_invitation", "website_template", "invitation_template"}:
+        raise NuvlyError("Ámbito multimedia no válido.", 400, "INVALID_MEDIA_SCOPE")
     content_type = (file.content_type or "").lower().strip()
     extension = ALLOWED_CONTENT_TYPES.get(content_type)
     if extension is None:
         _raise_invalid_file_type()
-
     content = file.file.read(settings.media_max_size_bytes + 1)
-    size = len(content)
-    if size > settings.media_max_size_bytes:
-        raise NuvlyError(
-            f"File exceeds the maximum allowed size of {settings.media_max_size_mb}MB.",
-            status_code=400,
-            code="FILE_TOO_LARGE",
-        )
-
-    asset_id = f"asset_{int(datetime.now(timezone.utc).timestamp() * 1000)}_{uuid4().hex}"
-    filename = f"{asset_id}.{extension}"
-    upload_directory = ensure_upload_directory(scope)
-    file_path = upload_directory / filename
-    relative_path = f"static/uploads/{scope}/{filename}"
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(BytesIO(content)) as image:
-                expected = {"image/png": "PNG", "image/jpeg": "JPEG", "image/webp": "WEBP"}[content_type]
-                if image.format != expected or image.width * image.height > 40_000_000:
-                    raise ValueError("Invalid image format or dimensions")
-                width, height = image.size
-                image.verify()
-            with Image.open(BytesIO(content)) as image:
-                image.load()
-    except (
-        ValueError,
-        SyntaxError,
-        OSError,
-        UnidentifiedImageError,
-        Image.DecompressionBombWarning,
-        Image.DecompressionBombError,
-    ) as exc:
-        raise NuvlyError(
-            "El archivo no es una imagen válida o excede las dimensiones permitidas.", 400, "INVALID_IMAGE"
-        ) from exc
-    created_at = datetime.now(timezone.utc)
-    asset_url = build_public_url(request, relative_path)
+    if len(content) > settings.media_max_size_bytes:
+        raise NuvlyError(f"El archivo supera el máximo de {settings.media_max_size_mb} MB.", 400, "FILE_TOO_LARGE")
+    digest = hashlib.sha256(content).hexdigest()
+    if reuse:
+        existing = get_database().media_assets.find_one({"ownerId": owner_id, "sha256": digest})
+        if existing and existing.get("state") in ("available", "retired") and existing.get("mimeType") == content_type:
+            existing = {
+                **existing,
+                "systemResource": existing.get("systemResource")
+                or scope in {"website_template", "invitation_template"},
+            }
+            if existing["state"] == "retired":
+                existing.update(state="processing", operationId=secrets.token_hex(16), updatedAt=utc_now_iso())
+            return {"document": existing, "files": [], "clientKey": client_key}
+    if content_type == "application/pdf":
+        pages = inspect_pdf(content)
+        width, height = 0, 0
+        versions = {
+            "display": {"content": content, "width": 0, "height": 0, "extension": "pdf", "mimeType": content_type}
+        }
+    else:
+        pages = None
+        width, height, versions = image_variants(content, content_type)
+    digest = hashlib.sha256(content).hexdigest()
+    identifier = "asset_" + hashlib.sha256(f"{owner_id}:{digest}".encode()).hexdigest()[:32]
+    base = f"{settings.api_prefix}/media/assets/{identifier}/content"
+    versions["original"] = {
+        "content": content,
+        "width": width,
+        "height": height,
+        "extension": extension,
+        "mimeType": content_type,
+    }
+    directory = media_upload_root() / "_private" / identifier
     document = {
-        "id": asset_id,
-        "url": asset_url,
-        "thumbnailUrl": asset_url,
+        "id": identifier,
+        "ownerId": owner_id,
+        "mediaVersion": 2,
+        "sha256": digest,
+        "scope": scope,
+        "systemResource": scope in {"website_template", "invitation_template"},
+        "url": base,
+        "thumbnailUrl": base + "?variant=thumbnail" if width else "",
+        "kind": "image" if width else "document",
         "mimeType": content_type,
         "width": width,
         "height": height,
-        "size": size,
-        "scope": scope,
-        "ownerId": owner_id,
-        "createdAt": created_at,
-        "storage": {
-            "provider": "filesystem",
-            "path": relative_path,
-            "filename": filename,
-        },
+        "size": len(content),
+        "format": extension,
+        "originalName": _safe_name(file.filename),
+        "displayName": _safe_name(file.filename),
+        "defaultAlt": "",
+        "createdAt": datetime.now(timezone.utc),
+        "updatedAt": utc_now_iso(),
+        "state": "processing",
+        "operationId": secrets.token_hex(16),
+        "previewSecret": secrets.token_urlsafe(32),
+        "storage": {"provider": settings.media_storage_backend, "directory": f"_private/{identifier}"},
+        "variants": {},
     }
+    if pages:
+        document["pages"] = pages
+    prepared = []
+    content_paths = {}
+    for name, version in versions.items():
+        key = f"{name}.{version['extension']}"
+        document["variants"][name] = {k: v for k, v in version.items() if k not in ("content", "extension")}
+        version_hash = hashlib.sha256(version["content"]).hexdigest()
+        physical_key = content_paths.setdefault(version_hash, key)
+        document["variants"][name].update(
+            path=physical_key,
+            size=len(version["content"]),
+            url=base + (f"?variant={name}" if name != "display" else ""),
+        )
+        if physical_key == key:
+            prepared.append((directory / key, version["content"]))
+    return {"document": document, "files": prepared, "clientKey": client_key}
+
+
+def _persist_prepared_assets(prepared_assets, *, error_code, error_message):
+    assets = get_database().media_assets
+    saved = []
+    for prepared in prepared_assets:
+        document = prepared["document"]
+        filters = {"ownerId": document["ownerId"], "sha256": document["sha256"]}
+        try:
+            try:
+                current = assets.find_one_and_update(
+                    filters, {"$setOnInsert": document}, upsert=True, return_document=ReturnDocument.AFTER
+                )
+            except DuplicateKeyError:
+                current = assets.find_one(filters)
+            if current and current.get("state") == "available":
+                if document["systemResource"] and not current.get("systemResource"):
+                    assets.update_one({"id": current["id"]}, {"$set": {"systemResource": True}})
+                saved.append(current)
+                continue
+            if current and current.get("state") in ("retired", "failed"):
+                result = assets.update_one(
+                    {"id": current["id"], "state": current["state"]},
+                    {
+                        "$set": {
+                            "state": "processing",
+                            "operationId": document["operationId"],
+                            "updatedAt": document["updatedAt"],
+                        }
+                    },
+                )
+                if result.matched_count:
+                    current = {**current, "operationId": document["operationId"]}
+            if not current or current.get("operationId") != document["operationId"]:
+                raise NuvlyError(
+                    "El archivo se está procesando. Actualiza la biblioteca o reintenta.", 409, "MEDIA_PROCESSING"
+                )
+            for destination, content in prepared["files"]:
+                write_immutable(destination, content)
+            available = {**document, "state": "available", "createdAt": current["createdAt"]}
+            # A retirement while processing cannot resurrect the library record.
+            result = assets.update_one(
+                {"id": document["id"], "operationId": document["operationId"], "state": "processing"},
+                {"$set": available},
+            )
+            if not result.matched_count:
+                raise NuvlyError(
+                    "El archivo cambió durante el procesamiento. Actualiza la biblioteca.",
+                    409,
+                    "MEDIA_VERSION_CONFLICT",
+                )
+            saved.append(available)
+        except NuvlyError:
+            raise
+        except Exception as exc:
+            try:
+                assets.update_one(
+                    {"id": document["id"], "operationId": document["operationId"], "state": "processing"},
+                    {"$set": {"state": "failed"}},
+                )
+            except Exception:
+                pass  # Preserve files and the processing record for a safe retry; never delete shared content.
+            raise NuvlyError(error_message, 500, error_code) from exc
+    return saved
+
+
+def _upload_response(document, client_key=None):
+    response = descriptor(document, preview=True)
+    response["ownerId"] = document.get("ownerId")
     if client_key is not None:
-        document["clientKey"] = client_key
-
-    return {"document": document, "content": content, "file_path": file_path}
-
-
-def _persist_prepared_assets(prepared_assets: list[dict], *, error_code: str, error_message: str) -> list[dict]:
-    collection = get_database().media_assets
-    saved_paths: list[Path] = []
-    inserted_ids: list[str] = []
-
-    try:
-        # Production requires an explicitly provisioned durable volume. Public
-        # keys stay stable regardless of the deployment's physical mount path.
-        for prepared_asset in prepared_assets:
-            prepared_asset["file_path"].write_bytes(prepared_asset["content"])
-            saved_paths.append(prepared_asset["file_path"])
-
-        documents = [prepared_asset["document"] for prepared_asset in prepared_assets]
-        if len(documents) == 1:
-            collection.insert_one(documents[0])
-            inserted_ids.append(documents[0]["id"])
-        else:
-            if hasattr(collection, "insert_many"):
-                collection.insert_many(documents, ordered=True)
-                inserted_ids.extend(document["id"] for document in documents)
-            else:
-                for document in documents:
-                    collection.insert_one(document)
-                    inserted_ids.append(document["id"])
-        return documents
-    except NuvlyError:
-        raise
-    except Exception as exc:
-        for file_path in saved_paths:
-            if file_path.exists():
-                file_path.unlink(missing_ok=True)
-        if inserted_ids and hasattr(collection, "delete_many"):
-            collection.delete_many({"id": {"$in": inserted_ids}})
-        raise NuvlyError(
-            error_message,
-            status_code=500,
-            code=error_code,
-        ) from exc
+        response["clientKey"] = client_key
+    return response
 
 
-def upload_media_asset(
-    *,
-    file: UploadFile,
-    scope: str | None,
-    owner_id: str | None,
-    request: Request,
-) -> dict:
+def upload_media_asset(*, file, scope, owner_id, request):
     ensure_static_directories()
     try:
-        prepared_asset = _build_asset_payload(
-            file=file,
-            scope=_resolve_scope(scope),
-            owner_id=owner_id,
-            request=request,
+        prepared = _build_asset_payload(
+            file=file, scope=_resolve_scope(scope), owner_id=owner_id, request=request, reuse=True
         )
-        return _persist_prepared_assets(
-            [prepared_asset],
-            error_code="UPLOAD_FAILED",
-            error_message="Media upload failed",
-        )[0]
+        return _upload_response(
+            _persist_prepared_assets(
+                [prepared], error_code="UPLOAD_FAILED", error_message="No se pudo guardar el archivo."
+            )[0]
+        )
     finally:
         file.file.close()
 
 
-def upload_media_assets_batch(
-    *,
-    files: list[UploadFile],
-    scope: str | None,
-    owner_id: str | None,
-    client_keys: list[str] | None,
-    request: Request,
-) -> dict:
+def upload_media_assets_batch(*, files, scope, owner_id, client_keys, request, partial=False):
     ensure_static_directories()
-    _validate_batch_size(files)
-
-    if client_keys is not None and len(client_keys) != len(files):
-        for file in files:
-            file.file.close()
-        raise NuvlyError(
-            "clientKeys must match the number of uploaded files.",
-            status_code=400,
-            code="UPLOAD_BATCH_FAILED",
-        )
-
-    resolved_scope = _resolve_scope(scope)
-    prepared_assets: list[dict] = []
     try:
+        _validate_batch_size(files)
+        if client_keys is not None and (len(client_keys) != len(files) or len(set(client_keys)) != len(client_keys)):
+            raise NuvlyError("Cada archivo necesita una referencia de carga única.", 400, "UPLOAD_BATCH_FAILED")
+        prepared = []
+        assets = []
+        errors = []
         for index, file in enumerate(files):
-            client_key = client_keys[index] if client_keys is not None else None
-            prepared_assets.append(
-                _build_asset_payload(
+            key = client_keys[index] if client_keys is not None else str(index)
+            try:
+                item = _build_asset_payload(
                     file=file,
-                    scope=resolved_scope,
+                    scope=_resolve_scope(scope),
                     owner_id=owner_id,
                     request=request,
-                    client_key=client_key,
+                    client_key=key,
+                    reuse=True,
                 )
+                if partial:
+                    document = _persist_prepared_assets(
+                        [item], error_code="UPLOAD_FAILED", error_message="No se pudo guardar el archivo."
+                    )[0]
+                    assets.append(_upload_response(document, key))
+                else:
+                    prepared.append(item)
+            except NuvlyError as error:
+                if not partial:
+                    raise
+                errors.append(
+                    {"clientKey": key, "name": _safe_name(file.filename), "code": error.code, "message": error.message}
+                )
+        if not partial:
+            documents = _persist_prepared_assets(
+                prepared, error_code="UPLOAD_BATCH_FAILED", error_message="No se pudo guardar la carga."
             )
-
-        documents = _persist_prepared_assets(
-            prepared_assets,
-            error_code="UPLOAD_BATCH_FAILED",
-            error_message="Batch media upload failed",
-        )
-        return {"assets": documents, "errors": []}
+            assets = [_upload_response(document, item["clientKey"]) for document, item in zip(documents, prepared)]
+        return {"assets": assets, "errors": errors}
     finally:
         for file in files:
             file.file.close()

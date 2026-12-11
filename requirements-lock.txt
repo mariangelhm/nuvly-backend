@@ -21,6 +21,7 @@ pydantic==2.14.1
 pydantic-core==2.50.1
 pydantic-settings==2.16.1
 pymongo==4.19.0
+pypdf==7.0.1
 python-dotenv==1.2.4
 python-multipart==0.0.32
 reportlab==5.1.0

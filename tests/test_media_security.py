@@ -126,3 +126,43 @@ def test_oversized_file_is_only_read_to_limit_plus_one(monkeypatch):
             request=_build_request(),
         )
     assert exc.value.code == "FILE_TOO_LARGE"
+
+
+@pytest.mark.parametrize("content_type", ["image/png", "image/jpeg", "image/webp"])
+def test_disguised_postscript_never_enters_eps_decoder(monkeypatch, tmp_path, content_type):
+    from PIL import EpsImagePlugin
+
+    def forbidden_decoder(*args, **kwargs):
+        pytest.fail("Uploads must never enter the EPS decoder or invoke Ghostscript")
+
+    monkeypatch.setattr(EpsImagePlugin.EpsImageFile, "_open", forbidden_decoder)
+    monkeypatch.setattr(EpsImagePlugin, "Ghostscript", forbidden_decoder)
+    monkeypatch.setattr(service, "STATIC_DIR", tmp_path)
+    # Harmless EPS header, without an exploit or external command.
+    content = b"%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 1 1\n%%EndComments\nshowpage\n"
+    with pytest.raises(NuvlyError) as exc:
+        service._build_asset_payload(
+            file=UploadFile(filename="photo.png", file=BytesIO(content), headers={"content-type": content_type}),
+            scope="general",
+            owner_id="owner",
+            request=_build_request(),
+        )
+    assert exc.value.code == "INVALID_IMAGE"
+
+
+@pytest.mark.parametrize(
+    "image_format,content_type", [("PNG", "image/png"), ("JPEG", "image/jpeg"), ("WEBP", "image/webp")]
+)
+def test_allowed_raster_decoders_still_accept_valid_images(monkeypatch, tmp_path, image_format, content_type):
+    from PIL import Image
+
+    content = BytesIO()
+    Image.new("RGB", (2, 3)).save(content, format=image_format)
+    monkeypatch.setattr(service, "STATIC_DIR", tmp_path)
+    asset = service._build_asset_payload(
+        file=UploadFile(filename="photo", file=BytesIO(content.getvalue()), headers={"content-type": content_type}),
+        scope="general",
+        owner_id="owner",
+        request=_build_request(),
+    )
+    assert (asset["document"]["width"], asset["document"]["height"]) == (2, 3)

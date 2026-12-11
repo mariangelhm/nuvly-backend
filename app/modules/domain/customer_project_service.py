@@ -14,7 +14,9 @@ from app.core.catalog import (
 from app.core.config import get_settings
 from app.core.errors import NuvlyError
 from app.core.utils import new_id, slugify, utc_now_iso
+from app.modules.domain.business_profiles import BusinessProfileService, validate_business_references
 from app.modules.domain.commercial_rules import CommercialRulesService
+from app.modules.domain.component_contracts import assert_website_components
 from app.modules.domain.configs import CustomerConfig
 from app.modules.domain.defaults import (
     default_customer_data,
@@ -22,6 +24,8 @@ from app.modules.domain.defaults import (
     default_payment,
     default_website_customer_fields,
 )
+from app.modules.domain.demo_content import assert_demo_reviewed, reconcile_demo_document
+from app.modules.domain.destinations import assert_website_destinations
 from app.modules.domain.image_limits import (
     project_video_quota,
     validate_project_media_quota,
@@ -32,16 +36,15 @@ from app.modules.domain.project_support import (
     COMMON_EXPERIENCE_FIELDS,
     PUBLIC_SLUG_PATTERN,
     SERVER_MANAGED_CUSTOMER_METADATA,
-    _absolutize_uploaded_media_urls,
     _decorate_public_media,
     _prepare_snapshot_response,
-    _resolve_public_asset_base_url,
     append_status_history,
     ensure_snapshot,
 )
 from app.modules.domain.repository import DomainRepository
 from app.modules.domain.schemas import PublishRequest
 from app.modules.domain.template_service import TemplateService
+from app.modules.media.library import public_resources, referenced_ids, validate_references
 
 logger = logging.getLogger(__name__)
 
@@ -52,6 +55,7 @@ class CustomerProjectService:
         self.repository = repository or DomainRepository()
         self.template_service = TemplateService(config.template_config, repository=self.repository)
         self.commercial_rules = CommercialRulesService(self.repository)
+        self.business_profiles = BusinessProfileService(self.repository)
 
     def _template_image_source(self, document):
         snapshot_id = document.get("templateSnapshotId")
@@ -188,6 +192,7 @@ class CustomerProjectService:
         append_status_history(document, "customerStatus", None, "created_from_template")
         document = normalize_document(document, "customerStatus")
         document = self.commercial_rules.validate_document(document)
+        validate_project_media_quota(document)
         document["seo"] = deepcopy(base_snapshot.get("seo", {}))
         logger.info(
             "Customer project created | collection=%s id=%s template=%s",
@@ -195,8 +200,9 @@ class CustomerProjectService:
             document["id"],
             template["id"],
         )
+        validate_references(document, document.get("ownerId"))
         stored = self.repository.insert_document(self.config.collection, document, self.config.duplicate_message)
-        return _decorate_public_media(stored, base_url=base_url)
+        return _decorate_public_media(stored, base_url=base_url, private=True)
 
     def _normalize_public_slug(self, public_slug: str | None, title: str | None) -> str | None:
         if public_slug is None:
@@ -226,6 +232,8 @@ class CustomerProjectService:
             )
 
     def _validate_ready_for_pending_payment(self, document: Dict[str, Any]) -> None:
+        if self.config.entity_kind == "website":
+            assert_demo_reviewed(document)
         title = (document.get("title") or "").strip()
         if not title:
             raise NuvlyError("El titulo es obligatorio antes de continuar al pago.", 400, "TITLE_REQUIRED")
@@ -438,6 +446,21 @@ class CustomerProjectService:
             )
         save_as_draft = document.pop("saveAsDraft", False)
         document = self._merge_missing_customer_fields(current, document)
+        if self.config.entity_kind == "website":
+            profile_id = (
+                getattr(payload, "businessProfileId", None)
+                if "businessProfileId" in getattr(payload, "model_fields_set", set(document))
+                else current.get("businessProfileId")
+            )
+            document["businessProfileId"] = profile_id
+            profile = (
+                self.business_profiles.get(
+                    profile_id, current.get("ownerId"), active=profile_id != current.get("businessProfileId")
+                )
+                if profile_id
+                else None
+            )
+            validate_business_references(document, profile)
         metadata = {**(current.get("metadata") or {}), **(document.get("metadata") or {})}
         for field in SERVER_MANAGED_CUSTOMER_METADATA:
             if field in (current.get("metadata") or {}):
@@ -456,7 +479,7 @@ class CustomerProjectService:
                 raise NuvlyError(
                     "Los extras adquiridos requieren un proceso de cambio de plan.", 409, "PAID_EXTRAS_IMMUTABLE"
                 )
-        for protected_field in ("firstPublishedAt", "subscription"):
+        for protected_field in ("firstPublishedAt", "subscription", "publishedMediaAssetIds"):
             if protected_field in current:
                 document[protected_field] = deepcopy(current[protected_field])
             else:
@@ -514,6 +537,9 @@ class CustomerProjectService:
         document = normalize_document(document, "customerStatus")
         document = self.commercial_rules.validate_document(document)
         validate_project_media_quota(document)
+        if self.config.entity_kind == "website":
+            reconcile_demo_document(current, document)
+        validate_references(document, current.get("ownerId"))
         logger.info("Customer project updated | collection=%s id=%s", self.config.collection, project_id)
         if self.config.entity_kind == "website" and current["customerStatus"] == "published" and not save_as_draft:
             # Saving an already public customer website also replaces its public version.
@@ -531,7 +557,7 @@ class CustomerProjectService:
             self.config.duplicate_message,
             expected_updated_at=current.get("updatedAt"),
         )
-        return _decorate_public_media(stored, base_url=base_url)
+        return self._prepare_customer_response(stored, base_url=base_url)
 
     def update_for_owner(
         self,
@@ -631,7 +657,18 @@ class CustomerProjectService:
         self, document: Dict[str, Any], now: str, base_url: str | None = None, *, expected_updated_at=None
     ) -> Dict[str, Any]:
         self._assert_publication_entitlement(document)
+        if self.config.entity_kind == "website":
+            assert_website_destinations(document)
+            assert_website_components(document)
+            assert_demo_reviewed(document)
         project_id = document["id"]
+        if self.config.entity_kind == "website" and document.get("businessProfileId"):
+            # Read once, then reuse this revision throughout snapshot construction.
+            profile = self.business_profiles.get(document["businessProfileId"], document.get("ownerId"))
+            validate_business_references(document, profile)
+            document = deepcopy(document)
+            document["businessProfileData"] = self.business_profiles.public_revision_from_profile(profile)
+        validate_references(document, document.get("ownerId"))
         version = self._next_publication_version(project_id)
         snapshot = {
             "id": new_id("snap"),
@@ -644,12 +681,20 @@ class CustomerProjectService:
             "createdAt": now,
             "publishedAt": now,
         }
+        if document.get("businessProfileId") and document.get("businessProfileData"):
+            snapshot["businessProfileRef"] = {
+                "id": document["businessProfileId"],
+                "version": document["businessProfileData"]["version"],
+            }
+        snapshot["mediaAssetIds"] = sorted(referenced_ids(snapshot))
+        document["publishedMediaAssetIds"] = snapshot["mediaAssetIds"]
         self.repository.insert_document(
             self.config.snapshot_collection,
             snapshot,
             duplicate_message="Ya existe un snapshot con esa version.",
             duplicate_code="DUPLICATED_SNAPSHOT_VERSION",
         )
+        document.pop("businessProfileData", None)
         document["publishedSnapshotId"] = snapshot["id"]
         document["lastPublishedAt"] = now
         if version == 1:
@@ -675,7 +720,7 @@ class CustomerProjectService:
             snapshot["id"],
             version,
         )
-        return _decorate_public_media(snapshot, base_url=base_url)
+        return _decorate_public_media(snapshot, base_url=base_url, private=True)
 
     @staticmethod
     def _assert_publication_entitlement(document: Dict[str, Any]) -> None:
@@ -767,6 +812,14 @@ class CustomerProjectService:
             "version": version,
             "publishedAt": now,
         }
+        if self.config.entity_kind == "website":
+            revision = (
+                document["businessProfileData"]
+                if "businessProfileData" in document
+                else self.business_profiles.public_revision(document)
+            )
+            if revision:
+                payload["businessProfileData"] = deepcopy(revision)
         if document.get("commercialValidationSkipped"):
             payload["commercialValidationSkipped"] = True
         for field in ("templateComponent", "content"):
@@ -782,10 +835,12 @@ class CustomerProjectService:
             payload["leadForms"] = deepcopy(document.get("leadForms", []))
             payload["formSubmissions"] = deepcopy(document.get("formSubmissions", []))
             payload["customDomain"] = document.get("customDomain")
-        return payload
+        return public_resources(payload)
 
     def _prepare_customer_response(self, document: Dict[str, Any], base_url: str | None = None) -> Dict[str, Any]:
         normalized = normalize_document(deepcopy(document), "customerStatus")
+        if self.config.entity_kind == "website" and normalized.get("businessProfileId"):
+            normalized["businessProfileData"] = self.business_profiles.public_revision(normalized)
         normalized["imageQuota"] = website_image_quota(normalized)
         normalized["videoQuota"] = project_video_quota(normalized)
-        return _absolutize_uploaded_media_urls(normalized, _resolve_public_asset_base_url(base_url))
+        return _decorate_public_media(normalized, base_url=base_url, private=True)

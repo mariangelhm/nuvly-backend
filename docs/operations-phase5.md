@@ -1,6 +1,34 @@
 # Fase 5: validación operativa
 
-Fecha: 2026-11-24. **En curso; no certificada ni cerrada.** El entorno disponible declara development y usa nuvly_dev. La URL remota encontrada en el frontend está marcada como producción; no se identificó un staging confirmado.
+Actualización: 2026-11-25. **En curso; no certificada ni cerrada.** La configuración local declara development y usa nuvly_dev. La API remota de Render responde y declara production; no se identificó un staging confirmado. Los ensayos de escritura se ejecutaron únicamente en tres bases nuevas con prefijo nuvly_validation_, con datos sintéticos.
+
+## Avance verificado el 25 de noviembre
+
+- Mongo real: TLS verificado; el índice compuesto de paginación ya existe en la base configurada. No se ejecutó la migración contra datos de la aplicación.
+- Base nueva `nuvly_validation_20261125_security01`: 300 fixtures, paginación y proyección correctas, índice compuesto en el plan ganador, ocho escrituras CAS con un guardado y siete conflictos, lectura posterior correcta. [Reporte](qa/phase5-mongo-20261125.json).
+- Bases nuevas `nuvly_validation_20261125_recovery01` y `nuvly_validation_20261125_restore01`: migración repetible de índices legacy sintéticos, creación/publicación/edición de una web por los servicios reales, aislamiento del propietario, rechazo de escritura desactualizada y restauración de una versión anterior. [Reporte](qa/phase5-recovery-20261125.json).
+- Se confirmó una escritura real y luego se inyectó pérdida de su respuesta mediante AutoReconnect. La relectura del proyecto y su snapshot público fueron coherentes. Es una inyección de fallo, no una partición de red real.
+- Exportación BSON y restauración de las fixtures en otra base nueva: hashes de todos los documentos e índices coincidentes y lectura pública restaurada correcta. Exportación más restauración: 6.645 segundos en este conjunto pequeño y sin escrituras concurrentes. Los BSON y su manifiesto quedan en `.test-temp/recovery-20261125-01`; las bases sintéticas se conservan. Esto no mide RPO/RTO de producción ni sustituye backups consistentes, automatizados y externos.
+- API de Render: health 200/ready por HTTPS, acceso anónimo a `/api/auth/me` rechazado con 401 y preflight de origen no confiable rechazado con 400. Tras un timeout inicial respondió al reintento. **Faltan X-Content-Type-Options y Referrer-Policy en las respuestas revisadas, y Cache-Control: no-store en `/api/auth/me`.** El endpoint `/api/payments/providers` devuelve 422, mientras el código local define una respuesta pública sin parámetros. Es evidencia de divergencia observable; falta identificar el artefacto desplegado y comprobar el proxy. [Reporte](qa/phase5-remote-20261125.json).
+- Backend: 475 pruebas offline aprobadas; Ruff, formato y mypy aprobados. Frontend: lint, formato, tipos, pruebas unitarias y 103 regresiones aprobadas; build de producción aprobado. El primer build encontró una restricción de lectura del sandbox; su repetición autorizada fuera del sandbox terminó correctamente.
+
+Repetición desde el backend, con nombres y directorio de artefactos nuevos:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/validate_recovery.py --source nuvly_validation_20261125_recovery02 --target nuvly_validation_20261125_restore02 --artifacts .test-temp/recovery-20261125-02 --output docs/qa/phase5-recovery-next.json
+```
+
+El ejecutor rechaza producción, pagos reales, destinos iguales o bases existentes. No borra bases ni fixtures. La condición pagada del proyecto es sintética: no se contactó al banco ni se envió correo. Las ocho pruebas nuevas cubren el rechazo de destinos inseguros antes de cualquier escritura.
+
+**Bloqueo operativo actual:** Render y MongoDB Atlas están disponibles como plugins pero no instalados/conectados. No hay staging ni cuentas de prueba confirmados. El host de acceso a pestañas del navegador no está disponible; la revisión automática rechazó leer la única ventana de Chrome por contener una página ajena a esta tarea. Se requiere conectar el hosting o proporcionar una pestaña de Render dedicada para revisar despliegue, proxy, volúmenes, logs y backups. Siguen pendientes las cookies en navegador con dominios finales, el formulario de Webpay UAT y su conciliación, el reinicio/reemplazo de la instancia, la recuperación de Mongo/assets del entorno y un timeout real de red. No se modificaron cuentas, pagos, proyectos ni despliegues de la aplicación.
+
+## Evidencia previa del 24 de noviembre
+
+### Aviso Upload2Shell recibido el 25 de noviembre
+
+Render notificó CVE-2026-125396: procesamiento de archivos maliciosos mediante Ghostscript. Su aviso indica que el runtime nativo incorpora el parche y exige un despliegue exitoso posterior al 20 de noviembre de 2026, 20:00 UTC (17:00 de Santiago). No se ha comprobado el historial de despliegues del servicio ni su versión de Ghostscript. Docker o una copia incluida por la aplicación requieren actualizar su propia instalación antes del despliegue. Fuente: [aviso de Render](https://render.com/docs/advisory-upload2shell).
+
+La revisión local no encontró invocaciones de Ghostscript/ImageMagick en app/scripts ni un Dockerfile o render.yaml en la raíz del backend. Las imágenes se procesan con Pillow y los PDFs se generan con ReportLab. Esto no prueba qué herramientas incluye el sistema remoto. La aplicación ya rechaza tipos de subida distintos de PNG/JPEG/WebP; se añadió `formats=[expected]` a ambas aperturas de Pillow para impedir que un archivo con MIME falso alcance otros decodificadores. Las pruebas usan EPS benigno y comprueban que no se llama al decodificador EPS ni a Ghostscript, además de aceptar imágenes válidas de los tres tipos. Calidad y 481 pruebas offline aprobadas. Cambio local pendiente de despliegue; no sustituye actualizar Ghostscript en el host. La prueba no ejecuta el exploit ni acredita ausencia de incidentes previos.
 
 ## Evidencia obtenida
 
@@ -8,7 +36,7 @@ Fecha: 2026-11-24. **En curso; no certificada ni cerrada.** El entorno disponibl
 | --- | --- |
 | Mongo real, configuración local | Conexión y ping con TLS, certificados y hostname verificados: aprobado. |
 | Auditoría de contratos de datos | 89 documentos revisados, 0 problemas detectados por las reglas del auditor. |
-| Índice de paginación customer_websites | No se encontró el compuesto ownerId asc / updatedAt desc / id asc. No se creó ni modificó ningún índice. |
+| Índice de paginación customer_websites | No se encontró el 24; el preflight del 25 confirma que ya existe. No se creó ni modificó desde esta revisión. |
 | API y frontend configurados localmente | No respondieron; los intentos terminaron con ConnectionError. |
 | Identidad de staging | Pendiente de confirmar; APP_ENV=development. |
 | HTTPS y cookies de staging | Las URLs configuradas son HTTP local; no validan el comportamiento Secure/SameSite de un despliegue HTTPS. |
@@ -35,7 +63,7 @@ El preflight comprueba configuración, conexión TLS a Mongo, índice de listado
 
 ### Ensayo de Mongo con base nueva aislada
 
-Preparado, **todavía no ejecutado contra Mongo real**, pendiente de confirmar el entorno y autorizar el destino de las fixtures:
+Preparado y **ejecutado el 25 contra una base nueva aislada de fixtures**; el resultado está en la actualización anterior. El comando siguiente ilustra una repetición con configuración explícita de staging:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/validate_staging.py --env-file .env.staging --exercise-database nuvly_validation_20261124_run01 --output docs/qa/phase5-mongo-isolated.json
@@ -72,4 +100,4 @@ Render y MongoDB Atlas tienen integraciones disponibles, aún sin instalación/c
 
 Lint y formato de app/scripts/tests aprobados; mypy estricto de los ocho módulos de contratos aprobado; **467 pruebas offline aprobadas sin advertencias**. Los 13 casos nuevos verifican guardas de aislamiento/producción, rechazo de bases existentes, redacción de errores, separación entre TLS y permisos de índices, interpretación del plan ganador y resumen de auditoría sin identificadores. Estas pruebas protegen las herramientas; no sustituyen su ejecución en el entorno real.
 
-Para continuar falta confirmar staging o el uso de la configuración local con una base de pruebas aislada. La pregunta sobre ese destino sigue pendiente.
+El ensayo aislado con la configuración local ya se ejecutó. Para cerrar la fase falta identificar y acceder al staging/despliegue final, verificar la divergencia observada y completar las pruebas operativas indicadas arriba.

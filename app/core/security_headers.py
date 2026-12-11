@@ -2,9 +2,10 @@
 
 
 class SecurityHeadersMiddleware:
-    def __init__(self, app, *, api_prefix):
+    def __init__(self, app, *, api_prefix, app_env="production"):
         self.app = app
         self.prefix = api_prefix.rstrip("/")
+        self.noindex = app_env in {"staging", "uat"}
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -22,10 +23,13 @@ class SecurityHeadersMiddleware:
                     for key, value in message.get("headers", [])
                     if key.lower() not in {b"x-content-type-options", b"referrer-policy"}
                     and not (private and key.lower() == b"cache-control")
+                    and not ((private or self.noindex) and key.lower() == b"x-robots-tag")
                 ]
                 headers.extend([(b"x-content-type-options", b"nosniff"), (b"referrer-policy", b"no-referrer")])
                 if private:
                     headers.append((b"cache-control", b"no-store"))
+                if private or self.noindex:
+                    headers.append((b"x-robots-tag", b"noindex, nofollow, noarchive"))
                 message = {**message, "headers": headers}
             await send(message)
 

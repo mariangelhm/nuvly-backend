@@ -385,16 +385,14 @@ class AuthService:
 
     def forgot_password(self, payload: ForgotPasswordRequest) -> dict[str, Any]:
         normalized_email = self._normalize_email(payload.email)
-        logger.info("Forgot password requested | email=%s", normalized_email)
+        logger.info("Forgot password requested")
         user = self.repository.find_user_by_email(normalized_email)
         generic_response = {"ok": True, "message": "Si el email existe, enviaremos un enlace para recuperar la clave."}
         if not user:
-            logger.info("Forgot password skipped | email=%s reason=user_not_found", normalized_email)
+            logger.info("Forgot password skipped | reason=user_not_found")
             return generic_response
         if not user.get("active", True):
-            logger.info(
-                "Forgot password skipped | email=%s userId=%s reason=user_inactive", normalized_email, user["id"]
-            )
+            logger.info("Forgot password skipped | reason=user_inactive")
             return generic_response
 
         now = utc_now_iso()
@@ -416,16 +414,12 @@ class AuthService:
                 "usedAt": None,
             }
         )
-        logger.info(
-            "Password reset token stored | userId=%s email=%s expiresAt=%s", user["id"], user["email"], expires_at
-        )
+        logger.info("Password reset token stored")
         reset_url = self._build_reset_password_url(raw_token)
-        logger.info(
-            "Password reset token generated | userId=%s email=%s expiresAt=%s", user["id"], user["email"], expires_at
-        )
-        logger.info("Password reset email dispatch started | userId=%s email=%s", user["id"], user["email"])
+        logger.info("Password reset token generated")
+        logger.info("Password reset email dispatch started")
         self.email_service.send_password_reset_email(user["email"], reset_url)
-        logger.info("Password reset flow completed | userId=%s email=%s", user["id"], user["email"])
+        logger.info("Password reset flow completed")
         return generic_response
 
     def reset_password(self, payload: ResetPasswordRequest) -> dict[str, Any]:

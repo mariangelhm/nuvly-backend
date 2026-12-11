@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-11-25T15:13:08.195932+00:00",
+  "mode": "isolated-database",
+  "database": "nuvly_validation_20261125_security01",
+  "fixturesRetained": true,
+  "checks": {
+    "pagination": {
+      "status": "passed",
+      "durationMs": 88,
+      "fixtures": 300
+    },
+    "explain": {
+      "status": "passed",
+      "winningIndexes": [
+        "ownerId_1_updatedAt_-1_id_1"
+      ],
+      "documentsExamined": 240
+    },
+    "concurrentCas": {
+      "status": "passed"
+    },
+    "readAfterWrite": {
+      "status": "passed"
+    }
+  },
+  "phaseComplete": false
+}

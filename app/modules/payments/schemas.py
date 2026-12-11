@@ -11,6 +11,37 @@ ProjectType = Literal["invitation", "website"]
 PaymentProvider = Literal["mercadopago", "transbank"]
 
 
+class CustomerServiceRenewal(BaseModel):
+    status: Literal["active", "renewal_due", "awaiting_publication", "unknown", "cancelled"]
+    startsAt: Optional[str] = None
+    validUntil: Optional[str] = None
+    nextPaymentAt: Optional[str] = None
+    renewalAmount: Optional[CLPAmount] = None
+    renewalPeriod: Optional[str] = None
+
+
+class CustomerBillingPayment(BaseModel):
+    id: str
+    projectId: str
+    projectType: ProjectType
+    projectTitle: Optional[str] = None
+    planTier: Optional[str] = None
+    provider: PaymentProvider
+    status: Literal["paid"]
+    amount: CLPAmount
+    currency: str = "CLP"
+    paidAt: Optional[str] = None
+    createdAt: Optional[str] = None
+    environment: Optional[str] = None
+    testMode: bool = False
+    serviceRenewal: Optional[CustomerServiceRenewal] = None
+
+
+class CustomerBillingResponse(BaseModel):
+    items: list[CustomerBillingPayment] = Field(default_factory=list)
+    total: int = 0
+
+
 class CreateCheckoutRequest(BaseModel):
     termsAccepted: StrictBool = False
     termsVersion: Optional[str] = None

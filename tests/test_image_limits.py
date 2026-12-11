@@ -17,6 +17,38 @@ def project(count, tier="plus", product="website"):
     }
 
 
+def test_responsive_renditions_count_as_one_resource_without_hiding_other_images():
+    image = {
+        "url": "/assets/editorial/portrait.webp",
+        "variants": {
+            "display": {"url": "/assets/editorial/portrait.webp", "width": 1200, "height": 1500},
+            "medium": {"url": "/assets/editorial/portrait-medium.webp", "width": 768, "height": 960},
+            "thumbnail": {"url": "/assets/editorial/portrait-thumbnail.webp", "width": 256, "height": 320},
+        },
+    }
+    document = project(0)
+    document["blocks"][0]["props"] = {"mediaImage": image["url"], "media": image, "otherImage": "/assets/other.webp"}
+    document["blocks"][0]["settings"] = {"mediaPresentation": {"mediaImage": image}}
+    assert website_image_quota(document)["used"] == 2
+    document["blocks"][0]["props"]["anotherImage"] = image["variants"]["medium"]["url"]
+    assert website_image_quota(document)["used"] == 3
+    document["blocks"][0]["props"] = {"variants": image["variants"]}
+    document["blocks"][0]["settings"] = {}
+    assert website_image_quota(document)["used"] == 3
+
+
+@pytest.mark.parametrize('ratio', ['3 / 4', '4 / 3', '1 / 1', '3/4', '1.5 / 1'])
+def test_media_presentation_ratios_do_not_consume_image_slots(ratio):
+    document = project(15)
+    photo = {'url': '/assets/product.webp', 'aspectRatio': ratio}
+    document['blocks'][0]['props']['collections'] = {'itemsText': {'items': [{'media': photo}]}}
+    document['blocks'][0]['settings'] = {'mediaPresentation': {'mediaImage': photo}}
+    assert validate_website_image_quota(document)['used'] == 16
+    document['blocks'][0]['props']['independentImage'] = '/assets/another-product.webp'
+    with pytest.raises(NuvlyError):
+        validate_website_image_quota(document)
+
+
 @pytest.mark.parametrize(
     "product,tier,limit",
     [

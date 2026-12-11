@@ -202,6 +202,8 @@ COMPONENT_SEEDS: List[Dict[str, Any]] = [
             _variant("ME2-Split-Nav", "Navegación dividida", "core", "website", 4),
             _variant("N3", "Navegación fija minimalista", "core", "website", 5),
             _variant("ME3-Minimal-Sticky", "Navegación fija minimalista", "core", "website", 6),
+            _variant("ME4-Editorial-Masthead", "Cabecera editorial", "premium", "website", 21),
+            _variant("ME5-Soft-Studio", "Estudio contemporáneo", "advanced", "website", 22),
             _variant("N4", "Tipografía cinética revelada", "advanced", "website", 7),
             _variant("MA1-Kinetic-Typography-Reveal", "Tipografía cinética revelada", "advanced", "website", 8),
             _variant("N5", "Neomorfismo invertido", "advanced", "website", 9),
@@ -257,6 +259,20 @@ COMPONENT_SEEDS: List[Dict[str, Any]] = [
             _variant("HE2-Split-Screen", "Pantalla dividida", "core", "website", 4),
             _variant("H3", "Portada editorial", "core", "website", 5),
             _variant("HE3-Parallax-Layered", "Parallax en capas", "core", "website", 6),
+            _variant("HE4-Editorial-Spread", "Doble página editorial", "premium", "website", 19),
+            _variant("HE5-Bento-Studio", "Estudio Bento", "advanced", "website", 20),
+            _variant("HE6-Poster-Stage", "Escenario gráfico", "advanced", "website", 21),
+            _variant("HE7-Boutique-Spread", "HE7 Composición boutique", "advanced", "website", 22),
+            _variant("HE8-Panorama-Story", "HE8 Historia panorámica", "premium", "website", 23),
+            _variant("HE9-Offset-Editorial", "HE9 Editorial asimétrica", "premium", "website", 24),
+            _variant("HE10-Typographic-Poster", "HE10 Cartel tipográfico", "advanced", "website", 25),
+            _variant("HE11-Campaign-Billboard", "HE11 Campaña gastronómica", "advanced", "website", 26),
+            _variant("HE12-Performance-Stage", "HE12 Escenario deportivo", "advanced", "website", 27),
+            _variant("HE13-Graphic-Manifesto", "HE13 Manifiesto gráfico", "advanced", "website", 28),
+            _variant("HE14-Movement-Stage", "HE14 Ritmo y movimiento", "advanced", "website", 29),
+            _variant("HE15-Project-Blueprint", "HE15 Proyecto técnico", "advanced", "website", 30),
+            _variant("HE16-Method-Grid", "HE16 Composición estratégica", "advanced", "website", 31),
+            _variant("HE17-Cover-Story", "HE17 Portada editorial", "premium", "website", 32),
             _variant("H4", "Narrativa diagonal", "advanced", "website", 7),
             _variant("HA1-Multi-Layer-Kinetic-Parallax", "Parallax cinético multicapa", "advanced", "website", 8),
             _variant("H6", "Hero split interactivo", "advanced", "website", 9),
@@ -294,6 +310,8 @@ COMPONENT_SEEDS: List[Dict[str, Any]] = [
             _variant("PA3-Liquid-Distortion-Hover", "Distorsión líquida al pasar", "advanced", "website", 12),
             _variant("G7", "Proyectos con storytelling", "premium", "website", 13),
             _variant("PP1-Smart-Sync-Reader", "Lector sincronizado inteligente", "premium", "website", 14),
+            _variant("PP2-Editorial-Triptych", "Tríptico editorial", "premium", "website", 15),
+            _variant("PE4-Filtered-Masonry", "Galería por categorías", "advanced", "website", 16),
         ],
         name="Proyectos / Portafolio",
     ),
@@ -332,6 +350,9 @@ COMPONENT_SEEDS: List[Dict[str, Any]] = [
             _variant("SE2-Blueprint-Style", "Ficha blueprint", "core", "website", 4),
             _variant("S3", "Lista de servicios", "core", "website", 5),
             _variant("SE3-Number-Focus", "Lista numerada", "core", "website", 6),
+            _variant("SE4-Editorial-Folio", "Servicios en folio editorial", "premium", "website", 20),
+            _variant("SE5-Soft-Folio", "Servicios de estudio", "advanced", "website", 21),
+            _variant("SE6-Price-Ledger", "Lista visual de servicios y precios", "advanced", "website", 22),
             _variant("S4", "Servicios con media", "advanced", "website", 7),
             _variant("SA1-Neomorphic-Hover-Depth", "Showcase interactivo", "advanced", "website", 8),
             _variant("S5", "Servicios desplegables", "advanced", "website", 9),
@@ -377,6 +398,7 @@ COMPONENT_SEEDS: List[Dict[str, Any]] = [
             _variant("PSE1-Infinite-Marquee", "Marquesina infinita", "core", "website", 2),
             _variant("C2", "Logotipos de clientes", "core", "website", 3),
             _variant("PSE2-Quote-Bubble", "Burbuja de cita", "core", "website", 4),
+            _variant("PSE3-Editorial-Quotation", "Cita editorial tipográfica", "premium", "website", 12),
             _variant("C3", "Reseñas destacadas", "advanced", "website", 5),
             _variant("PSA1-Editorial-Float", "Editorial flotante", "advanced", "website", 6),
             _variant("PSA3-Social-Creator-Card", "Perfil social creador", "advanced", "website", 11),
@@ -615,6 +637,40 @@ COMPONENT_SEEDS: List[Dict[str, Any]] = [
     ),
     _component("comp_029", "entertainment", "invitation", "core", 12, [], name="Entretenimiento"),
 ]
+
+# Informational content follows the existing core/advanced availability rules.
+for _number, (_code, _name, _prefix, _layouts) in enumerate(
+    [
+        ("products", "Productos", "PR", ["Grid", "Editorial", "List"]),
+        ("pricingPackages", "Precios y paquetes", "PK", ["Grid", "Comparison", "List"]),
+        ("faq", "Preguntas frecuentes", "FQ", ["Accordion", "Columns", "Editorial"]),
+        ("team", "Equipo de trabajo", "TM", ["Grid", "Editorial", "List"]),
+        ("promotions", "Promociones", "PM", ["Banner", "Grid", "Editorial"]),
+        ("certifications", "Certificaciones", "CR", ["Grid", "List", "Badges"]),
+        ("documents", "Documentos descargables", "DC", ["Grid", "List", "Covers"]),
+    ],
+    start=30,
+):
+    COMPONENT_SEEDS.append(
+        _component(
+            f"comp_{_number:03d}",
+            _code,
+            "website",
+            "core",
+            _number,
+            [
+                _variant(
+                    f"{_prefix}{index}-{layout}",
+                    f"{_name}: {layout}",
+                    "core" if index == 1 else "advanced",
+                    "website",
+                    index,
+                )
+                for index, layout in enumerate(_layouts, start=1)
+            ],
+            name=_name,
+        )
+    )
 
 # Commercial counterparts of invitations/variants/invitationVariantRegistry.js.
 # Keep legacy codes for existing documents; expose the implemented variants too.

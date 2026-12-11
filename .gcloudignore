@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!.dockerignore
+!cloudbuild.yaml
+!requirements.txt
+!requirements-lock.txt
+!app/
+!app/**
+**/__pycache__/
+**/*.pyc
