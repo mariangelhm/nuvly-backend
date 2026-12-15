@@ -6,6 +6,9 @@ __pycache__/
 .env.*
 !.env.example
 !.env.staging.example
+
+# Private UAT bootstrap credentials (never commit)
+/.env.uat.credentials.json
 .vscode/
 .idea/
 .DS_Store

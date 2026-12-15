@@ -23,18 +23,30 @@ def passwords(monkeypatch, *values):
     monkeypatch.setattr(command.getpass, "getpass", lambda prompt: next(responses))
 
 
-def test_operator_can_create_new_admin_without_printing_secret(provisioning, monkeypatch, capsys):
+@pytest.mark.parametrize("role", [None, "admin", "developer"])
+def test_operator_can_create_internal_user_without_printing_secret(provisioning, monkeypatch, capsys, role):
     repository, service = provisioning
     secret = "Provision1#"
     passwords(monkeypatch, secret, secret)
-    assert command.main(["--email", "operator@example.test", "--name", "Operator"]) == 0
+    args = ["--email", "operator@example.test", "--name", "Operator"]
+    if role is not None:
+        args.extend(["--role", role])
+    assert command.main(args) == 0
     assert len(repository.users) == 1
-    assert (
-        service.login_internal(LoginRequest(email="operator@example.test", password=secret))["user"]["internalRole"]
-        == "admin"
-    )
+    assert service.login_internal(LoginRequest(email="operator@example.test", password=secret))["user"][
+        "internalRole"
+    ] == (role or "admin")
     captured = capsys.readouterr()
     assert secret not in captured.out + captured.err
+
+
+def test_unknown_role_is_rejected_before_password_prompt(provisioning, monkeypatch):
+    repository, _ = provisioning
+    monkeypatch.setattr(command.getpass, "getpass", lambda prompt: pytest.fail("Unexpected password prompt"))
+    with pytest.raises(SystemExit) as error:
+        command.main(["--email", "operator@example.test", "--name", "Operator", "--role", "owner"])
+    assert error.value.code == 2
+    assert repository.users == []
 
 
 @pytest.mark.parametrize(

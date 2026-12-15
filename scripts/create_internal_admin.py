@@ -14,9 +14,10 @@ from app.modules.auth.service import AuthService
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Crear un administrador nuevo sin modificar cuentas existentes.")
+    parser = argparse.ArgumentParser(description="Crear un usuario interno nuevo sin modificar cuentas existentes.")
     parser.add_argument("--email", required=True)
     parser.add_argument("--name", required=True)
+    parser.add_argument("--role", choices=("admin", "developer"), default="admin")
     args = parser.parse_args(argv)
     if not sys.stdin.isatty():
         print("Usa una terminal interactiva para introducir la contraseña de forma oculta.", file=sys.stderr)
@@ -33,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
             email=args.email,
             name=args.name,
             password=password,
-            internalRole="admin",
+            internalRole=args.role,
         )
         if not payload.name.strip():
             print("El nombre es obligatorio.", file=sys.stderr)
@@ -52,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
     except NuvlyError as exc:
-        print(f"No se creó el administrador ({exc.code}). Las cuentas existentes no se modifican.", file=sys.stderr)
+        print(f"No se creó el usuario interno ({exc.code}). Las cuentas existentes no se modifican.", file=sys.stderr)
         return 1
     except EOFError, KeyboardInterrupt:
         print("Creación cancelada.", file=sys.stderr)
@@ -62,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     finally:
         close_database()
-    print("Administrador creado. La contraseña no se muestra ni se guarda en archivos.")
+    print(f"Usuario interno creado (rol: {args.role}). La contraseña no se muestra ni se guarda en archivos.")
     return 0
 
 
