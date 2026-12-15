@@ -84,6 +84,10 @@ async def lifespan(app: FastAPI):
 
 settings = get_settings()
 ensure_static_directories()
+if settings.media_allow_ephemeral_for_testing:
+    logger.warning(
+        "Ephemeral media testing enabled: uploaded files can be lost on restart or redeploy. Real payments are disabled."
+    )
 app = FastAPI(
     title=settings.app_name,
     description="Backend MVP para Nuvly Studio: páginas web e invitaciones digitales desde configuración estructurada.",

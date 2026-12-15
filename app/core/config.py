@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     media_storage_root: str | None = Field(default=None, alias="MEDIA_STORAGE_ROOT")
     media_storage_backend: Literal["filesystem", "gcsfuse"] = Field(default="filesystem", alias="MEDIA_STORAGE_BACKEND")
     media_storage_durable: bool = Field(default=False, alias="MEDIA_STORAGE_DURABLE")
+    media_allow_ephemeral_for_testing: bool = Field(default=False, alias="MEDIA_ALLOW_EPHEMERAL_FOR_TESTING")
     smtp_host: str | None = Field(default=None, alias="SMTP_HOST")
     smtp_port: int = Field(default=587, alias="SMTP_PORT")
     smtp_username: str | None = Field(default=None, alias="SMTP_USERNAME")
@@ -88,6 +89,15 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_origins(self):
+        if self.media_allow_ephemeral_for_testing and (
+            self.media_storage_durable
+            or self.media_storage_backend != "filesystem"
+            or self.payments_environment != "integration"
+            or self.payments_production_enabled
+        ):
+            raise ValueError(
+                "Ephemeral testing requires filesystem storage, MEDIA_STORAGE_DURABLE=false and integration payments only"
+            )
         if self.app_env in {"production", "prod", "staging", "uat"}:
             if "mongodb_db_name" not in self.model_fields_set or self.mongodb_db_name == "nuvly_dev":
                 raise ValueError("Deployed environments require an explicit database distinct from nuvly_dev")

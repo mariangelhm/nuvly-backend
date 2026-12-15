@@ -56,9 +56,19 @@ def ensure_static_directories() -> None:
         or not settings.media_storage_root
         or not Path(settings.media_storage_root).is_absolute()
     ):
-        raise RuntimeError(
-            "Deployed media requires an absolute MEDIA_STORAGE_ROOT on a durable volume and MEDIA_STORAGE_DURABLE=true."
+        ephemeral_testing = (
+            getattr(settings, "media_allow_ephemeral_for_testing", False)
+            and getattr(settings, "media_storage_backend", "filesystem") == "filesystem"
+            and not settings.media_storage_durable
+            and bool(settings.media_storage_root)
+            and Path(settings.media_storage_root).is_absolute()
+            and getattr(settings, "payments_environment", None) == "integration"
+            and not getattr(settings, "payments_production_enabled", True)
         )
+        if not ephemeral_testing:
+            raise RuntimeError(
+                "Deployed media requires an absolute MEDIA_STORAGE_ROOT on a durable volume and MEDIA_STORAGE_DURABLE=true."
+            )
     STATIC_DIR.mkdir(parents=True, exist_ok=True)
     media_upload_root().mkdir(parents=True, exist_ok=True)
 
