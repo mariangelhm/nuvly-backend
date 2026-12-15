@@ -9,6 +9,8 @@ __pycache__/
 
 # Private UAT bootstrap credentials (never commit)
 /.env.uat.credentials.json
+# Private production bootstrap credentials (never commit)
+/.env.production.credentials.json
 .vscode/
 .idea/
 .DS_Store
