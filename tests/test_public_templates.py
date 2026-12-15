@@ -4,6 +4,9 @@ import logging
 from copy import deepcopy
 from typing import Any, Dict
 
+import pytest
+from test_payments_flow import future_catalog as future_catalog
+
 from app.core.errors import NuvlyError
 from app.modules.domain.schemas import InvitationTemplateCreate, WebsiteTemplateCreate
 from app.modules.domain.services import (
@@ -98,6 +101,10 @@ class InMemoryDomainRepository:
     def _matches(document: Dict[str, Any], filters: Dict[str, Any]) -> bool:
         for key, expected in filters.items():
             value = _get_nested(document, key)
+            if isinstance(expected, dict) and "$ne" in expected:
+                if value == expected["$ne"]:
+                    return False
+                continue
             if isinstance(expected, dict) and "$in" in expected:
                 if not isinstance(value, list) or not any(item in expected["$in"] for item in value):
                     return False
@@ -136,6 +143,7 @@ def _website_payload(catalog_visible: bool = False) -> Dict[str, Any]:
             "level": "premium",
             "basePrice": 99,
             "tags": ["agency"],
+            "approvalStatus": "visual_approved",
             "catalogVisible": catalog_visible,
             "previewVariant": "desktop",
             "previewStyle": {"frame": "browser"},
@@ -173,6 +181,7 @@ def _invitation_payload(catalog_visible: bool = False) -> Dict[str, Any]:
             "level": "premium",
             "basePrice": 49,
             "tags": ["gold"],
+            "approvalStatus": "visual_approved",
             "catalogVisible": catalog_visible,
             "previewVariant": "mobile",
             "previewStyle": {"frame": "phone"},
@@ -181,52 +190,47 @@ def _invitation_payload(catalog_visible: bool = False) -> Dict[str, Any]:
     }
 
 
-def test_publish_updates_template_status_and_public_list_ignores_catalog_visible() -> None:
-    repository = InMemoryDomainRepository()
-    ensure_pricing_seed(repository=repository)
-    service = TemplateService(WEBSITE_TEMPLATE_CONFIG, repository=repository)
-
-    created = service.create(WebsiteTemplateCreate.model_validate(_website_payload(catalog_visible=False)))
-    service.publish(created["id"], changed_by="tester", reason="manual_publish")
-
-    stored = repository.find_document(WEBSITE_TEMPLATE_CONFIG.collection, {"id": created["id"]})
-    assert stored is not None
-    assert stored["templateStatus"] == "published"
-    assert stored["lastPublishedAt"] is not None
-    assert stored["publishedSnapshotId"] is not None
-    assert stored["statusHistory"][-1]["status"] == "published"
-
-    public_items = service.list_public()
-    assert len(public_items) == 1
-    assert public_items[0]["id"] == created["id"]
-    assert public_items[0]["slug"] == created["slug"]
-    assert public_items[0]["templateStatus"] == "published"
-    assert public_items[0]["publishedSnapshotId"] is not None
-    assert public_items[0]["updatedAt"] is not None
-    assert public_items[0]["metadata"]["catalogVisible"] is False
-    assert public_items[0]["metadata"]["coverImage"] == "/assets/cover.jpg"
+def test_published_hidden_template_is_absent_from_catalog_and_direct_detail() -> None:
+    for config, model, payload in [
+        (WEBSITE_TEMPLATE_CONFIG, WebsiteTemplateCreate, _website_payload(catalog_visible=False)),
+        (INVITATION_TEMPLATE_CONFIG, InvitationTemplateCreate, _invitation_payload(catalog_visible=False)),
+    ]:
+        repository = InMemoryDomainRepository()
+        ensure_pricing_seed(repository=repository)
+        service = TemplateService(config, repository=repository)
+        created = service.create(model.model_validate(payload))
+        service.publish(created["id"])
+        stored = repository.find_document(config.collection, {"id": created["id"]})
+        assert stored["templateStatus"] == "published"
+        assert stored["publishedSnapshotId"]
+        assert service.list_public() == []
+        try:
+            service.get_public_by_slug(created["slug"])
+        except NuvlyError as error:
+            assert error.status_code == 404
+        else:
+            raise AssertionError("A hidden template must not be readable by slug")
 
 
-def test_public_get_by_slug_reads_current_published_snapshot_without_catalog_visible() -> None:
+@pytest.mark.usefixtures("future_catalog")
+def test_public_get_by_slug_reads_current_commercial_snapshot() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
     service = TemplateService(INVITATION_TEMPLATE_CONFIG, repository=repository)
-
-    created = service.create(InvitationTemplateCreate.model_validate(_invitation_payload(catalog_visible=False)))
-    published_snapshot = service.publish(created["id"])
-
+    created = service.create(InvitationTemplateCreate.model_validate(_invitation_payload(catalog_visible=True)))
+    snapshot = service.publish(created["id"])
     response = service.get_public_by_slug(created["slug"])
-
-    assert response["id"] == published_snapshot["id"]
+    assert response["id"] == snapshot["id"]
     assert response["snapshot"]["id"] == created["id"]
     assert response["snapshot"]["metadata"]["coverImage"] == "/assets/invitation-cover.jpg"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_invitation_legacy_linked_pages_are_preserved_in_pages_snapshot() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
     service = TemplateService(INVITATION_TEMPLATE_CONFIG, repository=repository)
-    payload = _invitation_payload(catalog_visible=False)
+    payload = _invitation_payload(catalog_visible=True)
     payload["metadata"]["linkedPages"] = [
         {
             "id": "schedule-details",
@@ -256,7 +260,7 @@ def test_invitation_legacy_linked_pages_are_preserved_in_pages_snapshot() -> Non
     assert public_response["snapshot"]["metadata"]["linkedPages"][0]["id"] == "schedule-details"
 
 
-def test_public_list_includes_published_template_without_snapshot_and_logs(caplog) -> None:
+def test_public_list_excludes_published_template_without_snapshot_and_logs(caplog) -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
     service = TemplateService(WEBSITE_TEMPLATE_CONFIG, repository=repository)
@@ -278,12 +282,8 @@ def test_public_list_includes_published_template_without_snapshot_and_logs(caplo
 
     public_items = service.list_public()
 
-    assert len(public_items) == 1
-    assert public_items[0]["id"] == created["id"]
-    assert public_items[0]["publishedSnapshotId"] is None
-    assert "filter={'templateStatus': 'published'}" in caplog.text
-    assert "totalPublishedFound=1" in caplog.text
-    assert created["id"] in caplog.text
+    assert public_items == []
+    assert "totalPublishedFound=0" in caplog.text
 
 
 def test_public_list_filters_by_template_status_not_status_field() -> None:

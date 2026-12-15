@@ -18,6 +18,7 @@ CARD_FIELDS = (
     "createdAt",
     "updatedAt",
     "lastPublishedAt",
+    "hasUnpublishedChanges",
     "publishedSnapshotId",
     "payment.status",
     "payment.paidAt",
@@ -32,6 +33,7 @@ CARD_FIELDS = (
     "metadata.monthlyMaintenancePrice",
     "metadata.yearlyMaintenancePrice",
     "metadata.coverImage",
+    "metadata.name",
     "metadata.previewImage",
     "metadata.previewVariant",
 )
@@ -54,6 +56,7 @@ def customer_product_page_pipeline(owner_id, limit, skip, *, now=None):
                     "payment.providerPaymentId",
                     "publishedSnapshotId",
                     "lastPublishedAt",
+                    "hasUnpublishedChanges",
                 )
             ],
         ]

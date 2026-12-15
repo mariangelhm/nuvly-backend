@@ -22,6 +22,8 @@ def test_semantic_pair_survives_variants_publication_private_edit_and_republicat
             timeout=60,
         ).stdout
     )
+    source.setdefault("metadata", {})["catalogVisible"] = True
+    source["metadata"]["approvalStatus"] = "visual_approved"  # Isolated fixture only.
     template = journey.admin.request("POST", "/api/studio/website-templates", source, expected=201)
     journey.admin.request("POST", "/api/studio/website-templates/" + template["id"] + "/publish", {})
     project = journey.a.request("POST", "/api/customer/websites", {"templateId": template["id"]}, expected=201)

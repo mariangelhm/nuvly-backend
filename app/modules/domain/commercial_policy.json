@@ -316,5 +316,30 @@
     "plus": "Básico",
     "pro": "Avanzado",
     "custom": "Personalizable"
+  },
+  "availability": {
+    "phase": "web-basic",
+    "products": {
+      "website": {
+        "enabled": true,
+        "plans": [
+          "plus"
+        ]
+      },
+      "invitation": {
+        "enabled": false,
+        "plans": []
+      },
+      "application": {
+        "enabled": false,
+        "plans": []
+      }
+    },
+    "specializedComponents": [
+      "web-nails-studio"
+    ],
+    "internalTemplates": [
+      "web-pro-signature-01"
+    ]
   }
 }

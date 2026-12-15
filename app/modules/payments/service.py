@@ -102,8 +102,18 @@ class PaymentService:
             ) from error
 
     def _build_checkout_pricing(self, payload) -> Dict[str, Any]:
+        from app.modules.domain.commercial_availability import assert_new_acquisition, template_available
+
         project_service = self._project_service(payload.projectType)
         project = project_service.get(payload.projectId)
+        assert_new_acquisition(project)
+        template = self.repository.find_document(
+            project_service.config.template_config.collection, {"id": project.get("templateId")}
+        )
+        if not template or not template_available(template):
+            raise NuvlyError(
+                "El diseño ya no está disponible para nuevas adquisiciones.", 403, "COMMERCIAL_TEMPLATE_UNAVAILABLE"
+            )
         project_service._validate_ready_for_pending_payment(project)
 
         base_amount = self._clp_amount((project.get("metadata") or {}).get("basePrice") or 0)

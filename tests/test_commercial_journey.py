@@ -1,10 +1,10 @@
 """Cross-route commercial regressions using real auth and isolated repositories."""
 
+import json
+import subprocess
 from copy import deepcopy
 from io import BytesIO
-import json
 from pathlib import Path
-import subprocess
 
 import pytest
 from commercial_journey_support import TEST_PASSWORD, build_journey
@@ -12,6 +12,7 @@ from pypdf import PdfWriter
 from test_business_profiles import block as business_block
 from test_media_library import image
 from test_payments_flow import InMemoryDomainRepository, _invitation_payload, _website_payload
+from test_payments_flow import future_catalog as future_catalog
 from test_security_phase1 import HEADERS, exchange
 from test_security_phase1 import auth_app as auth_app
 
@@ -84,62 +85,101 @@ def pay(journey, project):
     return journey.a.request("GET", f"/api/payments/{payment['paymentId']}?provider=transbank")
 
 
-@pytest.fixture(scope='module',params=[('web-lumiere-01',7,16),('web-maison-01',4,15),('web-distrito-01',7,16),('web-muse-01',4,4),('web-serein-01',4,4)])
+@pytest.fixture(
+    scope="module",
+    params=[
+        ("web-lumiere-01", 7, 16),
+        ("web-maison-01", 4, 15),
+        ("web-distrito-01", 7, 16),
+        ("web-muse-01", 4, 6),
+        ("web-serein-01", 4, 6),
+    ],
+)
 def beauty_payload(request):
-    frontend = Path(__file__).parents[2] / 'wedding_invitations_catalog'
-    result = subprocess.run(['node', 'scripts/template-fixture.mjs', request.param[0]], cwd=frontend,
-                            capture_output=True, encoding='utf-8', check=True, timeout=45)
-    return json.loads(result.stdout),request.param[1],request.param[2]
+    frontend = Path(__file__).parents[2] / "wedding_invitations_catalog"
+    result = subprocess.run(
+        ["node", "scripts/template-fixture.mjs", request.param[0]],
+        cwd=frontend,
+        capture_output=True,
+        encoding="utf-8",
+        check=True,
+        timeout=45,
+    )
+    return json.loads(result.stdout), request.param[1], request.param[2]
 
 
 def test_beauty_basic_real_preset_edit_reload_quota_isolation_and_publication(journey, beauty_payload):
-    source,page_count,image_count=beauty_payload
+    source, page_count, image_count = beauty_payload
     payload = deepcopy(source)
-    template = journey.admin.request('POST', '/api/studio/website-templates', payload, expected=201)
-    assert template['planTier'] == 'plus'
-    assert len(template['pages']) == page_count
-    journey.admin.request('POST', f"/api/studio/website-templates/{template['id']}/publish", {})
-    project = journey.a.request('POST', '/api/customer/websites', {'templateId':template['id']}, expected=201)
-    path = '/api/customer/websites/' + project['id']
-    assert project['planTier'] == 'plus'
+    payload.setdefault("metadata", {})["catalogVisible"] = True
+    payload["metadata"]["approvalStatus"] = "visual_approved"  # Isolated fixture only.
+    template = journey.admin.request("POST", "/api/studio/website-templates", payload, expected=201)
+    assert template["planTier"] == "plus"
+    assert len(template["pages"]) == page_count
+    journey.admin.request("POST", f"/api/studio/website-templates/{template['id']}/publish", {})
+    project = journey.a.request("POST", "/api/customer/websites", {"templateId": template["id"]}, expected=201)
+    path = "/api/customer/websites/" + project["id"]
+    assert project["planTier"] == "plus"
     from app.modules.domain.image_limits import website_image_quota
-    assert website_image_quota(project)['used'] == image_count
-    pages = deepcopy(project['pages'])
-    hero = next(block for block in pages[0]['blocks'] if block['type'] == 'hero')
-    hero['props']['title'] = 'Mi salón personalizado'
+
+    assert website_image_quota(project)["used"] == image_count
+    pages = deepcopy(project["pages"])
+    hero = next(block for block in pages[0]["blocks"] if block["type"] == "hero")
+    hero["props"]["title"] = "Mi salón personalizado"
 
     # Confirming demo data is an explicit customer action; only this fixture does it.
     def confirm(value):
         if isinstance(value, dict):
             for key, item in value.items():
-                if key == 'demoContent' and isinstance(item, dict):
-                    fields = item.get('fields', item)
+                if key == "demoContent" and isinstance(item, dict):
+                    fields = item.get("fields", item)
                     for field, state in fields.items():
-                        if state == 'demo': fields[field] = 'confirmed'
-                else: confirm(item)
+                        if state == "demo":
+                            fields[field] = "confirmed"
+                else:
+                    confirm(item)
         elif isinstance(value, list):
-            for item in value: confirm(item)
-    confirm(pages)
-    saved = journey.a.request('PUT', path, {'title':project['title'],'pages':pages, 'publicSlug':'lumiere-local-test', 'expectedUpdatedAt':project['updatedAt']})
-    reloaded = journey.a.request('GET', path)
-    assert reloaded['pages'] == saved['pages']
-    assert next(b for b in reloaded['pages'][0]['blocks'] if b['type']=='hero')['props']['title'] == 'Mi salón personalizado'
-    assert journey.admin.request('GET', '/api/studio/website-templates/'+template['id'])['pages'] == template['pages']
-    journey.b.request('GET', path, expected=403)
+            for item in value:
+                confirm(item)
 
-    attack = deepcopy(reloaded['pages'])
+    confirm(pages)
+    saved = journey.a.request(
+        "PUT",
+        path,
+        {
+            "title": project["title"],
+            "pages": pages,
+            "publicSlug": "lumiere-local-test",
+            "expectedUpdatedAt": project["updatedAt"],
+        },
+    )
+    reloaded = journey.a.request("GET", path)
+    assert reloaded["pages"] == saved["pages"]
+    assert (
+        next(b for b in reloaded["pages"][0]["blocks"] if b["type"] == "hero")["props"]["title"]
+        == "Mi salón personalizado"
+    )
+    assert journey.admin.request("GET", "/api/studio/website-templates/" + template["id"])["pages"] == template["pages"]
+    journey.b.request("GET", path, expected=403)
+
+    attack = deepcopy(reloaded["pages"])
     for index in range(17):
-        attack[0]['blocks'][0]['props'][f'imageAttack{index}'] = f'/assets/uncontracted-{index}.webp'
-    rejection = journey.a.request('PUT', path, {'title':saved['title'],'pages':attack,'planTier':'pro','expectedUpdatedAt':saved['updatedAt']}, expected=422)
-    assert rejection['error']['code'] == 'IMAGE_QUOTA_EXCEEDED'
-    assert journey.a.request('GET',path)['planTier'] == 'plus'
-    assert journey.a.request('GET',path)['pages'] == saved['pages']
+        attack[0]["blocks"][0]["props"][f"imageAttack{index}"] = f"/assets/uncontracted-{index}.webp"
+    rejection = journey.a.request(
+        "PUT",
+        path,
+        {"title": saved["title"], "pages": attack, "planTier": "pro", "expectedUpdatedAt": saved["updatedAt"]},
+        expected=422,
+    )
+    assert rejection["error"]["code"] == "IMAGE_QUOTA_EXCEEDED"
+    assert journey.a.request("GET", path)["planTier"] == "plus"
+    assert journey.a.request("GET", path)["pages"] == saved["pages"]
     pay(journey, saved)  # Isolated, simulated gateway; no real payment.
-    published = journey.a.request('GET',path)
-    public = exchange(journey.app,'GET','/api/public/websites/'+published['publicSlug'])
+    published = journey.a.request("GET", path)
+    public = exchange(journey.app, "GET", "/api/public/websites/" + published["publicSlug"])
     assert public[0] == 200
-    assert public[2]['snapshot']['planTier'] == 'plus'
-    assert len(public[2]['snapshot']['pages']) == page_count
+    assert public[2]["snapshot"]["planTier"] == "plus"
+    assert len(public[2]["snapshot"]["pages"]) == page_count
 
 
 def upload(session, data, *, name="image.png", mime="image/png", expected=201, scope=None):
@@ -247,7 +287,7 @@ def test_same_origin_session_restore_does_not_require_origin_on_safe_get(auth_ap
     assert exchange(app, "POST", "/api/auth/logout", credentials)[0] == 403
 
 
-def test_internal_author_and_invitation_purchase_edit_reload_and_publication(journey):
+def test_internal_author_and_invitation_purchase_edit_reload_and_publication(journey, future_catalog):
     designer = Session(journey.app, "designer", internal=True)
     template = designer.request("POST", "/api/studio/invitation-templates", _invitation_payload(), expected=201)
     designer.request("POST", f"/api/studio/invitation-templates/{template['id']}/publish", {})

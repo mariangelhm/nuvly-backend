@@ -433,6 +433,7 @@ class CustomerInvitationResponse(CustomerInvitationUpdate):
 
 
 class CustomerWebsiteResponse(CustomerWebsiteUpdate):
+    hasUnpublishedChanges: bool = False
     validate_link_destinations: ClassVar[bool] = False
     blocks: Optional[List[Dict[str, JsonValue]]] = None  # type: ignore[assignment]
     schemaVersion: Literal[1] = 1
@@ -458,6 +459,7 @@ class CustomerWebsiteResponse(CustomerWebsiteUpdate):
 
 
 class CustomerProductSummaryResponse(DataModel):
+    hasUnpublishedChanges: bool = False
     id: str
     title: str
     productType: ProductType
@@ -498,6 +500,9 @@ class SnapshotResponse(DataModel):
 
 
 class PublicTemplateCardResponse(DataModel):
+    productType: Optional[str] = None
+    planTier: Optional[str] = None
+    templateCategory: Optional[str] = None
     id: str
     title: str
     slug: str

@@ -27,6 +27,21 @@ from app.modules.payments.terms import WEBSITE_TERMS
 from app.modules.pricing.service import ensure_pricing_seed
 
 
+@pytest.fixture
+def future_catalog(monkeypatch):
+    """Exercise retained future-phase product implementations explicitly."""
+    from app.modules.domain.commercial_policy import POLICY
+
+    monkeypatch.setitem(
+        POLICY["availability"],
+        "products",
+        {
+            "website": {"enabled": True, "plans": ["plus", "pro", "custom"]},
+            "invitation": {"enabled": True, "plans": ["plus", "pro", "custom"]},
+        },
+    )
+
+
 def _get_nested(document: Dict[str, Any], dotted_key: str) -> Any:
     value: Any = document
     for part in dotted_key.split("."):
@@ -165,8 +180,16 @@ class InMemoryDomainRepository:
     def _matches(document: Dict[str, Any], filters: Dict[str, Any]) -> bool:
         for key, expected in filters.items():
             value = _get_nested(document, key)
+            if isinstance(expected, dict) and "$ne" in expected:
+                if value == expected["$ne"]:
+                    return False
+                continue
             if isinstance(expected, dict) and "$in" in expected:
-                if not isinstance(value, list) or not any(item in expected["$in"] for item in value):
+                if not any(item in expected["$in"] for item in (value if isinstance(value, list) else [value])):
+                    return False
+                continue
+            if isinstance(expected, dict) and "$nin" in expected:
+                if any(item in expected["$nin"] for item in (value if isinstance(value, list) else [value])):
                     return False
                 continue
             if value != expected:
@@ -193,7 +216,14 @@ def _website_payload() -> Dict[str, Any]:
             }
         ],
         "seo": {"title": "SEO title", "description": "SEO description", "noIndex": False},
-        "metadata": {"category": "landing", "coverImage": "/assets/cover.jpg", "tags": ["agency"], "basePrice": 149},
+        "metadata": {
+            "catalogVisible": True,
+            "approvalStatus": "visual_approved",
+            "category": "landing",
+            "coverImage": "/assets/cover.jpg",
+            "tags": ["agency"],
+            "basePrice": 149,
+        },
         "websiteData": {"industry": "creative-services", "businessName": "Buildframe"},
     }
 
@@ -220,6 +250,8 @@ def _invitation_payload() -> Dict[str, Any]:
         ],
         "seo": {"title": "SEO title", "description": "SEO description", "noIndex": False},
         "metadata": {
+            "catalogVisible": True,
+            "approvalStatus": "visual_approved",
             "category": "wedding",
             "coverImage": "/assets/cover.jpg",
             "tags": ["wedding"],
@@ -461,7 +493,7 @@ def test_preview_checkout_applies_discount_code_and_returns_recalculated_total()
     assert preview["discountCode"] == "NUVLY10"
 
 
-def test_create_checkout_rejects_discount_code_for_wrong_project_type() -> None:
+def test_create_checkout_rejects_discount_code_for_wrong_project_type(future_catalog) -> None:
     repository = InMemoryDomainRepository()
     project = _create_customer_invitation_project(repository)
     repository.insert_document(
@@ -641,7 +673,7 @@ def test_manual_confirmation_endpoint_returns_final_website_url() -> None:
     assert confirmation["websiteUrl"] == f"https://www.nuvlystudio.com/{project['id']}/buildframe-lara"
 
 
-def test_manual_confirmation_endpoint_returns_final_invitation_url() -> None:
+def test_manual_confirmation_endpoint_returns_final_invitation_url(future_catalog) -> None:
     repository = InMemoryDomainRepository()
     project = _create_customer_invitation_project(repository)
     service = PaymentService(repository=repository)
@@ -693,7 +725,7 @@ def test_checkout_and_final_urls_prefer_frontend_public_base_url() -> None:
 
 
 @pytest.mark.parametrize("tier,annual,monthly", [("plus", 99900, 9990), ("pro", 199900, 19990)])
-def test_website_checkout_charges_first_year_and_preserves_renewal_terms(tier, annual, monthly):
+def test_website_checkout_charges_first_year_and_preserves_renewal_terms(tier, annual, monthly, future_catalog):
     repository = InMemoryDomainRepository()
     project = _create_customer_project(repository)
     stored = repository.collections[CUSTOMER_WEBSITE_CONFIG.collection][0]

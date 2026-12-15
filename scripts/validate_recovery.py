@@ -102,7 +102,15 @@ def exercise(settings, client, source, target, artifact_directory, checks=None):
                     }
                 ],
                 "seo": {"title": "Canary", "description": "Synthetic", "noIndex": True},
-                "metadata": {"category": "landing", "coverImage": "/assets/cover.jpg", "tags": [], "basePrice": 149},
+                # Synthetic canary in newly reserved validation databases only.
+                "metadata": {
+                    "catalogVisible": True,
+                    "approvalStatus": "visual_approved",
+                    "category": "landing",
+                    "coverImage": "/assets/cover.jpg",
+                    "tags": [],
+                    "basePrice": 149,
+                },
                 "websiteData": {"industry": "creative-services", "businessName": "Synthetic canary"},
             }
         )

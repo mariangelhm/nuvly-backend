@@ -3,6 +3,7 @@
 Unknown modules and explicit commercial configurations retain their rules.
 Customer documents, purchased extras and subscriptions are never migrated.
 """
+
 import json
 from pathlib import Path
 

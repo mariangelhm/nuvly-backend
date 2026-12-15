@@ -3,6 +3,9 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any, Dict
 
+import pytest
+from test_payments_flow import future_catalog as future_catalog
+
 from app.core.errors import NuvlyError
 from app.modules.domain.schemas import (
     PublishRequest,
@@ -237,6 +240,7 @@ def _build_full_website_payload() -> Dict[str, Any]:
             "level": "premium",
             "basePrice": 149,
             "tags": ["agency", "portfolio", "services"],
+            "approvalStatus": "visual_approved",
             "catalogVisible": True,
             "previewVariant": "desktop",
             "previewStyle": {"frame": "browser", "accent": "#d97706"},
@@ -321,6 +325,7 @@ def test_website_template_saves_band_story_content_for_standard_plans() -> None:
         assert saved["selectedComponentExtras"] == []
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_published_template_preserves_renderer_identity_and_content() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)

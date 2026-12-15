@@ -37,14 +37,14 @@ def test_responsive_renditions_count_as_one_resource_without_hiding_other_images
     assert website_image_quota(document)["used"] == 3
 
 
-@pytest.mark.parametrize('ratio', ['3 / 4', '4 / 3', '1 / 1', '3/4', '1.5 / 1'])
+@pytest.mark.parametrize("ratio", ["3 / 4", "4 / 3", "1 / 1", "3/4", "1.5 / 1"])
 def test_media_presentation_ratios_do_not_consume_image_slots(ratio):
     document = project(15)
-    photo = {'url': '/assets/product.webp', 'aspectRatio': ratio}
-    document['blocks'][0]['props']['collections'] = {'itemsText': {'items': [{'media': photo}]}}
-    document['blocks'][0]['settings'] = {'mediaPresentation': {'mediaImage': photo}}
-    assert validate_website_image_quota(document)['used'] == 16
-    document['blocks'][0]['props']['independentImage'] = '/assets/another-product.webp'
+    photo = {"url": "/assets/product.webp", "aspectRatio": ratio}
+    document["blocks"][0]["props"]["collections"] = {"itemsText": {"items": [{"media": photo}]}}
+    document["blocks"][0]["settings"] = {"mediaPresentation": {"mediaImage": photo}}
+    assert validate_website_image_quota(document)["used"] == 16
+    document["blocks"][0]["props"]["independentImage"] = "/assets/another-product.webp"
     with pytest.raises(NuvlyError):
         validate_website_image_quota(document)
 

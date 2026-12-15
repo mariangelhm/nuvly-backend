@@ -1,5 +1,6 @@
 import pytest
 from test_payments_flow import InMemoryDomainRepository, _create_customer_invitation_project
+from test_payments_flow import future_catalog as future_catalog
 
 from app.core.errors import NuvlyError
 from app.modules.domain.schemas import CustomerInvitationUpdate, PublishRequest
@@ -62,3 +63,6 @@ def test_paid_customer_cannot_add_unpurchased_extra():
             owner_id="owner",
         )
     assert exc.value.code == "PAID_EXTRAS_IMMUTABLE"
+
+
+pytestmark = pytest.mark.usefixtures("future_catalog")

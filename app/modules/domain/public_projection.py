@@ -39,6 +39,12 @@ PUBLIC_EXPERIENCE_FIELDS = frozenset(
 PUBLIC_METADATA_FIELDS = frozenset(
     {
         "category",
+        "collection",
+        "description",
+        "name",
+        "subcategory",
+        "suggestedThemeIds",
+        "previewMobileImage",
         "style",
         "purpose",
         "eventType",
@@ -50,6 +56,7 @@ PUBLIC_METADATA_FIELDS = frozenset(
         "basePriceSource",
         "tags",
         "catalogVisible",
+        "approvalStatus",
         "previewVariant",
         "previewStyle",
         "previewImage",

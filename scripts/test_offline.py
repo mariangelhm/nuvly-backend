@@ -50,6 +50,7 @@ with TemporaryDirectory(prefix="nuvly-offline-tests-") as temporary:
                 "--rootdir=" + str(repo),
                 "--confcutdir=" + str(repo / "tests"),
                 "--basetemp=" + str(Path(temporary) / "pytest"),
+                *sys.argv[1:],
             ]
         )
     finally:

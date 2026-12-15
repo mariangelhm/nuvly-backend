@@ -19,8 +19,8 @@ from app.core.catalog import (
     normalize_variant_level,
 )
 from app.core.errors import NuvlyError
-from app.modules.domain.commercial_policy import apply_website_visual_policy
 from app.core.utils import new_id, utc_now_iso
+from app.modules.domain.commercial_policy import apply_website_visual_policy
 from app.modules.pricing.repository import PricingRepository
 from app.modules.pricing.schemas import PricingSeedStats
 from app.modules.pricing.seed import (

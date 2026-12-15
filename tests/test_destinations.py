@@ -174,6 +174,26 @@ def test_section_inside_disabled_page_is_rejected_without_mutation():
     assert project == original
 
 
+@pytest.mark.parametrize("field", ["elementVisibility", "retainedVariantVisibility"])
+def test_visibility_flags_are_preserved_and_never_interpreted_as_links(field):
+    project = document({"type": "none"})
+    project["blocks"][0]["settings"] = {field: {"loginUrl": False, "mediaImage": None, "buttonUrl": True}}
+    original = deepcopy(project)
+    validate_website_destinations(project)
+    assert project == original
+    project["blocks"][0]["props"]["loginUrl"] = "javascript:alert(1)"
+    with pytest.raises(ValueError):
+        validate_website_destinations(project)
+
+
+@pytest.mark.parametrize("field", ["elementVisibility", "retainedVariantVisibility"])
+def test_unsafe_strings_disguised_as_visibility_flags_are_still_rejected(field):
+    project = document({"type": "none"})
+    project["blocks"][0]["settings"] = {field: {"loginUrl": "javascript:alert(1)"}}
+    with pytest.raises(ValueError):
+        validate_website_destinations(project)
+
+
 @pytest.mark.parametrize("entity", ["template", "customer"])
 def test_publication_service_rejects_unsafe_historical_draft_without_writing_snapshot(entity):
     repository = InMemoryDomainRepository()

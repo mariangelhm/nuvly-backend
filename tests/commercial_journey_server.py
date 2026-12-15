@@ -70,8 +70,17 @@ def main():
 
             with pytest.MonkeyPatch.context() as patch:
                 state = build_journey(patch, Path(temporary), args.frontend_origin)
-                template = state.templates.create(WebsiteTemplateCreate.model_validate(seed))
-                state.templates.publish(template["id"])
+                records = seed if isinstance(seed, list) else [seed]
+                templates = []
+                for record in records:
+                    # Isolated commercial fixtures only; no source classifications change.
+                    record.setdefault("metadata", {})["catalogVisible"] = True
+                    # Explicit synthetic approval for the isolated purchase fixture.
+                    record["metadata"]["approvalStatus"] = "visual_approved"
+                    created = state.templates.create(WebsiteTemplateCreate.model_validate(record))
+                    state.templates.publish(created["id"])
+                    templates.append(created)
+                template = templates[0]
                 server = uvicorn.Server(
                     uvicorn.Config(
                         application.app,

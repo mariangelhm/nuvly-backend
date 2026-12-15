@@ -16,12 +16,13 @@ from app.core.catalog import (
 from app.core.errors import NuvlyError
 from app.core.utils import new_id, slugify, utc_now_iso
 from app.core.value_types import clp_amount
+from app.modules.domain.commercial_availability import product_enabled, public_filters, template_available
 from app.modules.domain.commercial_rules import CommercialRulesService
-from app.modules.domain.image_limits import validate_project_media_quota
 from app.modules.domain.component_contracts import assert_website_components
 from app.modules.domain.configs import TemplateConfig
 from app.modules.domain.defaults import default_template_document
 from app.modules.domain.destinations import assert_website_destinations
+from app.modules.domain.image_limits import validate_project_media_quota
 from app.modules.domain.normalizer import normalize_document
 from app.modules.domain.project_support import (
     COMMON_EXPERIENCE_FIELDS,
@@ -393,8 +394,12 @@ class TemplateService:
         tags: Optional[List[str]] = None,
         extra_filter_value: Optional[str] = None,
         base_url: str | None = None,
+        compact: bool = False,
     ) -> List[Dict[str, Any]]:
-        filters: Dict[str, Any] = {"templateStatus": "published"}
+        product_type = "invitation" if self.config.entity_kind == "invitation" else "website"
+        if not product_enabled(product_type):
+            return []
+        filters: Dict[str, Any] = public_filters(product_type)
         if category:
             filters["templateCategory"] = category
         if level:
@@ -407,13 +412,20 @@ class TemplateService:
             else:
                 filters["websiteData.industry"] = extra_filter_value
 
-        documents = self.repository.find_documents(
-            self.config.collection,
-            filters,
-            limit=limit,
-            skip=skip,
-            sort_field="lastPublishedAt",
-        )
+        if compact and hasattr(self.repository, "find_public_card_documents"):
+            documents = self.repository.find_public_card_documents(self.config.collection, filters, limit, skip)
+        else:
+            documents = self.repository.find_documents(
+                self.config.collection,
+                filters,
+                limit=limit,
+                skip=skip,
+                sort_field="lastPublishedAt",
+            )
+        if compact:
+            from app.modules.domain.catalog_cards import compact_catalog_card
+
+            documents = [compact_catalog_card(document) for document in documents]
         logger.info(
             "Public templates query | collection=%s filter=%s totalPublishedFound=%s",
             self.config.collection,
@@ -428,6 +440,9 @@ class TemplateService:
         return [self._build_public_card(document, base_url=base_url) for document in documents]
 
     def get_public_by_slug(self, slug: str, base_url: str | None = None) -> Dict[str, Any]:
+        product_type = "invitation" if self.config.entity_kind == "invitation" else "website"
+        if not product_enabled(product_type):
+            raise NuvlyError("Template publico no encontrado.", 404, "PUBLIC_TEMPLATE_NOT_FOUND")
         normalized_slug = slugify(slug)
         snapshots = self.repository.find_documents(
             self.config.snapshot_collection,
@@ -445,7 +460,7 @@ class TemplateService:
                     "publishedSnapshotId": snapshot["id"],
                 },
             )
-            if document:
+            if document and template_available(document):
                 return _prepare_snapshot_response(snapshot, "templateStatus", base_url=base_url)
         if not snapshots:
             raise NuvlyError("Template publico no encontrado.", 404, "PUBLIC_TEMPLATE_NOT_FOUND")
@@ -490,6 +505,9 @@ class TemplateService:
             "title": document.get("title", ""),
             "slug": document.get("slug", ""),
             "templateStatus": document.get("templateStatus", "published"),
+            "productType": document.get("productType"),
+            "planTier": document.get("planTier"),
+            "templateCategory": document.get("templateCategory"),
             "metadata": public_metadata(document.get("metadata") or {}),
             "seo": deepcopy(document.get("seo", {})),
             "updatedAt": document.get("updatedAt"),

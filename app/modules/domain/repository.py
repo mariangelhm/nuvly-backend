@@ -11,6 +11,16 @@ logger = logging.getLogger(__name__)
 
 
 class DomainRepository:
+    def find_public_card_documents(self, collection_name, filters, limit, skip):
+        from app.modules.domain.catalog_cards import CARD_PROJECTION
+
+        if collection_name not in {"website_templates", "invitation_templates"}:
+            raise ValueError("Unsupported public catalog collection")
+        cursor = self.collection(collection_name).find(filters, CARD_PROJECTION).sort("lastPublishedAt", -1).skip(skip)
+        if limit > 0:
+            cursor = cursor.limit(limit)
+        return [self._public_document(document) for document in cursor]
+
     def insert_business_profile(self, document):
         filters = {"ownerId": document["ownerId"], "requestId": document["requestId"]}
         collection = self.collection("business_profiles")

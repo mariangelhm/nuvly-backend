@@ -4,6 +4,7 @@ from copy import deepcopy
 from typing import Any, Dict
 
 import pytest
+from test_payments_flow import future_catalog as future_catalog
 
 import app.main as main_module
 from app.core.errors import NuvlyError
@@ -123,6 +124,10 @@ class InMemoryDomainRepository:
             return InMemoryDomainRepository._matches(document, remaining_filters)
         for key, expected in filters.items():
             value = _get_nested(document, key)
+            if isinstance(expected, dict) and "$ne" in expected:
+                if value == expected["$ne"]:
+                    return False
+                continue
             if isinstance(expected, dict) and "$in" in expected:
                 if not isinstance(value, list) or not any(item in expected["$in"] for item in value):
                     return False
@@ -187,7 +192,13 @@ def _website_payload() -> Dict[str, Any]:
             },
         ],
         "seo": {"title": "SEO title", "description": "SEO description", "noIndex": False},
-        "metadata": {"category": "landing", "coverImage": "/assets/cover.jpg", "tags": ["agency"]},
+        "metadata": {
+            "approvalStatus": "visual_approved",
+            "catalogVisible": True,
+            "category": "landing",
+            "coverImage": "/assets/cover.jpg",
+            "tags": ["agency"],
+        },
         "websiteData": {"industry": "creative-services", "businessName": "Buildframe"},
     }
 
@@ -231,6 +242,7 @@ def test_save_preserves_disabled_premium_blocks_but_rejects_activation(linked: b
     assert exc_info.value.code == "VARIANT_NOT_ALLOWED_FOR_PLAN"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_public_template_read_does_not_create_customer_project() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -245,6 +257,7 @@ def test_public_template_read_does_not_create_customer_project() -> None:
     assert repository.collections.get(CUSTOMER_WEBSITE_CONFIG.collection, []) == []
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_create_customer_project_uses_published_snapshot_and_starts_as_draft() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -293,6 +306,7 @@ def test_create_customer_project_uses_published_snapshot_and_starts_as_draft() -
     assert project["metadata"] == published_snapshot["snapshot"]["metadata"]
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_create_customer_project_can_link_authenticated_user_context() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -318,6 +332,7 @@ def test_create_customer_project_can_link_authenticated_user_context() -> None:
     assert project["externalAuthSubject"] == "usr_123"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_list_customer_projects_requires_owner_id_and_excludes_unclaimed_email_match() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -361,6 +376,7 @@ def test_list_customer_projects_requires_owner_id_and_excludes_unclaimed_email_m
     assert other["id"] not in {project["id"] for project in projects}
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_customer_project_summary_uses_shared_listing_shape() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -385,6 +401,7 @@ def test_customer_project_summary_uses_shared_listing_shape() -> None:
     assert summary["metadata"]["coverImage"] == project["metadata"]["coverImage"]
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_get_customer_project_for_owner_rejects_email_match_without_claim() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -405,6 +422,7 @@ def test_get_customer_project_for_owner_rejects_email_match_without_claim() -> N
     assert exc.value.code == "CUSTOMER_PROJECT_FORBIDDEN"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_get_customer_project_for_owner_rejects_other_customer() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -427,6 +445,7 @@ def test_get_customer_project_for_owner_rejects_other_customer() -> None:
     assert exc.value.code == "CUSTOMER_PROJECT_FORBIDDEN"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_update_customer_project_for_owner_rejects_other_customer() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -471,6 +490,7 @@ def test_update_customer_project_for_owner_rejects_other_customer() -> None:
     assert exc.value.code == "CUSTOMER_PROJECT_FORBIDDEN"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_customer_listing_routes_are_registered_in_openapi() -> None:
     paths = main_module.app.openapi()["paths"]
 
@@ -482,6 +502,7 @@ def test_customer_listing_routes_are_registered_in_openapi() -> None:
     assert "get" in paths["/api/customer/websites"]
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_create_customer_project_absolutizes_uploaded_image_urls_in_response_only() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -515,6 +536,7 @@ def test_create_customer_project_absolutizes_uploaded_image_urls_in_response_onl
     assert stored["metadata"]["coverImage"] == "/static/uploads/website_template/asset_cover.png"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_update_customer_project_generates_public_slug_from_title() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -558,6 +580,7 @@ def test_update_customer_project_generates_public_slug_from_title() -> None:
     assert updated["pages"][1]["id"] == "blk_hero::details"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_get_customer_project_absolutizes_uploaded_image_urls() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -586,6 +609,7 @@ def test_get_customer_project_absolutizes_uploaded_image_urls() -> None:
     assert loaded["metadata"]["coverImage"] == "http://localhost:8000/static/uploads/website_template/asset_cover.png"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_update_customer_project_preserves_existing_pages_when_root_blocks_are_empty() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -920,6 +944,7 @@ def test_template_create_allows_component_previously_blocked_by_category() -> No
     assert created["pages"][0]["blocks"][0]["type"] == "projects"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_template_create_allows_custom_plan_with_unknown_variant_and_marks_flags() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -938,6 +963,7 @@ def test_template_create_allows_custom_plan_with_unknown_variant_and_marks_flags
     assert created["blocks"][0]["customVariant"] is True
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_template_update_allows_custom_plan_with_unknown_variant_and_marks_flags() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -959,6 +985,7 @@ def test_template_update_allows_custom_plan_with_unknown_variant_and_marks_flags
     assert updated["pages"][0]["blocks"][0]["customVariant"] is True
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_create_customer_project_from_custom_template_keeps_unknown_blocks() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -986,6 +1013,7 @@ def test_create_customer_project_from_custom_template_keeps_unknown_blocks() -> 
     assert project["pages"][0]["blocks"][0]["customVariant"] is True
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_create_customer_project_from_custom_template_preserves_manual_base_price() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -1009,6 +1037,7 @@ def test_create_customer_project_from_custom_template_preserves_manual_base_pric
     assert project["metadata"]["basePrice"] == 99000
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_create_customer_project_from_custom_template_defaults_to_plan_base_price_when_snapshot_has_no_manual_price() -> (
     None
 ):
@@ -1034,6 +1063,7 @@ def test_create_customer_project_from_custom_template_defaults_to_plan_base_pric
     assert project["metadata"]["basePrice"] == 399990
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_create_customer_project_from_custom_template_preserves_manual_zero_base_price() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -1058,6 +1088,7 @@ def test_create_customer_project_from_custom_template_preserves_manual_zero_base
     assert project["metadata"]["basePriceSource"] == "manual"
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_update_customer_project_allows_custom_plan_with_unknown_variant() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -1120,6 +1151,7 @@ def test_update_customer_project_allows_custom_plan_with_unknown_variant() -> No
     assert updated["pages"][0]["blocks"][0]["customVariant"] is True
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_update_customer_website_preserves_custom_design_payloads_for_custom_sites() -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -1147,6 +1179,8 @@ def test_update_customer_website_preserves_custom_design_payloads_for_custom_sit
         "openGraph": {"image": "/assets/nails/cover.png"},
     }
     payload["metadata"] = {
+        "approvalStatus": "visual_approved",
+        "catalogVisible": True,
         "category": "landing",
         "coverImage": "/assets/nails/cover.png",
         "tags": ["beauty"],
@@ -1228,6 +1262,7 @@ def test_update_customer_website_preserves_custom_design_payloads_for_custom_sit
 
 
 @pytest.mark.parametrize("selection", ["current", "stale", "unpublished", "unknown", "wrong_product"])
+@pytest.mark.usefixtures("future_catalog")
 def test_customer_selection_recovers_only_current_published_snapshot_ids(selection) -> None:
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)
@@ -1296,6 +1331,7 @@ def test_temporary_drafts_expire_deduplicate_and_preserve_purchases():
     assert len(service._active_owner_documents("owner")) == 5
 
 
+@pytest.mark.usefixtures("future_catalog")
 def test_selecting_same_template_resumes_latest_customer_draft():
     repository = InMemoryDomainRepository()
     ensure_pricing_seed(repository=repository)

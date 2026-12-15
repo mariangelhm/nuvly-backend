@@ -241,9 +241,19 @@ def validate_link_fields(value: object, blocks: list | None = None, pages: list 
         return
     for key, item in value.items():
         if key == "settings" and isinstance(item, dict):
-            # Field visibility flags are not URL-bearing content. This also
-            # applies to the Block DTO validator before document validation.
-            settings = {name: flag for name, flag in item.items() if name != "elementVisibility"}
+            # Both current and retained variant visibility maps contain
+            # booleans/null, not destinations. Keep validating URL-like data
+            # anywhere else, including malformed values in these maps.
+            settings = {}
+            for name, flag in item.items():
+                visibility_map = name in {"elementVisibility", "retainedVariantVisibility"}
+                if (
+                    visibility_map
+                    and isinstance(flag, dict)
+                    and all(value is None or isinstance(value, bool) for value in flag.values())
+                ):
+                    continue
+                settings[name] = flag
             validate_link_fields(settings, blocks, pages)
             continue
         if key == "destinations":

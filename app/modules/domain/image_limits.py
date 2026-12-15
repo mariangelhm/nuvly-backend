@@ -89,7 +89,9 @@ def project_media_urls(document, kind="image"):
                 collect(nested, context, block)
         elif isinstance(value, str):
             # A CSS ratio is presentation metadata; its spaced slash is not a URL.
-            if context.lower().endswith('.aspectratio') and re.fullmatch(r'\d+(?:\.\d+)?\s*/\s*\d+(?:\.\d+)?', value.strip()):
+            if context.lower().endswith(".aspectratio") and re.fullmatch(
+                r"\d+(?:\.\d+)?\s*/\s*\d+(?:\.\d+)?", value.strip()
+            ):
                 return
             image_field = bool(re.search(r"image|logo|avatar|photo|poster|thumbnail|gallery", context, re.I))
             video_field = bool(re.search(r"video|youtube", context, re.I)) and not image_field

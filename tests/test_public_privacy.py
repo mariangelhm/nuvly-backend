@@ -7,6 +7,7 @@ from test_payments_flow import (
     _create_customer_invitation_project,
     _create_customer_project,
 )
+from test_payments_flow import future_catalog as future_catalog
 
 from app.modules.domain.schemas import SnapshotResponse
 from app.modules.domain.services import (
@@ -50,3 +51,6 @@ def test_public_projection_protects_old_and_new_snapshots_without_mutating_priva
     assert repo.collections[config.snapshot_collection][0] == before
     assert publication["snapshot"]["ownerId"] == "owner"
     assert service.get_for_owner(project["id"], owner_id="owner")["ownerEmail"] == "owner@example.test"
+
+
+pytestmark = pytest.mark.usefixtures("future_catalog")

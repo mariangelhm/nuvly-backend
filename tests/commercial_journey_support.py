@@ -55,12 +55,21 @@ class JourneyRepository(BusinessRepository):
     def customer_product_page(self, collection_name, owner_id, limit, skip):
         rows = self.find_documents(collection_name, {"ownerId": owner_id}, limit=0)
         return {
-            "items": [
-                {key: deepcopy(value) for key, value in row.items() if key in CARD_FIELDS}
-                for row in rows[skip : skip + limit]
-            ],
+            "items": [self._project_card(row) for row in rows[skip : skip + limit]],
             "total": len(rows),
         }
+
+    @staticmethod
+    def _project_card(row):
+        # Match Mongo's dotted field projection, including payment and metadata.
+        projected = {}
+        for path in CARD_FIELDS:
+            target = projected
+            parts = path.split(".")
+            for part in parts[:-1]:
+                target = target.setdefault(part, {})
+            target[parts[-1]] = deepcopy(_get_nested(row, path))
+        return projected
 
     def archive_temporary_draft(self, collection_name, document, reason):
         # Fixture projects are fresh; this hook must never affect other owners.

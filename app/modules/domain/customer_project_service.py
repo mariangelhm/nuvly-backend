@@ -15,6 +15,7 @@ from app.core.config import get_settings
 from app.core.errors import NuvlyError
 from app.core.utils import new_id, slugify, utc_now_iso
 from app.modules.domain.business_profiles import BusinessProfileService, validate_business_references
+from app.modules.domain.commercial_availability import assert_new_acquisition, product_enabled, template_available
 from app.modules.domain.commercial_rules import CommercialRulesService
 from app.modules.domain.component_contracts import assert_website_components
 from app.modules.domain.configs import CustomerConfig
@@ -107,6 +108,9 @@ class CustomerProjectService:
     def create_from_template(
         self, payload, base_url: str | None = None, current_user: Dict[str, Any] | None = None
     ) -> Dict[str, Any]:
+        product_type = "invitation" if self.config.template_config.entity_kind == "invitation" else "website"
+        if not product_enabled(product_type):
+            assert_new_acquisition({"productType": product_type})
         template_id = payload.templateId
         selected_snapshot = None
         # Recover selections saved by older catalog pages that sent the
@@ -121,10 +125,15 @@ class CustomerProjectService:
             self.config.template_config.collection,
             {"id": template_id, "templateStatus": "published"},
         )
-        if not template or (selected_snapshot and template.get("publishedSnapshotId") != selected_snapshot["id"]):
+        if (
+            not template
+            or not template_available(template)
+            or (selected_snapshot and template.get("publishedSnapshotId") != selected_snapshot["id"])
+        ):
             raise NuvlyError("El template publicado no fue encontrado.", 404, "PUBLISHED_TEMPLATE_NOT_FOUND")
         template_snapshot = self.template_service._get_published_snapshot_from_document(template)
         base_snapshot = template_snapshot["snapshot"]
+        assert_new_acquisition(base_snapshot)
 
         if current_user:
             for draft in self._active_owner_documents(current_user.get("id"), current_user.get("email")):
@@ -385,6 +394,7 @@ class CustomerProjectService:
             "createdAt": document["createdAt"],
             "updatedAt": document["updatedAt"],
             "lastPublishedAt": document.get("lastPublishedAt"),
+            "hasUnpublishedChanges": bool(document.get("hasUnpublishedChanges")),
         }
 
     def get(self, project_id: str, base_url: str | None = None) -> Dict[str, Any]:
@@ -540,6 +550,21 @@ class CustomerProjectService:
         if self.config.entity_kind == "website":
             reconcile_demo_document(current, document)
         validate_references(document, current.get("ownerId"))
+        if self.config.entity_kind == "website" and current["customerStatus"] == "published" and save_as_draft:
+            content_fields = (
+                "title",
+                "styles",
+                "layout",
+                "blocks",
+                "pages",
+                "seo",
+                "content",
+                "websiteData",
+                "businessProfileId",
+            )
+            document["hasUnpublishedChanges"] = bool(current.get("hasUnpublishedChanges")) or any(
+                document.get(field) != current.get(field) for field in content_fields
+            )
         logger.info("Customer project updated | collection=%s id=%s", self.config.collection, project_id)
         if self.config.entity_kind == "website" and current["customerStatus"] == "published" and not save_as_draft:
             # Saving an already public customer website also replaces its public version.
@@ -697,6 +722,7 @@ class CustomerProjectService:
         document.pop("businessProfileData", None)
         document["publishedSnapshotId"] = snapshot["id"]
         document["lastPublishedAt"] = now
+        document["hasUnpublishedChanges"] = False
         if version == 1:
             document.setdefault("firstPublishedAt", now)
         try:

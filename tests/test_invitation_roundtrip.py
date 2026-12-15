@@ -3,6 +3,7 @@ from copy import deepcopy
 import pytest
 from pydantic import ValidationError
 from test_payments_flow import InMemoryDomainRepository, _create_customer_invitation_project
+from test_payments_flow import future_catalog as future_catalog
 
 from app.modules.domain.schemas import CustomerInvitationResponse, CustomerInvitationUpdate
 from app.modules.domain.services import CUSTOMER_INVITATION_CONFIG, CustomerProjectService
@@ -65,3 +66,6 @@ def test_invitation_edit_save_reload_publish_preserves_render_contract(component
 def test_invalid_invitation_contract_is_rejected(patch):
     with pytest.raises(ValidationError):
         CustomerInvitationUpdate.model_validate({"title": "Test", **patch})
+
+
+pytestmark = pytest.mark.usefixtures("future_catalog")
