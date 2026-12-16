@@ -1,11 +1,9 @@
 """Point 14 appearance through real authenticated APIs and isolated repositories."""
 
-import json
-import subprocess
 from copy import deepcopy
-from pathlib import Path
 
 import pytest
+from frontend_fixtures import frontend_payload
 from test_catalog_refinements import confirm_fixture_demo
 from test_commercial_journey import journey as journey
 from test_commercial_journey import pay
@@ -14,17 +12,7 @@ from test_security_phase1 import exchange
 
 @pytest.mark.parametrize("slug", ["lumiere", "savour", "singular"])
 def test_personalized_appearance_draft_snapshot_and_conflict(journey, slug):
-    frontend = Path(__file__).parents[2] / "wedding_invitations_catalog"
-    source = json.loads(
-        subprocess.run(
-            ["node", "scripts/template-fixture.mjs", f"web-{slug}-01", "--customize"],
-            cwd=frontend,
-            capture_output=True,
-            encoding="utf-8",
-            check=True,
-            timeout=60,
-        ).stdout
-    )
+    source = frontend_payload(f"web-{slug}-01", customized=True)
     confirm_fixture_demo(source)
     source.setdefault("metadata", {})["catalogVisible"] = True
     source["metadata"]["approvalStatus"] = "visual_approved"  # Isolated fixture only.

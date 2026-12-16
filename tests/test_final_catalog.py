@@ -1,10 +1,7 @@
 """Final five Basic presets use the existing isolated API publication journey."""
 
-import json
-import subprocess
-from pathlib import Path
-
 import pytest
+from frontend_fixtures import frontend_payload
 from test_commercial_journey import (
     exchange,
 )
@@ -20,16 +17,7 @@ from test_commercial_journey import (
 )
 def final_catalog_payload(request):
     slug, pages, images = request.param
-    frontend = Path(__file__).parents[2] / "wedding_invitations_catalog"
-    result = subprocess.run(
-        ["node", "scripts/template-fixture.mjs", f"web-{slug}-01"],
-        cwd=frontend,
-        capture_output=True,
-        encoding="utf-8",
-        check=True,
-        timeout=60,
-    )
-    return json.loads(result.stdout), pages, images
+    return frontend_payload(f"web-{slug}-01"), pages, images
 
 
 def test_final_basic_edit_reload_permissions_quota_and_publication(journey, final_catalog_payload):

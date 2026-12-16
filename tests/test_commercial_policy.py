@@ -3,6 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
+from frontend_fixtures import frontend_contract
 from test_pricing_catalog import InMemoryPricingRepository
 
 from app.core.errors import NuvlyError
@@ -60,8 +61,7 @@ def test_tampered_basic_documents_cannot_grant_operational_permissions(component
 
 def test_policy_client_copy_and_existing_numeric_limits_are_identical():
     source = Path(__file__).parents[1] / "app/modules/domain/commercial_policy.json"
-    client = Path(__file__).parents[2] / "wedding_invitations_catalog/src/modules/studio/data/commercialPolicy.json"
-    assert json.loads(source.read_text(encoding="utf-8")) == json.loads(client.read_text(encoding="utf-8"))
+    assert json.loads(source.read_text(encoding="utf-8")) == frontend_contract("commercialPolicy")
     assert POLICY["resources"]["websiteImages"] == {"essential": 16, "plus": 16, "pro": 24, "custom": 60}
     assert POLICY["resources"]["invitationImages"] == {"essential": 8, "plus": 8, "pro": 16, "custom": 60}
     assert POLICY["resources"]["videos"] == {"essential": 0, "plus": 0, "pro": 1, "custom": 1}

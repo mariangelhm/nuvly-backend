@@ -80,8 +80,11 @@ def test_invalid_historical_draft_cannot_create_a_publication_or_change_storage(
     assert repository.count_documents(CUSTOMER_WEBSITE_CONFIG.snapshot_collection, {"sourceId": project["id"]}) == 0
 
 
-def test_frontend_and_backend_share_the_exact_generated_contract_when_workspace_is_available():
+def test_frontend_and_backend_share_the_exported_contract_and_optional_workspace_copy():
+    from frontend_fixtures import frontend_contract
+
     backend = Path(__file__).parents[1] / "app/modules/domain/web_component_schema.json"
+    assert json.loads(backend.read_text(encoding="utf-8")) == frontend_contract("webComponentSchema")
     frontend = Path(__file__).parents[2] / "wedding_invitations_catalog/src/modules/studio/data/webComponentSchema.json"
     if frontend.exists():
         assert hashlib.sha256(backend.read_bytes()).digest() == hashlib.sha256(frontend.read_bytes()).digest()

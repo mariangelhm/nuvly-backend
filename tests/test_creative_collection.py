@@ -1,11 +1,9 @@
 """Creative presets retain the existing isolated Basic publication journey."""
 
-import json
-import subprocess
 from copy import deepcopy
-from pathlib import Path
 
 import pytest
+from frontend_fixtures import frontend_payload
 from test_commercial_journey import (
     exchange,
     pay,
@@ -19,16 +17,7 @@ from test_commercial_journey import (
 @pytest.fixture(scope="module", params=[("epoque", 9, 16), ("prisma", 10, 16), ("gala", 9, 16)])
 def creative_payload(request):
     slug, pages, images = request.param
-    frontend = Path(__file__).parents[2] / "wedding_invitations_catalog"
-    result = subprocess.run(
-        ["node", "scripts/template-fixture.mjs", f"web-{slug}-01"],
-        cwd=frontend,
-        capture_output=True,
-        encoding="utf-8",
-        check=True,
-        timeout=60,
-    )
-    return json.loads(result.stdout), pages, images
+    return frontend_payload(f"web-{slug}-01"), pages, images
 
 
 def test_creative_basic_edit_reload_quota_isolation_and_local_publication(journey, creative_payload):

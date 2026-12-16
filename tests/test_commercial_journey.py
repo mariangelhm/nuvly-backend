@@ -1,13 +1,11 @@
 """Cross-route commercial regressions using real auth and isolated repositories."""
 
-import json
-import subprocess
 from copy import deepcopy
 from io import BytesIO
-from pathlib import Path
 
 import pytest
 from commercial_journey_support import TEST_PASSWORD, build_journey
+from frontend_fixtures import frontend_payload
 from pypdf import PdfWriter
 from test_business_profiles import block as business_block
 from test_media_library import image
@@ -20,6 +18,7 @@ from app.core.config import get_settings
 from app.core.errors import NuvlyError
 from app.modules.domain import studio_routes
 from app.modules.domain.services import WEBSITE_TEMPLATE_CONFIG, TemplateService
+from app.modules.media.library import canonical_tree
 from app.modules.payments.terms import WEBSITE_TERMS
 
 
@@ -96,16 +95,7 @@ def pay(journey, project):
     ],
 )
 def beauty_payload(request):
-    frontend = Path(__file__).parents[2] / "wedding_invitations_catalog"
-    result = subprocess.run(
-        ["node", "scripts/template-fixture.mjs", request.param[0]],
-        cwd=frontend,
-        capture_output=True,
-        encoding="utf-8",
-        check=True,
-        timeout=45,
-    )
-    return json.loads(result.stdout), request.param[1], request.param[2]
+    return frontend_payload(request.param[0]), request.param[1], request.param[2]
 
 
 def test_beauty_basic_real_preset_edit_reload_quota_isolation_and_publication(journey, beauty_payload):
@@ -495,9 +485,9 @@ def test_api_media_collection_associations_survive_reorder_copy_remove_and_publi
             "pages": [{"id": "primary", "kind": "primary", "title": "Inicio", "path": "/", "blocks": [edited]}],
         },
     )
-    assert (
-        journey.a.request("GET", path)["blocks"][0]["props"]["collections"]
-        == changed["blocks"][0]["props"]["collections"]
+    # Preview signatures expire and can change between the PUT and GET responses.
+    assert canonical_tree(journey.a.request("GET", path)["blocks"][0]["props"]["collections"]) == canonical_tree(
+        changed["blocks"][0]["props"]["collections"]
     )
     pay(journey, changed)
     published = exchange(journey.app, "GET", "/api/public/websites/collections-test")[2]["snapshot"]

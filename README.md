@@ -897,6 +897,8 @@ Compatibilidad legacy:
 
 Instala las dependencias de desarrollo de `requirements-dev.txt` y ejecuta `python scripts/check_quality.py --tests` desde el entorno Python 3.14.5 del proyecto. Incluye lint/formato de app/scripts/tests, tipos estrictos en ocho módulos de contratos y pruebas offline. [Alcance, comandos y CI](docs/quality-phase4.md).
 
+Las pruebas del catálogo usan `tests/fixtures/frontend_api_inputs.json`, exportado desde el serializador real del editor. No requieren Node ni un checkout del frontend. Para actualizar los 30 presets, las tres personalizaciones y los contratos compartidos, ejecuta `python scripts/export_frontend_test_fixtures.py --frontend ../wedding_invitations_catalog` con las dependencias del frontend instaladas y guarda el JSON actualizado junto con los cambios de contrato. La exportación registra el commit de origen. Las revisiones históricas privadas siguen siendo pruebas locales opcionales.
+
 
 ## Validación operativa (fase 5)
 

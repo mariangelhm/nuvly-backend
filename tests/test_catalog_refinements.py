@@ -6,6 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
+from frontend_fixtures import frontend_payload
 from test_commercial_journey import journey as journey
 from test_commercial_journey import pay
 from test_payments_flow import future_catalog as future_catalog
@@ -31,17 +32,7 @@ def confirm_fixture_demo(value):
 
 @pytest.mark.parametrize("slug", SLUGS)
 def test_catalogue_draft_reload_private_edit_and_republication(journey, slug):
-    frontend = Path(__file__).parents[2] / "wedding_invitations_catalog"
-    source = json.loads(
-        subprocess.run(
-            ["node", "scripts/template-fixture.mjs", f"web-{slug}-01"],
-            cwd=frontend,
-            capture_output=True,
-            encoding="utf-8",
-            check=True,
-            timeout=60,
-        ).stdout
-    )
+    source = frontend_payload(f"web-{slug}-01")
     assert_persistence(journey, source, slug)
 
 

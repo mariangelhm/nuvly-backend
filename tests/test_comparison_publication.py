@@ -1,27 +1,15 @@
 """Comparison identity through existing isolated auth, draft and publication APIs."""
 
-import json
-import subprocess
 from copy import deepcopy
-from pathlib import Path
 
+from frontend_fixtures import frontend_payload
 from test_commercial_journey import journey as journey
 from test_commercial_journey import pay
 from test_security_phase1 import exchange
 
 
 def test_semantic_pair_survives_variants_publication_private_edit_and_republication(journey):
-    frontend = Path(__file__).parents[2] / "wedding_invitations_catalog"
-    source = json.loads(
-        subprocess.run(
-            ["node", "scripts/template-fixture.mjs", "web-lumiere-01"],
-            cwd=frontend,
-            capture_output=True,
-            encoding="utf-8",
-            check=True,
-            timeout=60,
-        ).stdout
-    )
+    source = frontend_payload("web-lumiere-01")
     source.setdefault("metadata", {})["catalogVisible"] = True
     source["metadata"]["approvalStatus"] = "visual_approved"  # Isolated fixture only.
     template = journey.admin.request("POST", "/api/studio/website-templates", source, expected=201)
