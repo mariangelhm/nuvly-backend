@@ -29,8 +29,8 @@ jobs:
         run: |
           test "$(docker inspect -f '{{.Config.User}}' nuvly-backend:ci)" = '10001:10001'
           docker run -d --name backend -p 8000:8000 -e APP_ENV=test -e MONGODB_URI=mongodb://127.0.0.1:1 nuvly-backend:ci
-          curl --retry 30 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/
-          curl --fail http://127.0.0.1:8000/api/health/live
+          curl --retry 30 --retry-all-errors --retry-delay 1 --retry-max-time 60 --max-time 5 --fail http://127.0.0.1:8000/
+          curl --retry 30 --retry-all-errors --retry-delay 1 --retry-max-time 60 --max-time 5 --fail http://127.0.0.1:8000/api/health/live
           code=$(curl --max-time 60 --silent --output /tmp/health.json --write-out '%{http_code}' http://127.0.0.1:8000/api/health)
           test "$code" = '503'
           python3 -c 'import json; assert json.load(open("/tmp/health.json"))["database"] == "error"'
