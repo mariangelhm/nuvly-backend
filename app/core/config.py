@@ -6,6 +6,10 @@ from pydantic import Field, SecretStr, ValidationError, field_validator, model_v
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+class _ConfigurationRuleError(ValueError):
+    """Only static configuration guidance, safe to include in startup logs."""
+
+
 class Settings(BaseSettings):
     app_name: str = Field(default="Nuvly Backend", alias="APP_NAME")
     app_env: str = Field(default="development", alias="APP_ENV")
@@ -95,13 +99,19 @@ class Settings(BaseSettings):
             or self.payments_environment != "integration"
             or self.payments_production_enabled
         ):
-            raise ValueError(
-                "Ephemeral testing requires filesystem storage, MEDIA_STORAGE_DURABLE=false and integration payments only"
+            raise _ConfigurationRuleError(
+                "Ephemeral testing requires MEDIA_STORAGE_BACKEND=filesystem, MEDIA_STORAGE_DURABLE=false, "
+                "PAYMENTS_ENVIRONMENT=integration and PAYMENTS_PRODUCTION_ENABLED=false"
             )
         if self.app_env in {"production", "prod", "staging", "uat"}:
             if "mongodb_db_name" not in self.model_fields_set or self.mongodb_db_name == "nuvly_dev":
-                raise ValueError("Deployed environments require an explicit database distinct from nuvly_dev")
-            for value in (self.public_base_url, self.frontend_public_base_url):
+                raise _ConfigurationRuleError(
+                    "Deployed environments require an explicit database distinct from nuvly_dev (MONGODB_DB_NAME)"
+                )
+            for name, value in (
+                ("PUBLIC_BASE_URL", self.public_base_url),
+                ("FRONTEND_PUBLIC_BASE_URL", self.frontend_public_base_url),
+            ):
                 parsed = urlsplit(value or "")
                 if (
                     parsed.scheme != "https"
@@ -112,15 +122,25 @@ class Settings(BaseSettings):
                     or parsed.query
                     or parsed.fragment
                 ):
-                    raise ValueError("Deployed environments require explicit HTTPS backend and frontend origins")
+                    raise _ConfigurationRuleError(
+                        f"Deployed environments require explicit HTTPS backend and frontend origins: check {name}"
+                    )
             if any(not origin.startswith("https://") for origin in self.cors_origin_list):
-                raise ValueError("Deployed CORS origins must use HTTPS")
+                raise _ConfigurationRuleError(
+                    "Deployed CORS origins must use HTTPS: remove HTTP origins from CORS_ORIGINS"
+                )
             if self.frontend_public_base_url.rstrip("/") not in self.cors_origin_list:
-                raise ValueError("The deployed frontend must be an explicitly trusted CORS origin")
+                raise _ConfigurationRuleError(
+                    "The deployed frontend must be an explicitly trusted CORS origin: "
+                    "include FRONTEND_PUBLIC_BASE_URL in CORS_ORIGINS"
+                )
         if self.app_env in {"staging", "uat"} and (
             self.payments_environment != "integration" or self.payments_production_enabled
         ):
-            raise ValueError("Staging and UAT require integration payments with production disabled")
+            raise _ConfigurationRuleError(
+                "Staging and UAT require integration payments with production disabled: "
+                "PAYMENTS_ENVIRONMENT=integration and PAYMENTS_PRODUCTION_ENABLED=false"
+            )
         return self
 
     @property
@@ -142,8 +162,15 @@ def get_settings() -> Settings:
             field_name = ".".join(str(part) for part in error.get("loc", ()))
             if field_name:
                 missing_or_invalid.append(field_name)
+            else:
+                rule = (error.get("ctx") or {}).get("error")
+                if isinstance(rule, _ConfigurationRuleError):
+                    missing_or_invalid.append(str(rule))
         details = ", ".join(missing_or_invalid) if missing_or_invalid else "invalid configuration"
         raise RuntimeError(
-            "Invalid environment configuration. Check MONGODB_URI, MONGODB_DB_NAME, API_PREFIX, CORS_ORIGINS, PUBLIC_BASE_URL, FRONTEND_PUBLIC_BASE_URL, MEDIA_MAX_SIZE_MB, SMTP_*, SUPPORT_CONTACT_EMAIL, AUTH_SESSION_TTL_DAYS and AUTH_RESET_PASSWORD_TTL_MINUTES. "
+            "Invalid environment configuration. Check MONGODB_URI, MONGODB_DB_NAME, API_PREFIX, CORS_ORIGINS, "
+            "PUBLIC_BASE_URL, FRONTEND_PUBLIC_BASE_URL, MEDIA_STORAGE_*, MEDIA_ALLOW_EPHEMERAL_FOR_TESTING, "
+            "PAYMENTS_*, MEDIA_MAX_SIZE_MB, SMTP_*, SUPPORT_CONTACT_EMAIL, AUTH_SESSION_TTL_DAYS "
+            "and AUTH_RESET_PASSWORD_TTL_MINUTES. "
             f"Details: {details}"
         ) from None
