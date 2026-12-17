@@ -26,7 +26,6 @@ def local_uat_environment(root):
         "SMTP_USERNAME": "",
         "SMTP_PASSWORD": "",
         "SMTP_FROM_EMAIL": "",
-        "GOOGLE_CLIENT_ID": "",
         "MEDIA_STORAGE_BACKEND": "filesystem",
         "MEDIA_STORAGE_ROOT": str(root / ".test-temp" / "uat-media"),
         "MEDIA_STORAGE_DURABLE": "false",
