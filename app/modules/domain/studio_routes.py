@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, Depends, Query, Request, status
+from fastapi import APIRouter, Depends, Query, Request, Response, status
 
 from app.core.catalog import VariantLevel
 from app.core.database import get_database
@@ -51,10 +51,12 @@ website_versions = WebsiteVersionsService()
 
 @admin_router.get("/web-templates")
 def list_admin_web_templates(
+    response: Response,
     limit: int = Query(default=100, ge=1, le=100),
     skip: int = Query(default=0, ge=0),
     user: dict = Depends(get_current_admin_user),
 ):
+    response.headers["Cache-Control"] = "no-store"
     # Project in MongoDB: listing must never download complete page documents.
     fields = {key: 1 for key in (
         "id", "title", "slug", "localPresetId", "presetId", "templateStatus",

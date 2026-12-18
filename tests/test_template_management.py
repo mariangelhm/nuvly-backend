@@ -1,4 +1,5 @@
 from app.modules.domain import studio_routes as routes
+from fastapi import Response
 
 
 def test_admin_inventory_projects_metadata_without_page_documents(monkeypatch):
@@ -25,7 +26,9 @@ def test_admin_inventory_projects_metadata_without_page_documents(monkeypatch):
             return Cursor()
 
     monkeypatch.setattr(routes, 'get_database', lambda: {routes.WEBSITE_TEMPLATE_CONFIG.collection: Collection()})
-    assert routes.list_admin_web_templates(limit=100, skip=100, user={'internalRole': 'admin'}) == [{'id': 'template-1'}]
+    response = Response()
+    assert routes.list_admin_web_templates(response=response, limit=100, skip=100, user={'internalRole': 'admin'}) == [{'id': 'template-1'}]
+    assert response.headers['Cache-Control'] == 'no-store'
 
 
 def test_admin_inventory_requires_admin_dependency():
