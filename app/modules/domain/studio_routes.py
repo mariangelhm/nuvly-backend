@@ -49,6 +49,24 @@ discount_code_service = DiscountCodeService()
 website_versions = WebsiteVersionsService()
 
 
+@admin_router.get("/web-templates")
+def list_admin_web_templates(
+    limit: int = Query(default=100, ge=1, le=100),
+    skip: int = Query(default=0, ge=0),
+    user: dict = Depends(get_current_admin_user),
+):
+    # Project in MongoDB: listing must never download complete page documents.
+    fields = {key: 1 for key in (
+        "id", "title", "slug", "localPresetId", "presetId", "templateStatus",
+        "productType", "planTier", "templateCategory", "createdAt", "updatedAt",
+        "lastPublishedAt", "publishedSnapshotId", "metadata.localPresetId",
+        "metadata.collection", "metadata.coverImage", "metadata.catalogVisible",
+    )}
+    fields["_id"] = 0
+    collection = get_database()[WEBSITE_TEMPLATE_CONFIG.collection]
+    return list(collection.find({}, fields).sort("id", 1).skip(skip).limit(limit))
+
+
 @admin_router.get("/customer-websites")
 def list_admin_customer_websites(
     search: str = Query(default="", max_length=160),
